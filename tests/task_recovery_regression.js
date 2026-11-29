@@ -7,6 +7,7 @@ const day={tasks:{A:[{id:'one',text:'카드 결제 14:00',status:'미완료',don
 const copy=x=>JSON.parse(JSON.stringify(x)),base={days:{'2026-11-03':copy(day)}};
 const readPlannerBaseState=()=>copy(base);
 let state=copy(base),selectedDate='2026-11-03',accountSaveReady=true,ids=0,saves=0;
+let initialServerHydrationFinished=false;const runtimePlannerBases=new Map();
 const getAuthSession=()=>({email:'qa@example.test'}),iso=x=>x,plannerStateBaseKey=()=>'',localStorage={getItem:()=>JSON.stringify(base)},newTaskId=()=>String(++ids);
 const todayInPlanner=()=> '2026-11-03',ensureDay=()=>state.days['2026-11-03'];
 const setTaskCompletionState=(t,done)=>({...t,done}),assignTaskOrder=()=>{},saveCriticalPlannerAction=()=>saves++,renderDay=()=>{};
@@ -23,5 +24,11 @@ assert.equal(state.days['2026-11-03'].appointments['14:00'],'현재 일정');ass
 const deleted=collectTaskRecoveryChanges(day,{tasks:{A:[],B:[],C:[]}},'2026-11-03');assert.equal(deleted[0].after,null);
 const completed=copy(day);completed.tasks.A[0].done=true;completed.tasks.A[0].status='완료';assert.equal(collectTaskRecoveryChanges(day,completed,'2026-11-03')[0].before.done,false);
 accountSaveReady=false;state.taskRecoveryHistory=[];captureTaskRecoveryHistory();assert.equal(state.taskRecoveryHistory.length,0);
+initialServerHydrationFinished=true;captureTaskRecoveryHistory();
+assert.equal(state.taskRecoveryHistory.length,0,'an unvalidated disk baseline cannot create recovery history');
+runtimePlannerBases.set('',copy(base));captureTaskRecoveryHistory();
+assert.equal(state.taskRecoveryHistory.length,1,'resume validation must retain edits against an acknowledged runtime baseline');
+assert.equal(state.taskRecoveryHistory[0].before.text,'카드 결제 14:00');
+assert.equal(saves,1,'history capture cannot bypass the database save gate');
 `)(assert);
-console.log('16 task recovery capture, coalescing and non-destructive restore checks passed');
+console.log('20 task recovery capture, resume, coalescing and non-destructive restore checks passed');

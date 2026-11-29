@@ -1942,7 +1942,10 @@ function collectTaskRecoveryChanges(beforeDay = {}, afterDay = {}, dayKey = "") 
 }
 
 function captureTaskRecoveryHistory() {
-  if (!accountSaveReady || !getAuthSession()?.email) return;
+  if (!getAuthSession()?.email) return;
+  // A resumed edit still has a trustworthy before-state even while the save
+  // gate waits for the DB. A disk-only startup cache cannot grant that trust.
+  if (!accountSaveReady && !(initialServerHydrationFinished && runtimePlannerBases.has(plannerStateBaseKey()))) return;
   let baseline;
   try { baseline = readPlannerBaseState(); } catch { return; }
   if (!baseline) return;
