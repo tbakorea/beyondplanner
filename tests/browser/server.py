@@ -1,7 +1,8 @@
 """Isolated HTTP test store. Never connects to Supabase or a real account."""
-import copy, datetime, json, pathlib, threading, time
+import copy, datetime, json, os, pathlib, threading, time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+STATIC_ROOT = pathlib.Path(os.environ.get('PLANNER_QA_ROOT', str(ROOT))).resolve()
 lock = threading.Lock()
 revision = 1
 state = {}
@@ -22,7 +23,12 @@ def stamp():
     return f"2026-01-01T00:00:{revision:02}.000Z" if revision < 60 else f"2026-01-01T00:{revision//60:02}:{revision%60:02}.000Z"
 
 class Handler(SimpleHTTPRequestHandler):
-    def __init__(self, *a, **kw): super().__init__(*a, directory=str(ROOT), **kw)
+    def __init__(self, *a, **kw): super().__init__(*a, directory=str(STATIC_ROOT), **kw)
+    def end_headers(self):
+        # Keep fixture runs isolated without Playwright routing, which disables
+        # HTTP caching and would invalidate cold/warm cache measurements.
+        self.send_header('Content-Security-Policy', "connect-src 'self'")
+        super().end_headers()
     def log_message(self, *args): pass
     def reply(self, payload, status=200):
         data=json.dumps(payload, ensure_ascii=False).encode()
@@ -37,6 +43,7 @@ class Handler(SimpleHTTPRequestHandler):
         if path == "/qa/snapshot":
             with lock: payload={"state":copy.deepcopy(state),"updatedAt":stamp()}
             return self.reply(payload)
+        if path == "/qa/info": return self.reply({"fixture":True,"staticRoot":str(STATIC_ROOT),"pid":os.getpid()})
         if path.startswith("/api/"): return self.reply({})
         return super().do_GET()
     def do_POST(self):
@@ -57,4 +64,4 @@ class Handler(SimpleHTTPRequestHandler):
                 payload={"ok":True,"updatedAt":stamp()}
         return self.reply(payload)
 reset()
-ThreadingHTTPServer(("127.0.0.1",8765),Handler).serve_forever()
+ThreadingHTTPServer(("127.0.0.1",int(os.environ.get('PLANNER_QA_PORT','8765'))),Handler).serve_forever()

@@ -7,8 +7,13 @@ permissions:
   contents: read
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        project: [iphone-compact, iphone-large, ipad, ipad-landscape, ipad-landscape-ceo, ipad-portrait-ceo, desktop, mac-safari, desktop-compact-ceo]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,11 +24,13 @@ jobs:
           python-version: '3.12'
       - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps chromium webkit
-      - run: npm run test:browser
+      - if: matrix.project == 'desktop'
+        run: node scripts/measure_startup.cjs --samples 3 --output test-results/startup-ci-smoke.json
+      - run: npm run test:browser -- --project=${{ matrix.project }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: planner-browser-evidence
+          name: planner-browser-evidence-${{ matrix.project }}
           path: |
             playwright-report/
             test-results/
