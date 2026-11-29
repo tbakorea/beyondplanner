@@ -97,6 +97,12 @@ to its login page is an unavailable direct preview check, not an asset match or
 a reason to disable protection. Provider deployment status and read-only
 production verification are recorded in the roadmap run log.
 
+Release `a8e4c1a` was fast-forwarded and pushed to `main`. Production deployment
+`8143203215` succeeded, and the public site matched all six candidate asset
+hashes at `2026-11-29T09:41:51Z`; `/api/config` reported `supabase-db`. Verification
+used public GETs only and did not access or modify an account's planner records.
+The subsequent verification entry changes documentation only.
+
 ## Schedule correction
 
 The first trigger arrived at 09:00 UTC (18:00 KST). The existing automation was

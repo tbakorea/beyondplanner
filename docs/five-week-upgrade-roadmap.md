@@ -173,3 +173,11 @@ releases before work so a retry cannot repeat an already completed step.
   Real account data, DB schemas, server save guards and opening media were not
   changed. Corrected the first trigger's 18:00 KST timing error: remaining four
   Sundays run at 09:00 KST. Steps 2–5 remain planned on their existing dates.
+  Production verification: release `a8e4c1a` was pushed to `main` with no force
+  operation. Vercel Production deployment `8143203215` succeeded. At
+  `2026-11-29T09:41:51Z`, read-only requests to `beyondplanner.vercel.app` matched
+  SHA-256 for all six declared assets (HTML, JS, CSS, data and both opening media
+  files); public configuration reported `supabase-db`. No real account state
+  was read or written. This verification entry is a documentation-only follow-up;
+  application, test and workflow bytes remain identical to the CI-passed product
+  candidate. No unresolved release blocker remains from this run.
