@@ -37,11 +37,24 @@ test('English brand video plays silently and exits as soon as planner data is re
     await expect(page.locator('.boot-brand-poster')).toBeInViewport({ ratio: 0.95 });
     await page.screenshot({ path: info.outputPath('beyond-planner-motion.png') });
     const media = await video.elementHandle();
+    await page.evaluate(() => {
+      // Measure exit from the data release, not from media playback before a
+      // potentially slow screenshot. Restarting also catches a full-video wait.
+      document.querySelector('#bootBrandVideo').currentTime = 0;
+      window.__qaBootReleasedAt = performance.now();
+      const boot = document.querySelector('#bootScreen');
+      const observer = new MutationObserver(() => {
+        if (!boot.classList.contains('is-hidden')) return;
+        window.__qaBootHiddenAt = performance.now();
+        observer.disconnect();
+      });
+      observer.observe(boot, { attributes: true, attributeFilter: ['class'] });
+    });
     preview.release();
     await expect(page.locator('#taskBoard .task-text-input').first()).toHaveValue('QA 업무 01');
     await expect(page.locator('#bootScreen')).toHaveCount(0);
     expect(await media.evaluate(video => video.paused)).toBe(true);
-    expect(await media.evaluate(video => video.currentTime)).toBeLessThan(1.8);
+    expect(await page.evaluate(() => window.__qaBootHiddenAt - window.__qaBootReleasedAt)).toBeLessThan(1000);
     await expect(page.locator('.app-shell')).not.toHaveAttribute('inert', '');
   } finally {
     preview.release();

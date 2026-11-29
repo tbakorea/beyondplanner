@@ -24985,6 +24985,12 @@ body.day-view-active #dailyDateSwipeZone.is-current-day {
     max-height: none !important;
     overflow-y: hidden !important;
   }
+  /* CEO uses a narrow shell even on wide screens. Keep its introductory
+     content in one column instead of squeezing it beside the action buttons. */
+  body.ceo-mode #onboardingPanel {
+    grid-template-columns: minmax(0, 1fr);
+    flex: 0 0 auto;
+  }
   body.classic-mode #view-day > #daySwipe,
   #daySwipe > .day-main-panel {
     grid-template-rows: minmax(0, 1fr) !important;
