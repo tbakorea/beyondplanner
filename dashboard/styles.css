@@ -24991,6 +24991,12 @@ body.day-view-active #dailyDateSwipeZone.is-current-day {
     grid-template-columns: minmax(0, 1fr) !important;
     flex: 0 0 auto;
   }
+  body.ceo-mode #onboardingPanel .onboarding-step-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  body.ceo-mode #onboardingPanel .onboarding-step-list button {
+    grid-template-columns: 20px minmax(0, 1fr);
+  }
   body.classic-mode #view-day > #daySwipe,
   #daySwipe > .day-main-panel {
     grid-template-rows: minmax(0, 1fr) !important;

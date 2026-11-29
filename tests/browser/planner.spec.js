@@ -15,11 +15,15 @@ test.beforeEach(async ({request}) => { await request.post('/qa/reset'); });
 test('compact desktop CEO introduction keeps its text readable and tasks reachable', async ({context,page},info) => {
   test.skip(info.project.name !== 'desktop-compact-ceo', 'Narrow desktop CEO workspace');
   await open(context,page);
+  await expect(page.locator('#bootScreen')).toHaveCount(0);
   const title = page.locator('#onboardingPanel h3');
   await expect(title).toBeVisible();
   const box = await title.boundingBox();
   expect(box.width).toBeGreaterThan(200);
   expect(box.height).toBeLessThan(60);
+  for (const label of await page.locator('#onboardingPanel .onboarding-step-list b').all()) {
+    expect(await label.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+  }
   expect((await page.locator('#taskBoard').boundingBox()).height).toBeGreaterThan(150);
   await expect(page.locator('#taskBoard .task-text-input').first()).toBeInViewport({ratio:0.95});
   await page.screenshot({path:info.outputPath('ceo-readable-introduction.png')});
