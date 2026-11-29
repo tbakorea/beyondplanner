@@ -9,11 +9,46 @@ Repository: `/Users/jeongdaepyo/projects/Planner/비욘드 플래너`
 Schedule: Sundays at 09:00 Asia/Seoul, from 2026-11-29 through 2026-12-27.
 Initial product baseline: `e5c4440` (opening v3, clearer save clock).
 
+## Cross-review additions for execution
+
+The 2026-11-28 Claude/Codex cross-review keeps the five-step direction and calls
+for measurable startup budgets, complete CI protection, staged promotion and
+recovery, and a test-loader preparation before splitting the large scripts.
+The user's existing authorization for these weekly changes and commit/push is
+valid; it does not require an `AGENTS.md` exception or repetitive approval.
+
+- Step 1 starts with the protocol in
+  [performance/startup-measurement.md](performance/startup-measurement.md), an
+  unchanged-product baseline and repeatability check, and the missing CI guards.
+  No production behavior change is necessary without measured redundant work.
+- Step 2 records existing feature entry points and checks their accessibility
+  before/after rearranging controls. Keep advanced features and records reachable.
+- Step 3 first prepares and validates the source-loading test harness separately;
+  then extracts bounded functionality while preserving dependency order, cache
+  versions and explicit load-failure recovery. Do not weaken existing assertions
+  in the same change that moves their implementation.
+- Each run uses an isolated candidate worktree and branch. Pass local checks and
+  remote regression/browser CI before deployment-branch promotion. Record provider
+  Preview status and any access limits, then verify the actual production release.
+  Handle confirmed regressions using targeted code revert and ordinary push;
+  never use a DB restore or forced push as a deployment rollback.
+- Define each step's bounded completion evidence before implementation. Preserve
+  failed candidates in their own branch and record the failure, without claiming
+  incomplete work is done or combining several stages to meet the calendar.
+
+The first scheduler trigger arrived at `2026-11-29T09:00:49Z`, which is **18:00
+KST**, not the intended 09:00. The remaining four Sundays have been corrected to
+UTC 00:00 (= 09:00 KST), ending 2026-12-27. This is a schedule correction, not a
+new or extended development period. Expiration means **2026-12-28 00:00 KST or
+later**, not merely passing a scheduled Sunday morning. A non-Sunday delayed
+invocation must not begin a new product release; retain the unfinished stage for
+the next planned Sunday and accurately record a missed run.
+
 ## Release sequence and progress
 
 | Step | Earliest Sunday | Scope | Status |
 | --- | --- | --- | --- |
-| 1 | 2026-11-29 | Measure performance and remove proven redundant work | Planned |
+| 1 | 2026-11-29 | Measure performance and remove proven redundant work | Released — see run log |
 | 2 | 2026-12-06 | Simplify Today, navigation and settings | Planned |
 | 3 | 2026-12-13 | Split JavaScript/CSS and lighten feature loading | Planned |
 | 4 | 2026-12-20 | Optimize input, row updates and repeated calculations | Planned |
@@ -116,3 +151,25 @@ releases before work so a retry cannot repeat an already completed step.
 
 - 2026-11-27: Roadmap prepared. No upgrade step executed yet. Existing opening
   speed and the current brand/save-clock designs are the protected baseline.
+- 2026-11-29, step 1: Began from `ec721c9` in isolated branch
+  `upgrade/step-1-20261129`. Established the reproducible startup protocol and
+  600 accepted baseline/repeat/candidate samples. Both comparisons passed all
+  160 gates each; first-usable medians changed by at most +3ms, preserving the
+  existing fast opening. No unproven production cleanup or mandatory dwell time
+  was added. See [step-1 evidence](performance/step1-results-20261129.md).
+  Restored the two omitted CI regressions, fixed the unsupported browser-runner
+  OS, and isolated nine browser projects. Working CI exposed and helped resolve
+  a recovery-history omission during resume validation and a squeezed desktop
+  CEO introduction. Corrected the boot test's timing origin while retaining a
+  strict data-ready exit check. Final product candidate `4dfac1f` passed all
+  19 JavaScript suites, 23 Python tests, local targeted browser checks and all
+  nine remote browser jobs
+  ([regressions](https://github.com/tbakorea/beyondplanner/actions/runs/46247749055),
+  [browser matrix](https://github.com/tbakorea/beyondplanner/actions/runs/46247749102)).
+  Preview deployment `8143091115` succeeded; direct access redirected to Vercel
+  login, so protected Preview interaction is not claimed. Release documentation
+  changes no measured application bytes. Promotion uses a normal fast-forward
+  push; production verification follows it and is recorded separately below.
+  Real account data, DB schemas, server save guards and opening media were not
+  changed. Corrected the first trigger's 18:00 KST timing error: remaining four
+  Sundays run at 09:00 KST. Steps 2–5 remain planned on their existing dates.
