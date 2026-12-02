@@ -2836,6 +2836,7 @@ function markTaskCompletedForDate(task = {}, dayKey = iso(selectedDate)) {
     task.completedAt,
   );
   stampTaskLifecycleMutation(task);
+  if (task.postponeId) removeFuturePostponedTaskOccurrences(task.postponeId, task.completedDate);
   return task;
 }
 
@@ -12404,6 +12405,51 @@ function schedulePostponedTask(task, priority, targetDate) {
   }
   saveCriticalPlannerAction("연기 날짜 저장 중");
   renderDayAfterTaskMutation();
+}
+
+function removeFuturePostponedTaskOccurrences(postponeId, completedDate) {
+  if (!postponeId || !isValidIsoDate(completedDate)) return;
+  const byLink = new Map();
+  Object.entries(state.days || {}).forEach(([key, day]) => {
+    priorities.forEach(([priority]) => {
+      (day.tasks?.[priority] || []).forEach((task) => {
+        if (!task.postponedFrom) return;
+        if (!byLink.has(task.postponedFrom)) byLink.set(task.postponedFrom, []);
+        byLink.get(task.postponedFrom).push({ key, day, task });
+      });
+    });
+  });
+  const pending = [postponeId], visited = new Set(), removedByDay = new Map();
+  while (pending.length) {
+    const link = pending.pop();
+    if (visited.has(link)) continue;
+    visited.add(link);
+    for (const { key, day, task } of byLink.get(link) || []) {
+      if (task.postponeId) pending.push(task.postponeId);
+      if (!isValidIsoDate(key) || key <= completedDate || isTaskCompleted(task)) continue;
+      normalizeTask(task);
+      // Delete this occurrence only: project/text identities could also hide
+      // independent work or a later recurring occurrence on the same date.
+      const deleted = normalizeDeletedTaskIdentities(day);
+      if (!deleted.includes(`id:${task.id}`)) deleted.push(`id:${task.id}`);
+      const linkId = getTaskScheduleLinkId(task);
+      const schedule = day.autoTaskScheduleLinks?.[linkId]
+        || (task.scheduledSlot && task.scheduledText ? {slot:task.scheduledSlot,text:task.scheduledText} : null);
+      if (schedule) {
+        const shared = Object.entries(day.autoTaskScheduleLinks || {}).some(([id, link]) =>
+          id !== linkId && link.slot === schedule.slot && link.text === schedule.text);
+        if (shared) delete day.autoTaskScheduleLinks[linkId];
+        else clearAutoTaskScheduleLink(day, linkId, schedule);
+      }
+      if (!removedByDay.has(day)) removedByDay.set(day, new Set());
+      removedByDay.get(day).add(task);
+    }
+  }
+  removedByDay.forEach((removed, day) => {
+    priorities.forEach(([priority]) => {
+      day.tasks[priority] = (day.tasks[priority] || []).filter(task => !removed.has(task));
+    });
+  });
 }
 
 function removePostponedTaskOccurrence(postponeId, keepDate = "") {
