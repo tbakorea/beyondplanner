@@ -181,3 +181,11 @@ releases before work so a retry cannot repeat an already completed step.
   was read or written. This verification entry is a documentation-only follow-up;
   application, test and workflow bytes remain identical to the CI-passed product
   candidate. No unresolved release blocker remains from this run.
+- 2026-12-02, separate user requests: replaced the realistic opening dial with
+  two bold red hands settling into a check (v5), and removed linked pending
+  future occurrences when the original postponed priority is completed. A
+  demonstrated unchanged-resume repaint race was corrected during validation.
+  The user-requested v5 visual is now the opening-design baseline; preserve its
+  data-ready exit and the existing save clock. See
+  [release evidence](performance/intro-red-check-20261202.md). This is not an
+  early execution of step 2; steps 2–5 retain their planned dates and scope.
