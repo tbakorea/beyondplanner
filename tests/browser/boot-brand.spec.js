@@ -32,7 +32,7 @@ test('English brand video plays silently and exits as soon as planner data is re
     await expect.poll(() => video.evaluate(video => video.readyState)).toBeGreaterThanOrEqual(2);
     await expect.poll(() => video.evaluate(video => video.currentTime)).toBeGreaterThan(0.12);
     expect(await video.evaluate(video => ({ muted: video.muted, inline: video.playsInline, loop: video.loop, paused: video.paused })))
-      .toEqual({ muted: true, inline: true, loop: true, paused: false });
+      .toEqual({ muted: true, inline: true, loop: false, paused: false });
     expect(await video.evaluate(video => video.duration)).toBeCloseTo(3.2, 1);
     await expect(page.locator('.boot-brand-poster')).toBeInViewport({ ratio: 0.95 });
     await page.screenshot({ path: info.outputPath('beyond-planner-motion.png') });
@@ -59,6 +59,20 @@ test('English brand video plays silently and exits as soon as planner data is re
   } finally {
     preview.release();
   }
+});
+
+test('the film settles and holds its final check pose while the database is pending', async ({context,page},info) => {
+  const preview=await openBrandPreview(context,page);
+  try {
+    const video=page.locator('#bootBrandVideo');
+    await expect.poll(()=>video.evaluate(v=>v.ended),{timeout:10000}).toBe(true);
+    expect(await video.evaluate(v=>({loop:v.loop,paused:v.paused}))).toEqual({loop:false,paused:true});
+    expect(await video.evaluate(v=>v.currentTime)).toBeCloseTo(3.2,1);
+    await expect(page.locator('#bootScreen')).toBeVisible();
+    await page.screenshot({path:info.outputPath('beyond-planner-final-check.png')});
+    preview.release();
+    await expect(page.locator('#bootScreen')).toHaveCount(0);
+  } finally {preview.release();}
 });
 
 test('static brand poster covers blocked video while server loading can still finish', async ({ context, page }) => {

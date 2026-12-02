@@ -12,14 +12,14 @@ let frameRate: Int32 = 60
 let duration = 3.2
 let outputDirectory = URL(fileURLWithPath: CommandLine.arguments.dropFirst().first ?? "dashboard/assets/boot", isDirectory: true)
 try FileManager.default.createDirectory(at: outputDirectory, withIntermediateDirectories: true)
-let movieURL = outputDirectory.appendingPathComponent("beyond-planner-intro-v4.mp4")
-let posterURL = outputDirectory.appendingPathComponent("beyond-planner-intro-v4.jpg")
+let movieURL = outputDirectory.appendingPathComponent("beyond-planner-intro-v5.mp4")
+let posterURL = outputDirectory.appendingPathComponent("beyond-planner-intro-v5.jpg")
 if FileManager.default.fileExists(atPath: movieURL.path) {
     try FileManager.default.removeItem(at: movieURL)
 }
 
 let forest = CGColor(red: 0.055, green: 0.13, blue: 0.105, alpha: 1)
-let gold = CGColor(red: 0.86, green: 0.73, blue: 0.46, alpha: 1)
+let handRed = CGColor(red: 0.96, green: 0.16, blue: 0.20, alpha: 1)
 let paper = CGColor(red: 0.97, green: 0.96, blue: 0.91, alpha: 1)
 let displayFont = CTFontCreateUIFontForLanguage(.emphasizedSystem, 154, nil)!
 let detailFont = CTFontCreateUIFontForLanguage(.system, 31, nil)!
@@ -33,34 +33,18 @@ func textLine(_ text: String, font: CTFont, tracking: CGFloat = 0, color: CGColo
     return CTLineCreateWithAttributedString(NSAttributedString(string: text, attributes: attributes))
 }
 
-func drawHand(in context: CGContext, center: CGPoint, angle: Double,
-              length: CGFloat, width: CGFloat, color: CGColor) {
-    context.saveGState()
-    context.translateBy(x: center.x, y: center.y)
-    context.rotate(by: angle)
-    let hand = CGMutablePath()
-    hand.move(to: CGPoint(x: -18, y: 0))
-    hand.addQuadCurve(to: CGPoint(x: -12, y: -width / 2), control: CGPoint(x: -18, y: -width / 2))
-    hand.addLine(to: CGPoint(x: 12, y: -width / 2))
-    hand.addLine(to: CGPoint(x: length - 4, y: -width * 0.16))
-    hand.addQuadCurve(to: CGPoint(x: length, y: 0), control: CGPoint(x: length, y: -width * 0.16))
-    hand.addQuadCurve(to: CGPoint(x: length - 4, y: width * 0.16), control: CGPoint(x: length, y: width * 0.16))
-    hand.addLine(to: CGPoint(x: 12, y: width / 2))
-    hand.addLine(to: CGPoint(x: -12, y: width / 2))
-    hand.addQuadCurve(to: CGPoint(x: -18, y: 0), control: CGPoint(x: -18, y: width / 2))
-    hand.closeSubpath()
-    context.setShadow(offset: .zero, blur: 9, color: CGColor(red: 0.86, green: 0.73, blue: 0.46, alpha: 0.24))
-    context.setFillColor(color)
-    context.addPath(hand)
-    context.fillPath()
-    context.setShadow(offset: .zero, blur: 0, color: nil)
-    context.addPath(hand)
-    context.clip()
-    let sheen = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(),
-                           colors: [color, paper, color] as CFArray, locations: [0, 0.52, 1])!
-    context.drawLinearGradient(sheen, start: CGPoint(x: 0, y: -width / 2),
-                               end: CGPoint(x: 0, y: width / 2), options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
-    context.restoreGState()
+func ease(_ start: Double, _ end: Double, _ time: Double) -> Double {
+    let p = max(0, min(1, (time - start) / (end - start)))
+    return p * p * (3 - 2 * p)
+}
+
+func drawHand(in context: CGContext, center: CGPoint, angle: Double, length: CGFloat) {
+    context.setStrokeColor(handRed)
+    context.setLineWidth(26)
+    context.setLineCap(.round)
+    context.move(to: center)
+    context.addLine(to: CGPoint(x: center.x + cos(angle) * length, y: center.y + sin(angle) * length))
+    context.strokePath()
 }
 
 func drawBrand(in context: CGContext, time: Double) {
@@ -74,71 +58,33 @@ func drawBrand(in context: CGContext, time: Double) {
                                endCenter: CGPoint(x: 640, y: 380), endRadius: 650, options: [.drawsAfterEndLocation])
 
     context.saveGState()
-    // A closed motion cycle keeps the large dial and wordmark visible even
-    // when canonical data is ready before the first quarter-second has elapsed.
+    // The first-frame poster and final pose are the same red check silhouette.
+    // The app may exit immediately when data is ready; no viewing time is imposed.
     let camera = 1 + 0.018 * pow(sin(phase * .pi), 2)
     context.translateBy(x: 640, y: 360)
     context.scaleBy(x: camera, y: camera)
     context.translateBy(x: -640, y: -360)
-    let dialCenter = CGPoint(x: 640, y: 495)
-    let radius: CGFloat = 142
-    context.setLineCap(.round)
-    context.saveGState()
-    context.setStrokeColor(gold)
-    context.setAlpha(0.42)
-    context.setLineWidth(1.5)
-    context.strokeEllipse(in: CGRect(x: dialCenter.x - radius, y: dialCenter.y - radius,
-                                     width: radius * 2, height: radius * 2))
-    for tick in 0..<60 {
-        let major = tick % 5 == 0
-        let direction = Double(tick) * .pi / 30
-        let inner = radius - (major ? 15 : 5)
-        context.setAlpha(major ? 0.9 : 0.25)
-        context.setLineWidth(major ? 3 : 1)
-        context.move(to: CGPoint(x: dialCenter.x + cos(direction) * inner, y: dialCenter.y + sin(direction) * inner))
-        context.addLine(to: CGPoint(x: dialCenter.x + cos(direction) * (radius - 3), y: dialCenter.y + sin(direction) * (radius - 3)))
-        context.strokePath()
-    }
-    context.restoreGState()
-
-    // Both hands move from the first frames, with a smooth acceleration and
-    // deceleration. Integer turns and matching endpoint velocity avoid a loop jump.
-    let sweep = phase + 0.075 * sin(phase * 2 * .pi)
-    let minuteAngle = .pi / 3 - sweep * 4 * .pi
-    let hourAngle = .pi * 5 / 6 - sweep * 2 * .pi
-    context.saveGState()
-    context.setStrokeColor(gold)
-    for segment in 0..<12 {
-        let start = minuteAngle + 0.06 + Double(segment) * 0.075
-        context.setAlpha(0.23 * (1 - CGFloat(segment) / 12))
-        context.setLineWidth(2.6)
-        context.addArc(center: dialCenter, radius: 119, startAngle: start, endAngle: start + 0.075, clockwise: false)
-        context.strokePath()
-    }
-    context.restoreGState()
-    drawHand(in: context, center: dialCenter, angle: hourAngle, length: 82, width: 13, color: paper)
-    drawHand(in: context, center: dialCenter, angle: minuteAngle, length: 116, width: 9, color: gold)
-    context.setFillColor(gold)
-    context.fillEllipse(in: CGRect(x: dialCenter.x - 9, y: dialCenter.y - 9, width: 18, height: 18))
-    context.setFillColor(forest)
-    context.fillEllipse(in: CGRect(x: dialCenter.x - 4, y: dialCenter.y - 4, width: 8, height: 8))
+    let pivot = CGPoint(x: 610, y: 425 + 75 * ease(0, 0.18, time) - 75 * ease(2.2, 2.75, time))
+    let progress = max(0, min(1, (time - 0.12) / 2.28))
+    let remaining = pow(1 - progress, 3)
+    let longAngle = .pi / 4 - remaining * 4 * .pi
+    let shortAngle = 3 * .pi / 4 + remaining * 6 * .pi
+    drawHand(in: context, center: pivot, angle: shortAngle, length: 95)
+    drawHand(in: context, center: pivot, angle: longAngle, length: 165)
 
     let title = textLine("BEYOND", font: displayFont, tracking: 5, color: paper)
     let titleWidth = CTLineGetTypographicBounds(title, nil, nil, nil)
-    context.textPosition = CGPoint(x: (Double(width) - titleWidth) / 2 + 2.5, y: 216)
+    context.textPosition = CGPoint(x: (Double(width) - titleWidth) / 2 + 2.5, y: 200)
     CTLineDraw(title, context)
 
     let subtitleTracking: CGFloat = 17
     let subtitle = textLine("PLANNER", font: detailFont, tracking: subtitleTracking, color: paper)
     let subtitleWidth = CTLineGetTypographicBounds(subtitle, nil, nil, nil)
     context.setAlpha(0.86)
-    context.textPosition = CGPoint(x: (Double(width) - subtitleWidth) / 2 + subtitleTracking / 2, y: 151)
+    context.textPosition = CGPoint(x: (Double(width) - subtitleWidth) / 2 + subtitleTracking / 2, y: 135)
     CTLineDraw(subtitle, context)
     context.setAlpha(1)
 
-    let rule = CGRect(x: 510, y: 116, width: 260, height: 1)
-    context.setFillColor(CGColor(red: 0.86, green: 0.73, blue: 0.46, alpha: 0.4))
-    context.fill(rule)
     context.restoreGState()
 }
 
