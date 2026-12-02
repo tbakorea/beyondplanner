@@ -25,3 +25,8 @@ state references, startup exclusion and missing-baseline exclusion. All 19 JS
 regression suites and 23 Python tests passed. Twenty browser resume cases passed
 across phone, iPad, Chrome and desktop WebKit, including newer Mac revisions,
 three independent contexts, failed reads and cold restart.
+
+The unchanged original history and monthly-carryover cases were also run three
+times each in four browser profiles: all 24 repetitions passed after the fix.
+The minimal save-status renderer is also called after unchanged confirmation,
+so a focused editor keeps its controls while the header leaves the checking state.

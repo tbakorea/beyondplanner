@@ -127,6 +127,8 @@ async function run() {
     storeStateFromServer(remote(9),'saved');
     initialServerHydrationFinished=true;
     let confirmedReads=0,repaints=0;
+    const visibleSaveMessages=[];
+    renderSidebarAfterDailyInput=()=>visibleSaveMessages.push(saveStatus.message);
     renderActiveViewSections=()=>repaints++;
     fetchWithTimeout=async url=>{
       if(url.startsWith('/api/state'))confirmedReads++;
@@ -138,6 +140,7 @@ async function run() {
     assert.equal(repaints,0,'the confirmed same revision must not replace controls during focus/click');
     assert.equal(state,liveState,'unchanged confirmation preserves live task references');
     assert.equal(accountSaveReady,true);
+    assert.equal(visibleSaveMessages.at(-1),'저장됨','confirmed unchanged data must refresh the save indicator too');
     initialServerHydrationFinished=false;
     const bootResult=await hydrateServerState({forceFull:true,resumeValidation:true});
     assert.notEqual(bootResult?.unchanged,true,'startup cannot trust a prior cache as an unchanged runtime');

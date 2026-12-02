@@ -30,6 +30,7 @@ test('an unchanged wake read keeps focused task controls attached',async({contex
     await route.continue();
   });
   try {
+    await page.locator('#taskBoard .task-text-input').first().focus();
     await page.evaluate(()=>{window.qaStableInput=document.querySelector('#taskBoard .task-text-input');queueResumeServerValidation();});
     await expect.poll(()=>started).toBe(true);
     await page.locator('#taskBoard .task-text-input').first().focus();
@@ -37,6 +38,7 @@ test('an unchanged wake read keeps focused task controls attached',async({contex
     await page.waitForFunction(()=>accountSaveReady&&!resumeServerValidationPending&&!resumeServerValidationRequired);
     expect(await page.evaluate(()=>window.qaStableInput===document.querySelector('#taskBoard .task-text-input'))).toBe(true);
     expect(await page.evaluate(()=>document.activeElement===window.qaStableInput)).toBe(true);
+    await expect(page.locator('#topSaveStatus')).toHaveAttribute('data-save-state','saved');
     await page.locator('#taskBoard .task-text-input').first().fill('QA 복귀 직후 입력');
     await page.locator('#dailyCompletion').click();
     await expect(page.locator('#topSaveStatus')).toHaveAttribute('data-save-state','saved');

@@ -2218,6 +2218,7 @@ async function hydrateServerState(options = {}) {
       // controls attached so focus/input/click cannot race a redundant repaint.
       // A startup cache or an unvalidated disk baseline cannot take this path.
       applyServerNotModifiedPayload({ updatedAt: payload.updatedAt });
+      renderSidebarAfterDailyInput();
       return { unchanged: true };
     }
     if (payload.exists && payload.state) {
