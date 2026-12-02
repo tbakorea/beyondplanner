@@ -61,8 +61,13 @@ test('creating monthly recurrence populates unopened future calendars and surviv
     await expect.poll(()=>scheduleText(page)).toContain('QA 매월 정산');
   };
   await visitNextMonth();
-  // Clear display storage: the persisted server rule reconstructs the future.
-  await page.evaluate(()=>localStorage.clear());
+  // Clear display storage without logging out the live page while a save is
+  // finishing. The persisted server rule must still reconstruct the future.
+  await page.evaluate(()=>{
+    const authKey='beyondWorkAuthSession.v1', auth=localStorage.getItem(authKey);
+    localStorage.clear();
+    if(auth)localStorage.setItem(authKey,auth);
+  });
   await page.reload();
   await expect(page.locator('#bootScreen')).toHaveCount(0,{timeout:15000});
   await visitNextMonth();
