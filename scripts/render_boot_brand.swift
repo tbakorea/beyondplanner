@@ -12,13 +12,14 @@ let frameRate: Int32 = 60
 let duration = 3.2
 let outputDirectory = URL(fileURLWithPath: CommandLine.arguments.dropFirst().first ?? "dashboard/assets/boot", isDirectory: true)
 try FileManager.default.createDirectory(at: outputDirectory, withIntermediateDirectories: true)
-let movieURL = outputDirectory.appendingPathComponent("beyond-planner-intro-v5.mp4")
-let posterURL = outputDirectory.appendingPathComponent("beyond-planner-intro-v5.jpg")
+let movieURL = outputDirectory.appendingPathComponent("beyond-planner-intro-v6.mp4")
+let posterURL = outputDirectory.appendingPathComponent("beyond-planner-intro-v6.jpg")
 if FileManager.default.fileExists(atPath: movieURL.path) {
     try FileManager.default.removeItem(at: movieURL)
 }
 
 let forest = CGColor(red: 0.055, green: 0.13, blue: 0.105, alpha: 1)
+let gold = CGColor(red: 0.86, green: 0.73, blue: 0.46, alpha: 1)
 let handRed = CGColor(red: 0.96, green: 0.16, blue: 0.20, alpha: 1)
 let paper = CGColor(red: 0.97, green: 0.96, blue: 0.91, alpha: 1)
 let displayFont = CTFontCreateUIFontForLanguage(.emphasizedSystem, 154, nil)!
@@ -38,8 +39,15 @@ func ease(_ start: Double, _ end: Double, _ time: Double) -> Double {
     return p * p * (3 - 2 * p)
 }
 
-func drawHand(in context: CGContext, center: CGPoint, angle: Double, length: CGFloat) {
-    context.setStrokeColor(handRed)
+func blend(_ from: CGColor, into to: CGColor, progress: Double) -> CGColor {
+    let a = from.components!, b = to.components!, p = CGFloat(progress)
+    return CGColor(red: a[0] + (b[0] - a[0]) * p,
+                   green: a[1] + (b[1] - a[1]) * p,
+                   blue: a[2] + (b[2] - a[2]) * p, alpha: 1)
+}
+
+func drawHand(in context: CGContext, center: CGPoint, angle: Double, length: CGFloat, color: CGColor) {
+    context.setStrokeColor(color)
     context.setLineWidth(26)
     context.setLineCap(.round)
     context.move(to: center)
@@ -58,19 +66,23 @@ func drawBrand(in context: CGContext, time: Double) {
                                endCenter: CGPoint(x: 640, y: 380), endRadius: 650, options: [.drawsAfterEndLocation])
 
     context.saveGState()
-    // The first-frame poster and final pose are the same red check silhouette.
-    // The app may exit immediately when data is ready; no viewing time is imposed.
+    // Both angles decrease in this y-up canvas: one calm clockwise sweep,
+    // followed by a small clockwise settle and the final red-check transition.
+    // The app still exits immediately when data is ready.
     let camera = 1 + 0.018 * pow(sin(phase * .pi), 2)
     context.translateBy(x: 640, y: 360)
     context.scaleBy(x: camera, y: camera)
     context.translateBy(x: -640, y: -360)
-    let pivot = CGPoint(x: 610, y: 425 + 75 * ease(0, 0.18, time) - 75 * ease(2.2, 2.75, time))
-    let progress = max(0, min(1, (time - 0.12) / 2.28))
-    let remaining = pow(1 - progress, 3)
-    let longAngle = .pi / 4 - remaining * 4 * .pi
-    let shortAngle = 3 * .pi / 4 + remaining * 6 * .pi
-    drawHand(in: context, center: pivot, angle: shortAngle, length: 95)
-    drawHand(in: context, center: pivot, angle: longAngle, length: 165)
+    let progress = max(0, min(1, time / 2.45))
+    let sweep = progress - 0.075 * sin(progress * 2 * .pi)
+    let check = ease(2.45, 3.05, time)
+    let pivot = CGPoint(x: 640 - 30 * check, y: 485 - 60 * check)
+    let longAngle = .pi / 3 - sweep * 2 * .pi - check * .pi / 12
+    let shortAngle = -.pi / 4 - sweep * 11 * .pi / 12 - check * .pi / 12
+    drawHand(in: context, center: pivot, angle: shortAngle, length: 95,
+             color: blend(paper, into: handRed, progress: check))
+    drawHand(in: context, center: pivot, angle: longAngle, length: 165,
+             color: blend(gold, into: handRed, progress: check))
 
     let title = textLine("BEYOND", font: displayFont, tracking: 5, color: paper)
     let titleWidth = CTLineGetTypographicBounds(title, nil, nil, nil)
@@ -138,6 +150,8 @@ for frame in 0..<frameCount {
                             space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipFirst.rawValue)!
     drawBrand(in: context, time: Double(frame) / Double(frameRate))
     if frame == 0 {
+        // Match the opening frame so red appears only at the film's ending,
+        // without a red-poster flash before playback starts.
         let destination = CGImageDestinationCreateWithURL(posterURL as CFURL, UTType.jpeg.identifier as CFString, 1, nil)!
         CGImageDestinationAddImage(destination, context.makeImage()!, [kCGImageDestinationLossyCompressionQuality: 0.9] as CFDictionary)
         guard CGImageDestinationFinalize(destination) else { fatalError("Unable to write the poster") }

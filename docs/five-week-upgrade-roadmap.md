@@ -189,3 +189,9 @@ releases before work so a retry cannot repeat an already completed step.
   data-ready exit and the existing save clock. See
   [release evidence](performance/intro-red-check-20261202.md). This is not an
   early execution of step 2; steps 2–5 retain their planned dates and scope.
+- 2026-12-02, subsequent user refinement: v6 replaces v5's fast opposing red
+  rotation with calm clockwise light/gold hands that turn red and settle into
+  the check only at the end. Use this latest visual as the accepted baseline;
+  keep the immediate data-ready exit and existing save clock. See
+  [clockwise opening evidence](performance/intro-clockwise-20261202.md).
+  The scheduled upgrade sequence is unchanged.
