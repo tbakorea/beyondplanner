@@ -123,7 +123,30 @@ async function run() {
     plannerMutationSeq = 0;
     assert.equal(resumePendingPlannerSave(), false,
       'new dirty metadata must not give an older primary snapshot upload authority after a failed cache write');
-    return 'Multi-revision conflicts, immediate wake gate, failed reads, authentication race and quota safety passed';
+    localStorage.setItem = realSet;
+    storeStateFromServer(remote(9),'saved');
+    initialServerHydrationFinished=true;
+    let confirmedReads=0,repaints=0;
+    renderActiveViewSections=()=>repaints++;
+    fetchWithTimeout=async url=>{
+      if(url.startsWith('/api/state'))confirmedReads++;
+      return {ok:true,json:async()=>url==='/api/config'?{}:remote(9)};
+    };
+    const liveState=state;
+    await refreshServerStateAfterResume();
+    assert.equal(confirmedReads,1,'unchanged wake still requires the full DB confirmation');
+    assert.equal(repaints,0,'the confirmed same revision must not replace controls during focus/click');
+    assert.equal(state,liveState,'unchanged confirmation preserves live task references');
+    assert.equal(accountSaveReady,true);
+    initialServerHydrationFinished=false;
+    const bootResult=await hydrateServerState({forceFull:true,resumeValidation:true});
+    assert.notEqual(bootResult?.unchanged,true,'startup cannot trust a prior cache as an unchanged runtime');
+    assert.notEqual(state,liveState);
+    initialServerHydrationFinished=true;runtimePlannerBases.clear();
+    const unvalidated=state;
+    await hydrateServerState({forceFull:true,resumeValidation:true});
+    assert.notEqual(state,unvalidated,'missing acknowledged runtime baseline requires hydration');
+    return 'Multi-revision conflicts, wake gates, stable unchanged controls, failed reads, authentication race and quota safety passed';
   `)(window, localStorage, document, class { get() { return null; } }, {language:'ko-KR'}, assert);
 }
 run().then(console.log).catch(error => { console.error(error); process.exitCode = 1; });

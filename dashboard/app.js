@@ -2211,6 +2211,15 @@ async function hydrateServerState(options = {}) {
     }
     accountSaveReady = true;
     saveStatus.ready = true;
+    if (options.resumeValidation === true && payload.exists === true && initialServerHydrationFinished
+        && payload.updatedAt && payload.updatedAt === lastServerUpdatedAt
+        && runtimePlannerBases.has(plannerStateBaseKey())) {
+      // A full DB read confirmed the acknowledged runtime revision. Keep live
+      // controls attached so focus/input/click cannot race a redundant repaint.
+      // A startup cache or an unvalidated disk baseline cannot take this path.
+      applyServerNotModifiedPayload({ updatedAt: payload.updatedAt });
+      return { unchanged: true };
+    }
     if (payload.exists && payload.state) {
       // The DB supplies the first visible list. The browser snapshot is held
       // in memory for recovery, and only validated pending edits may merge.
@@ -3373,8 +3382,8 @@ async function refreshServerStateAfterResume() {
   saveStatus.message = "최신 데이터 확인 중";
   renderSidebarAfterDailyInput();
   try {
-    await hydrateServerState({ forceFull: true, resumeValidation: true });
-    if (saveStatus.ready && !pendingServerStateMerge) renderActiveViewSections({ forceLists: true });
+    const result = await hydrateServerState({ forceFull: true, resumeValidation: true });
+    if (saveStatus.ready && !pendingServerStateMerge && !result?.unchanged) renderActiveViewSections({ forceLists: true });
   } finally {
     resumeServerValidationPending = false;
     resumeServerValidationRequired = !saveStatus.ready;

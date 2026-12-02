@@ -21,6 +21,28 @@ async function edit(page, index, value) {
 }
 test.beforeEach(async ({request}) => { await request.post('/qa/reset'); });
 
+test('an unchanged wake read keeps focused task controls attached',async({context,page})=>{
+  await open(context,page);
+  let releaseRead,started=false;
+  const gate=new Promise(resolve=>{releaseRead=resolve;});
+  await context.route('**/api/state*',async route=>{
+    if(route.request().method()==='GET'){started=true;await gate;}
+    await route.continue();
+  });
+  try {
+    await page.evaluate(()=>{window.qaStableInput=document.querySelector('#taskBoard .task-text-input');queueResumeServerValidation();});
+    await expect.poll(()=>started).toBe(true);
+    await page.locator('#taskBoard .task-text-input').first().focus();
+    releaseRead();
+    await page.waitForFunction(()=>accountSaveReady&&!resumeServerValidationPending&&!resumeServerValidationRequired);
+    expect(await page.evaluate(()=>window.qaStableInput===document.querySelector('#taskBoard .task-text-input'))).toBe(true);
+    expect(await page.evaluate(()=>document.activeElement===window.qaStableInput)).toBe(true);
+    await page.locator('#taskBoard .task-text-input').first().fill('QA 복귀 직후 입력');
+    await page.locator('#dailyCompletion').click();
+    await expect(page.locator('#topSaveStatus')).toHaveAttribute('data-save-state','saved');
+  } finally {releaseRead();}
+});
+
 test('waking a stale device paints the Mac revision before any pending autosave', async ({browser,context,page}, info) => {
   await open(context,page);
   const mac = await browser.newContext({...info.project.use,timezoneId:'Asia/Seoul'});
