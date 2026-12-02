@@ -65,7 +65,12 @@ test('the film settles and holds its final check pose while the database is pend
   const preview=await openBrandPreview(context,page);
   try {
     const video=page.locator('#bootBrandVideo');
-    await expect.poll(()=>video.evaluate(v=>v.ended),{timeout:10000}).toBe(true);
+    await expect.poll(()=>video.evaluate(v=>v.readyState)).toBeGreaterThanOrEqual(2);
+    // Autoplay/progress is checked separately above. Seek into the tail to
+    // verify end/hold semantics independently of a software decoder's speed.
+    await video.evaluate(async v=>{v.currentTime=v.duration-0.25;await v.play();});
+    await expect.poll(()=>video.evaluate(v=>({ended:v.ended,paused:v.paused,time:v.currentTime})),{timeout:10000})
+      .toEqual(expect.objectContaining({ended:true,paused:true}));
     expect(await video.evaluate(v=>({loop:v.loop,paused:v.paused}))).toEqual({loop:false,paused:true});
     expect(await video.evaluate(v=>v.currentTime)).toBeCloseTo(3.2,1);
     await expect(page.locator('#bootScreen')).toBeVisible();
