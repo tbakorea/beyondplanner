@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#f7f5ef" />
     <title>Beyond Work</title>
-    <link rel="stylesheet" href="./styles.css?v=20261129a" />
+    <link rel="stylesheet" href="./styles.css?v=20261206a" />
   </head>
   <body>
     <div class="boot-screen boot-brand-launch" id="bootScreen">
@@ -80,35 +80,39 @@
                 <div class="top-menu-section top-menu-nav" aria-label="보조 섹션">
                   <button type="button" data-top-view="search">검색/질문</button>
                   <button type="button" data-top-view="notes">Money</button>
-                  <button type="button" data-top-view="memos">Memo</button>
                   <button type="button" data-top-view="year">연간</button>
                   <button type="button" data-top-view="sheets" hidden>Sheets</button>
                   <button class="settings-nav-button" type="button" data-top-view="foundation">설정</button>
                 </div>
-                <div class="top-menu-section top-menu-actions" aria-label="관리 작업">
-                  <button id="privacyNowButton" type="button">보안모드</button>
-                  <select id="privacyTimeoutSelect" aria-label="보안모드 자동 실행 시간" disabled>
-                    <option value="0">자동 보안 꺼짐</option>
-                    <option value="30">30초</option>
-                    <option value="60">1분</option>
-                    <option value="180">3분</option>
-                    <option value="300">5분</option>
-                    <option value="600">10분</option>
-                  </select>
-                  <button id="saveNowButton" type="button">저장 확인</button>
-                  <button id="topPrintButton" type="button">인쇄</button>
-                  <button id="topExportButton" type="button">내보내기</button>
-                  <button id="topImportButton" type="button">가져오기</button>
-                  <button id="lockNowButton" type="button">잠금</button>
-                </div>
-                <div class="password-change-panel" aria-label="계정 비밀번호 변경">
-                  <strong>비밀번호 변경</strong>
-                  <input id="accountNewPassword" type="password" autocomplete="new-password" minlength="6" placeholder="새 비밀번호" />
-                  <input id="accountNewPasswordConfirm" type="password" autocomplete="new-password" minlength="6" placeholder="새 비밀번호 확인" />
-                  <button id="accountPasswordButton" type="button">변경</button>
-                  <small id="accountPasswordMessage" role="status"></small>
-                </div>
-                <button id="logoutButton" type="button">로그아웃</button>
+                <details class="menu-utilities" id="topMenuTools" data-menu-tools>
+                  <summary>관리 · 보안</summary>
+                  <div class="menu-utility-body">
+                    <div class="top-menu-section top-menu-actions" aria-label="관리 작업">
+                      <button id="privacyNowButton" type="button">보안모드</button>
+                      <select id="privacyTimeoutSelect" aria-label="보안모드 자동 실행 시간" disabled>
+                        <option value="0">자동 보안 꺼짐</option>
+                        <option value="30">30초</option>
+                        <option value="60">1분</option>
+                        <option value="180">3분</option>
+                        <option value="300">5분</option>
+                        <option value="600">10분</option>
+                      </select>
+                      <button id="saveNowButton" type="button">저장 확인</button>
+                      <button id="topPrintButton" type="button">인쇄</button>
+                      <button id="topExportButton" type="button">내보내기</button>
+                      <button id="topImportButton" type="button">가져오기</button>
+                      <button id="lockNowButton" type="button">잠금</button>
+                    </div>
+                    <div class="password-change-panel" aria-label="계정 비밀번호 변경">
+                      <strong>비밀번호 변경</strong>
+                      <input id="accountNewPassword" type="password" autocomplete="new-password" minlength="6" placeholder="새 비밀번호" />
+                      <input id="accountNewPasswordConfirm" type="password" autocomplete="new-password" minlength="6" placeholder="새 비밀번호 확인" />
+                      <button id="accountPasswordButton" type="button">변경</button>
+                      <small id="accountPasswordMessage" role="status"></small>
+                    </div>
+                    <button id="logoutButton" type="button">로그아웃</button>
+                  </div>
+                </details>
               </div>
             </details>
           </div>
@@ -183,10 +187,15 @@
                 <option value="ko">한국어</option>
               </select>
             </label>
-            <button class="mini-action" id="settingsExportButton" type="button">내보내기</button>
-            <button class="mini-action" id="settingsTaskRecoveryButton" type="button">변경 이력 · 되찾기</button>
-            <button class="mini-action" id="settingsImportButton" type="button">가져오기</button>
             <button class="mini-action danger-action" id="settingsLogoutButton" type="button">로그아웃</button>
+            <details class="settings-data-tools" id="settingsDataTools">
+              <summary>자료 관리</summary>
+              <div class="settings-data-actions">
+                <button class="mini-action" id="settingsTaskRecoveryButton" type="button">변경 이력 · 되찾기</button>
+                <button class="mini-action" id="settingsExportButton" type="button">내보내기</button>
+                <button class="mini-action" id="settingsImportButton" type="button">가져오기</button>
+              </div>
+            </details>
           </div>
           <div class="settings-shortcuts" aria-label="설정 바로가기">
             <button type="button" data-settings-view="year">연간 달력</button>
@@ -587,7 +596,7 @@
         </section>
 
         <section class="view active" id="view-day">
-          <div class="page-title daily-title">
+          <div class="page-title daily-title" id="dailyHeader">
             <div class="daily-heading">
               <p class="eyebrow">Daily Page</p>
               <div class="day-date-nav" id="dailyDateSwipeZone" aria-label="일간 날짜 이동">
@@ -1039,6 +1048,6 @@
     </section>
 
     <script src="./data.js?v=20260629o"></script>
-    <script src="./app.js?v=20261202b"></script>
+    <script src="./app.js?v=20261206a"></script>
   </body>
 </html>

@@ -25153,3 +25153,202 @@ body.day-view-active #dailyDateSwipeZone.is-current-day {
 .recovery-record h3 { font-size: 17px; overflow-wrap: anywhere; margin: 10px 0; }
 .recovery-restore { min-height: 44px; width: 100%; padding: 8px 12px; border: 1px solid #b7c7b7; border-radius: 10px; background: #edf2e7; color: #243e34; font-weight: 700; }
 .recovery-restore:disabled { opacity: .65; }
+
+/* Step 2: daily work first; reveal planning and management only when needed. */
+body:is(.classic-mode, .ceo-mode) .app-header:has(.top-more-menu[open]) {
+  z-index: 1302 !important;
+  overflow: visible !important;
+}
+.app-header:has(.top-more-menu[open]) .header-tools,
+.app-header:has(.top-more-menu[open]) .quick-strip {
+  overflow: visible !important;
+}
+.top-more-panel {
+  box-sizing: border-box;
+  max-height: min(68dvh, calc(100dvh - 160px)) !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+}
+#onboardingPanel.is-collapsed {
+  display: block !important;
+  height: auto !important;
+  min-height: 44px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  margin-bottom: 6px !important;
+}
+#onboardingPanel[hidden] { display: none !important; }
+#onboardingPanel .onboarding-restore {
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  min-height: 44px !important;
+  padding: 8px 12px !important;
+}
+#onboardingPanel .onboarding-restore span,
+#onboardingPanel .onboarding-restore b { font-size: 12px !important; }
+#onboardingPanel .onboarding-restore span::after,
+#onboardingPanel .onboarding-restore b::after { content: none !important; }
+body.ceo-mode #onboardingPanel {
+  position: relative !important;
+  inset: auto !important;
+  flex: 0 0 auto;
+}
+@media (max-width: 640px), (pointer: coarse) {
+  body:is(.classic-mode, .ceo-mode) #onboardingPanel {
+    position: relative !important;
+    inset: auto !important;
+    width: auto !important;
+    flex: 0 0 auto;
+  }
+}
+body:is(.classic-mode, .ceo-mode) #onboardingPanel:not(.is-collapsed):not([hidden]) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  max-height: min(42dvh, 420px);
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding: 10px !important;
+  border: 1px solid var(--line) !important;
+}
+body:is(.classic-mode, .ceo-mode) #onboardingPanel > div:first-child,
+body:is(.classic-mode, .ceo-mode) #onboardingPanel h3,
+body:is(.classic-mode, .ceo-mode) #onboardingPanel p:not(.eyebrow) {
+  display: block !important;
+}
+#onboardingPanel .onboarding-step-list {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+#onboardingPanel .onboarding-step-list button {
+  grid-template-columns: 20px minmax(0, 1fr);
+}
+#onboardingPanel .onboarding-step-list button small { grid-column: 2; }
+body:is(.classic-mode, .ceo-mode) #onboardingPanel .onboarding-actions button {
+  display: inline-flex !important;
+  align-items: center;
+  min-height: 44px !important;
+}
+#topMenuTools {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+#topMenuTools > summary,
+.settings-data-tools > summary {
+  box-sizing: border-box;
+  min-height: 44px !important;
+  height: auto !important;
+  align-content: center;
+  padding: 10px 12px !important;
+  border: 1px solid var(--line);
+  border-radius: 8px !important;
+  background: rgba(255, 253, 248, 0.88);
+  color: var(--forest);
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  font-weight: 800;
+  cursor: pointer;
+  list-style: none;
+}
+#topMenuTools,
+#topMenuTools > summary {
+  display: block !important;
+  width: 100% !important;
+  inline-size: 100% !important;
+  max-width: none !important;
+  max-inline-size: none !important;
+  min-width: 0 !important;
+  white-space: normal !important;
+  text-align: left !important;
+}
+.menu-utilities > summary::after,
+.settings-data-tools > summary::after {
+  content: "+";
+  float: right;
+  margin-left: 12px;
+  font-size: 18px;
+  line-height: 1;
+}
+.menu-utilities[open] > summary::after,
+.settings-data-tools[open] > summary::after {
+  content: "−";
+}
+.settings-data-tools > summary::-webkit-details-marker {
+  display: none;
+}
+.menu-utility-body {
+  display: grid;
+  gap: 10px;
+  padding-top: 8px;
+}
+.menu-utility-body > #logoutButton {
+  min-height: 44px;
+}
+.settings-primary-actions {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.settings-data-tools {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+.settings-data-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 8px;
+}
+.settings-primary-actions .mini-action,
+.settings-primary-actions select {
+  min-height: 44px;
+}
+.settings-data-actions .mini-action {
+  min-width: 0;
+  white-space: normal;
+}
+@media (max-width: 640px) {
+  .settings-data-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #settingsTaskRecoveryButton { grid-column: 1 / -1; }
+}
+@media (max-height: 520px) {
+  body:is(.classic-mode, .ceo-mode) #onboardingPanel:not(.is-collapsed):not([hidden]) {
+    max-height: 24dvh;
+  }
+}
+@media (min-width: 641px) {
+  body.ceo-mode.day-view-active #dailyDateSwipeZone {
+    --day-arrow-width: 44px !important;
+  }
+  body.ceo-mode #view-day #dailyHeader {
+    grid-template-columns: minmax(0, 1fr) 72px !important;
+  }
+  body.ceo-mode #view-day #dayTitle,
+  body.ceo-mode #view-day #dayTitle .day-title-date {
+    font-size: 16px !important;
+  }
+  body.ceo-mode #view-day #dailyDateSwipeZone:not(.is-current-day) #dayTitle,
+  body.ceo-mode #view-day #dailyDateSwipeZone:not(.is-current-day) .day-title-date {
+    font-size: 14px !important;
+  }
+  body.ceo-mode #view-day #dailyTodayButton {
+    flex: 0 0 44px !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    padding-inline: 4px !important;
+    white-space: nowrap !important;
+  }
+  body.ceo-mode #view-day #dailyCalendarToggle {
+    padding-inline: 3px !important;
+  }
+  body.ceo-mode #view-day .daily-score {
+    width: 72px !important;
+    min-width: 72px !important;
+    max-width: 72px !important;
+    padding-inline: 2px !important;
+  }
+  body.ceo-mode #view-day #dailyCompletion {
+    font-size: min(var(--daily-score-font, 24px), 24px) !important;
+  }
+}

@@ -571,6 +571,7 @@ let daySwipeKey = "";
 let dayPanelProgrammaticScrollUntil = 0;
 let plannerMode = localStorage.getItem("beyondWorkMode") || "";
 let settingsTab = "user";
+let onboardingDefaultCollapsed = null;
 const installationId = getInstallationId();
 const dayPanelOrder = ["week", "main", "memo"];
 let currentDayPanel = "main";
@@ -6100,10 +6101,18 @@ function setupTopViews() {
   if (moreMenu && moreMenu.dataset.navigationBound !== "true") {
     moreMenu.dataset.navigationBound = "true";
     const summary = moreMenu.querySelector("summary");
-    const syncExpandedState = () => summary?.setAttribute("aria-expanded", String(moreMenu.open));
+    const syncExpandedState = () => {
+      summary?.setAttribute("aria-expanded", String(moreMenu.open));
+      if (!moreMenu.open) moreMenu.querySelector("[data-menu-tools]")?.removeAttribute("open");
+    };
     moreMenu.addEventListener("toggle", syncExpandedState);
     document.addEventListener("pointerdown", (event) => {
       if (moreMenu.open && !moreMenu.contains(event.target)) moreMenu.removeAttribute("open");
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !moreMenu.open) return;
+      moreMenu.removeAttribute("open");
+      summary?.focus();
     });
     syncExpandedState();
   }
@@ -7296,6 +7305,8 @@ function applyLanguagePreference() {
   setAttr("#searchPageInput", "placeholder", language === "ko" ? "검색어 또는 질문을 입력하세요. 예: 소풍간 날이 언제이지?" : "Type a search term or question. Example: When was the picnic?");
   setText(".manage-menu-label", language === "ko" ? "더보기" : "More");
   setText(".top-more-heading strong", language === "ko" ? "전체 메뉴" : "All features");
+  setText("[data-menu-tools] > summary", language === "ko" ? "관리 · 보안" : "Manage & security");
+  setText("#settingsDataTools > summary", language === "ko" ? "자료 관리" : "Manage records");
   setText(
     ".top-more-heading small",
     language === "ko" ? "필요한 기능만 간결하게 모았습니다." : "Everything else, kept intentionally simple.",
@@ -8706,16 +8717,20 @@ function renderOnboarding(day) {
   const node = el("onboardingPanel");
   if (!node) return;
   const isToday = iso(selectedDate) === iso(todayInPlanner());
-  const collapsed = localStorage.getItem(ONBOARDING_COLLAPSED_KEY) === "1";
   const steps = getOnboardingSteps(day);
+  const preference = localStorage.getItem(ONBOARDING_COLLAPSED_KEY);
+  const hasWork = steps.some((step) => ["task", "schedule"].includes(step.action) && step.done);
   node.hidden = !isToday;
   if (node.hidden) return;
+  // Choose the automatic layout once per session, not during a first task edit.
+  onboardingDefaultCollapsed ??= hasWork;
+  const collapsed = preference === "1" || (preference !== "0" && onboardingDefaultCollapsed);
   node.classList.toggle("is-collapsed", collapsed);
   if (collapsed) {
     node.innerHTML = `
-      <button class="onboarding-restore" type="button" data-onboarding-toggle>
-        <span>${escapeHtml(getAppLanguage() === "ko" ? "오늘 실행흐름" : "Build Today")}</span>
-        <b>보이기</b>
+      <button class="onboarding-restore" type="button" data-onboarding-toggle aria-expanded="false">
+        <span>${escapeHtml(getAppLanguage() === "ko" ? "계획 · 오늘 평가" : "Plan & daily score")}</span>
+        <b>${escapeHtml(getAppLanguage() === "ko" ? "열기" : "Open")}</b>
       </button>
     `;
     node.querySelector("[data-onboarding-toggle]")?.addEventListener("click", toggleOnboardingPanel);
@@ -8739,7 +8754,7 @@ function renderOnboarding(day) {
     </div>
     <div class="onboarding-actions">
       <button type="button" data-onboarding-action="${escapeAttr(steps.find((step) => !step.done)?.action || "task")}">다음 단계</button>
-      <button type="button" data-onboarding-toggle>숨기기</button>
+      <button type="button" data-onboarding-toggle aria-expanded="true">${escapeHtml(getAppLanguage() === "ko" ? "접기" : "Collapse")}</button>
     </div>
   `;
   node.querySelectorAll("[data-onboarding-action]").forEach((button) => {
@@ -8750,9 +8765,10 @@ function renderOnboarding(day) {
 }
 
 function toggleOnboardingPanel() {
-  const collapsed = localStorage.getItem(ONBOARDING_COLLAPSED_KEY) === "1";
+  const collapsed = el("onboardingPanel")?.classList.contains("is-collapsed");
   localStorage.setItem(ONBOARDING_COLLAPSED_KEY, collapsed ? "0" : "1");
   renderOnboarding(ensureDay());
+  el("onboardingPanel")?.querySelector(collapsed ? "[data-onboarding-action]" : "[data-onboarding-toggle]")?.focus({ preventScroll: true });
 }
 
 function getOnboardingSteps(day = ensureDay()) {

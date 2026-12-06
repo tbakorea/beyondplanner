@@ -16,6 +16,13 @@ test('compact desktop CEO introduction keeps its text readable and tasks reachab
   test.skip(info.project.name !== 'desktop-compact-ceo', 'Narrow desktop CEO workspace');
   await open(context,page);
   await expect(page.locator('#bootScreen')).toHaveCount(0);
+  expect(await page.locator('#dailyCalendarToggle').evaluate(n=>{
+    const text=document.createRange();text.selectNodeContents(n.querySelector('#dayTitle'));
+    const style=getComputedStyle(n);
+    return text.getBoundingClientRect().width<=n.getBoundingClientRect().width-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)+1;
+  })).toBe(true);
+  await expect(page.locator('#onboardingPanel')).toHaveClass(/is-collapsed/);
+  await page.locator('#onboardingPanel [data-onboarding-toggle]').click();
   const title = page.locator('#onboardingPanel h3');
   await expect(title).toBeVisible();
   const box = await title.boundingBox();
