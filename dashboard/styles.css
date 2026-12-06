@@ -25325,10 +25325,6 @@ body:is(.classic-mode, .ceo-mode) #onboardingPanel .onboarding-actions button {
   }
   body.ceo-mode #view-day #dayTitle,
   body.ceo-mode #view-day #dayTitle .day-title-date {
-    font-size: 16px !important;
-  }
-  body.ceo-mode #view-day #dailyDateSwipeZone:not(.is-current-day) #dayTitle,
-  body.ceo-mode #view-day #dailyDateSwipeZone:not(.is-current-day) .day-title-date {
     font-size: 14px !important;
   }
   body.ceo-mode #view-day #dailyTodayButton {

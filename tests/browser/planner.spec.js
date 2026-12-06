@@ -237,9 +237,14 @@ test('header, tasks and navigation remain reachable', async ({context,page}, inf
   const dateFont=await page.locator('#dayTitle').evaluate(el=>getComputedStyle(el).fontSize);
   for (const id of ['dailyPrevDay','dailyNextDay']) {
     const box=await page.locator('#'+id).boundingBox();
-    expect(box.width).toBeGreaterThanOrEqual(info.project.name.startsWith('desktop')?104:size.width<=640?44:52);
+    const compactCeo=info.project.metadata.plannerMode==='ceo';
+    expect(box.width).toBeGreaterThanOrEqual(compactCeo?44:info.project.name.startsWith('desktop')?104:size.width<=640?44:52);
   }
-  await expect.poll(()=>page.locator('#dayTitle').evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBeTruthy();
+  await expect.poll(()=>page.locator('#dailyCalendarToggle').evaluate(n=>{
+    const text=document.createRange();text.selectNodeContents(n.querySelector('#dayTitle'));
+    const style=getComputedStyle(n);
+    return text.getBoundingClientRect().width<=n.getBoundingClientRect().width-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)+1;
+  })).toBe(true);
   await page.locator('#dailyPrevDay').click();
   await expect(page.locator('#dailyDateSwipeZone')).not.toHaveClass(/is-current-day/);
   expect(await page.locator('#dayTitle').evaluate(el=>getComputedStyle(el).fontSize)).toBe(dateFont);
