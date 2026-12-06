@@ -1,0 +1,46 @@
+{
+  "iphone-compact": {
+    "onboardingHeight": 92,
+    "taskHeight": 387.984375,
+    "onboardingActions": 2,
+    "menuActions": 16,
+    "settingsActions": 5
+  },
+  "iphone-large": {
+    "onboardingHeight": 92,
+    "taskHeight": 476,
+    "onboardingActions": 2,
+    "menuActions": 16,
+    "settingsActions": 5
+  },
+  "ipad": {
+    "onboardingHeight": 220,
+    "taskHeight": 526.0625,
+    "onboardingActions": 8,
+    "menuActions": 16,
+    "settingsPointerError": "TimeoutError: locator.click: Timeout 2500ms exceeded.",
+    "settingsActions": 5
+  },
+  "desktop": {
+    "onboardingHeight": 26,
+    "taskHeight": 614.203125,
+    "onboardingActions": 1,
+    "menuActions": 16,
+    "settingsActions": 5
+  },
+  "mac-safari": {
+    "onboardingHeight": 26,
+    "taskHeight": 614.203125,
+    "onboardingActions": 1,
+    "menuActions": 16,
+    "settingsPointerError": "TimeoutError: locator.click: Timeout 2500ms exceeded.",
+    "settingsActions": 5
+  },
+  "compact-ceo": {
+    "onboardingHeight": 313,
+    "taskHeight": 253,
+    "onboardingActions": 8,
+    "menuActions": 16,
+    "settingsActions": 5
+  }
+}

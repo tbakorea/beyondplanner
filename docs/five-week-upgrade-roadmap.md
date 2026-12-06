@@ -49,7 +49,7 @@ the next planned Sunday and accurately record a missed run.
 | Step | Earliest Sunday | Scope | Status |
 | --- | --- | --- | --- |
 | 1 | 2026-11-29 | Measure performance and remove proven redundant work | Released — see run log |
-| 2 | 2026-12-06 | Simplify Today, navigation and settings | Planned |
+| 2 | 2026-12-06 | Simplify Today, navigation and settings | Released — see run log |
 | 3 | 2026-12-13 | Split JavaScript/CSS and lighten feature loading | Planned |
 | 4 | 2026-12-20 | Optimize input, row updates and repeated calculations | Planned |
 | 5 | 2026-12-27 | Cross-device acceptance, regressions and final polish | Planned |
@@ -195,3 +195,36 @@ releases before work so a retry cannot repeat an already completed step.
   keep the immediate data-ready exit and existing save clock. See
   [clockwise opening evidence](performance/intro-clockwise-20261202.md).
   The scheduled upgrade sequence is unchanged.
+- 2026-12-06, step 2: Started from `f263299` on `origin/main` in isolated branch
+  `upgrade/step-2-20261206`. Recovered the prior release's three installation-
+  cancelled browser jobs; its original nine-project matrix then passed. Recorded
+  feature entry points and a same-environment 200-sample baseline plus 200-sample
+  repeat before measuring the final 200-sample candidate. Both comparisons passed
+  all 160 gates each; the largest final median first-usable increase was 4ms.
+  Existing-workday guidance now starts as one planning/assessment entry while
+  explicit preferences and empty-day guidance remain. More groups management
+  and security, Settings groups record utilities, and the narrow CEO pane keeps
+  its full current/future date readable. Existing records and save/load paths,
+  v6 opening media, immediate entry and the actual save clock are preserved.
+  Captured phone task areas grew by 58px, iPad by 176px and compact CEO by 275px;
+  desktop classic task space is unchanged. See
+  [scope](performance/step2-scope-20261206.md) and
+  [measurements and release evidence](performance/step2-results-20261206.md).
+  Product commit `1d75180` was followed by final candidate `9a1d42a`: an existing
+  universal desktop arrow-width test conflicted with the planned 44px CEO target.
+  Wide desktop retains its 104px target; actual text bounds and unchanged date-
+  font checks now protect the complete CEO date. No data assertion or timeout
+  was removed. Local UI/opening and follow-up flows, all 36 compact CEO cases
+  (four intentional profile skips), five general header cases, 19 JS suites and
+  23 Python tests passed. Final
+  [regression CI](https://github.com/tbakorea/beyondplanner/actions/runs/47590887188)
+  and all nine
+  [browser projects](https://github.com/tbakorea/beyondplanner/actions/runs/47590887121)
+  passed. Preview deployment `8318548156` succeeded but direct access remained
+  Vercel-login protected. Final candidate `9a1d42a` was fast-forwarded and pushed
+  to main. Production deployment `8318627568` succeeded; at
+  `2026-12-06T01:11:26Z` public GETs matched all six candidate asset hashes and
+  config reported `supabase-db`. No account records were read or written.
+  The following documentation-only commit records this completed release without
+  changing validated application, test or workflow bytes. No unresolved release
+  blocker remains. Steps 3–5 remain planned for December 13, 20 and 27.

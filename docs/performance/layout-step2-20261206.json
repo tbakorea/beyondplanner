@@ -1,0 +1,1064 @@
+{
+  "iphone-compact": {
+    "onboardingHeight": 44,
+    "taskHeight": 445.984375,
+    "onboardingActions": 1,
+    "guide": {
+      "position": "relative",
+      "height": "44px",
+      "display": "block",
+      "buttonPosition": "static"
+    },
+    "date": [
+      {
+        "id": "dailyDateSwipeZone",
+        "display": "grid",
+        "width": "304px",
+        "minWidth": "0px",
+        "maxWidth": "100%",
+        "columns": "44px 210px 44px",
+        "font": "15px",
+        "box": {
+          "x": 12,
+          "y": 82,
+          "width": 304,
+          "height": 36,
+          "top": 82,
+          "right": 316,
+          "bottom": 118,
+          "left": 12
+        }
+      },
+      {
+        "id": "dailyPrevDay",
+        "display": "flex",
+        "width": "44px",
+        "minWidth": "44.000008px",
+        "maxWidth": "100%",
+        "columns": "none",
+        "font": "28px",
+        "box": {
+          "x": 12,
+          "y": 83,
+          "width": 44,
+          "height": 34,
+          "top": 83,
+          "right": 56,
+          "bottom": 117,
+          "left": 12
+        }
+      },
+      {
+        "id": "dailyCalendarToggle",
+        "display": "flex",
+        "width": "210px",
+        "minWidth": "0px",
+        "maxWidth": "none",
+        "columns": "none",
+        "font": "15px",
+        "box": {
+          "x": 59,
+          "y": 82,
+          "width": 210,
+          "height": 36,
+          "top": 82,
+          "right": 269,
+          "bottom": 118,
+          "left": 59
+        }
+      },
+      {
+        "id": "dayTitle",
+        "display": "block",
+        "width": "206px",
+        "minWidth": "0px",
+        "maxWidth": "100%",
+        "columns": "none",
+        "font": "17.16px",
+        "box": {
+          "x": 61,
+          "y": 90.5,
+          "width": 206,
+          "height": 19,
+          "top": 90.5,
+          "right": 267,
+          "bottom": 109.5,
+          "left": 61
+        }
+      },
+      {
+        "id": "day-title-date",
+        "display": "inline-block",
+        "width": "147.96875px",
+        "minWidth": "0px",
+        "maxWidth": "none",
+        "columns": "none",
+        "font": "17.16px",
+        "box": {
+          "x": 90.015625,
+          "y": 90.5,
+          "width": 147.96875,
+          "height": 17,
+          "top": 90.5,
+          "right": 237.984375,
+          "bottom": 107.5,
+          "left": 90.015625
+        }
+      },
+      {
+        "id": "dailyNextDay",
+        "display": "flex",
+        "width": "44px",
+        "minWidth": "44.000008px",
+        "maxWidth": "100%",
+        "columns": "none",
+        "font": "28px",
+        "box": {
+          "x": 272,
+          "y": 83,
+          "width": 44,
+          "height": 34,
+          "top": 83,
+          "right": 316,
+          "bottom": 117,
+          "left": 272
+        }
+      },
+      {
+        "id": "dailyTodayButton",
+        "display": "none",
+        "width": "42px",
+        "minWidth": "50px",
+        "maxWidth": "100%",
+        "columns": "none",
+        "font": "14px",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      }
+    ],
+    "header": [
+      {
+        "class": "page-title daily-title",
+        "display": "grid",
+        "width": "376px",
+        "padding": "4px 5px",
+        "gap": "4px",
+        "columns": "304px 56px",
+        "flex": "0 0 44px"
+      },
+      {
+        "class": "daily-heading",
+        "display": "block",
+        "width": "304px",
+        "padding": "0px",
+        "gap": "normal",
+        "columns": "none",
+        "flex": "0 1 auto"
+      },
+      {
+        "class": "daily-score",
+        "display": "grid",
+        "width": "56px",
+        "padding": "4px",
+        "gap": "2px",
+        "columns": "49.671875px",
+        "flex": "0 1 auto"
+      }
+    ],
+    "menuActions": 5,
+    "settingsActions": 3
+  },
+  "iphone-large": {
+    "onboardingHeight": 44,
+    "taskHeight": 534,
+    "onboardingActions": 1,
+    "guide": {
+      "position": "relative",
+      "height": "44px",
+      "display": "block",
+      "buttonPosition": "static"
+    },
+    "date": [
+      {
+        "id": "dailyDateSwipeZone",
+        "display": "grid",
+        "width": "341.953125px",
+        "minWidth": "0px",
+        "maxWidth": "100%",
+        "columns": "48px 239.953125px 48px",
+        "font": "15px",
+        "box": {
+          "x": 12,
+          "y": 82,
+          "width": 341.953125,
+          "height": 36,
+          "top": 82,
+          "right": 353.953125,
+          "bottom": 118,
+          "left": 12
+        }
+      },
+      {
+        "id": "dailyPrevDay",
+        "display": "flex",
+        "width": "48px",
+        "minWidth": "48px",
+        "maxWidth": "100%",
+        "columns": "none",
+        "font": "28px",
+        "box": {
+          "x": 12,
+          "y": 83,
+          "width": 48,
+          "height": 34,
+          "top": 83,
+          "right": 60,
+          "bottom": 117,
+          "left": 12
+        }
+      },
+      {
+        "id": "dailyCalendarToggle",
+        "display": "flex",
+        "width": "239.953125px",
+        "minWidth": "0px",
+        "maxWidth": "none",
+        "columns": "none",
+        "font": "15px",
+        "box": {
+          "x": 63,
+          "y": 82,
+          "width": 239.953125,
+          "height": 36,
+          "top": 82,
+          "right": 302.953125,
+          "bottom": 118,
+          "left": 63
+        }
+      },
+      {
+        "id": "dayTitle",
+        "display": "block",
+        "width": "235.953125px",
+        "minWidth": "0px",
+        "maxWidth": "100%",
+        "columns": "none",
+        "font": "19.995001px",
+        "box": {
+          "x": 65,
+          "y": 89.5,
+          "width": 235.953125,
+          "height": 21,
+          "top": 89.5,
+          "right": 300.953125,
+          "bottom": 110.5,
+          "left": 65
+        }
+      },
+      {
+        "id": "day-title-date",
+        "display": "inline-block",
+        "width": "168.359375px",
+        "minWidth": "0px",
+        "maxWidth": "none",
+        "columns": "none",
+        "font": "19.995001px",
+        "box": {
+          "x": 98.796875,
+          "y": 89.5,
+          "width": 168.359375,
+          "height": 19,
+          "top": 89.5,
+          "right": 267.15625,
+          "bottom": 108.5,
+          "left": 98.796875
+        }
+      },
+      {
+        "id": "dailyNextDay",
+        "display": "flex",
+        "width": "48px",
+        "minWidth": "48px",
+        "maxWidth": "100%",
+        "columns": "none",
+        "font": "28px",
+        "box": {
+          "x": 305.953125,
+          "y": 83,
+          "width": 48,
+          "height": 34,
+          "top": 83,
+          "right": 353.953125,
+          "bottom": 117,
+          "left": 305.953125
+        }
+      },
+      {
+        "id": "dailyTodayButton",
+        "display": "none",
+        "width": "42px",
+        "minWidth": "50px",
+        "maxWidth": "100%",
+        "columns": "none",
+        "font": "14px",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      }
+    ],
+    "header": [
+      {
+        "class": "page-title daily-title",
+        "display": "grid",
+        "width": "416px",
+        "padding": "4px 5px",
+        "gap": "4px",
+        "columns": "341.953125px 58.046875px",
+        "flex": "0 0 44px"
+      },
+      {
+        "class": "daily-heading",
+        "display": "block",
+        "width": "341.953125px",
+        "padding": "0px",
+        "gap": "normal",
+        "columns": "none",
+        "flex": "0 1 auto"
+      },
+      {
+        "class": "daily-score",
+        "display": "grid",
+        "width": "58.046875px",
+        "padding": "4px",
+        "gap": "2px",
+        "columns": "55.296875px",
+        "flex": "0 1 auto"
+      }
+    ],
+    "menuActions": 5,
+    "settingsActions": 3
+  },
+  "ipad": {
+    "onboardingHeight": 44,
+    "taskHeight": 702.0625,
+    "onboardingActions": 1,
+    "guide": {
+      "position": "relative",
+      "height": "44px",
+      "display": "block",
+      "buttonPosition": "static"
+    },
+    "date": [
+      {
+        "id": "dailyDateSwipeZone",
+        "display": "grid",
+        "width": "636px",
+        "minWidth": "0px",
+        "maxWidth": "none",
+        "columns": "52px 518px 52px",
+        "font": "16px",
+        "box": {
+          "x": 16,
+          "y": 72.625,
+          "width": 636,
+          "height": 38,
+          "top": 72.625,
+          "right": 652,
+          "bottom": 110.625,
+          "left": 16
+        }
+      },
+      {
+        "id": "dailyPrevDay",
+        "display": "flex",
+        "width": "52px",
+        "minWidth": "52px",
+        "maxWidth": "100%",
+        "columns": "none",
+        "font": "24px",
+        "box": {
+          "x": 16,
+          "y": 73.625,
+          "width": 52,
+          "height": 36,
+          "top": 73.625,
+          "right": 68,
+          "bottom": 109.625,
+          "left": 16
+        }
+      },
+      {
+        "id": "dailyCalendarToggle",
+        "display": "flex",
+        "width": "518px",
+        "minWidth": "0px",
+        "maxWidth": "none",
+        "columns": "none",
+        "font": "16px",
+        "box": {
+          "x": 75,
+          "y": 72.625,
+          "width": 518,
+          "height": 38,
+          "top": 72.625,
+          "right": 593,
+          "bottom": 110.625,
+          "left": 75
+        }
+      },
+      {
+        "id": "dayTitle",
+        "display": "flex",
+        "width": "502px",
+        "minWidth": "0px",
+        "maxWidth": "100%",
+        "columns": "none",
+        "font": "24px",
+        "box": {
+          "x": 83,
+          "y": 79.625,
+          "width": 502,
+          "height": 24,
+          "top": 79.625,
+          "right": 585,
+          "bottom": 103.625,
+          "left": 83
+        }
+      },
+      {
+        "id": "day-title-date",
+        "display": "block",
+        "width": "197px",
+        "minWidth": "0px",
+        "maxWidth": "none",
+        "columns": "none",
+        "font": "24px",
+        "box": {
+          "x": 235.5,
+          "y": 79.625,
+          "width": 197,
+          "height": 24,
+          "top": 79.625,
+          "right": 432.5,
+          "bottom": 103.625,
+          "left": 235.5
+        }
+      },
+      {
+        "id": "dailyNextDay",
+        "display": "flex",
+        "width": "52px",
+        "minWidth": "52px",
+        "maxWidth": "100%",
+        "columns": "none",
+        "font": "24px",
+        "box": {
+          "x": 600,
+          "y": 73.625,
+          "width": 52,
+          "height": 36,
+          "top": 73.625,
+          "right": 652,
+          "bottom": 109.625,
+          "left": 600
+        }
+      },
+      {
+        "id": "dailyTodayButton",
+        "display": "none",
+        "width": "auto",
+        "minWidth": "52px",
+        "maxWidth": "68px",
+        "columns": "none",
+        "font": "12px",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      }
+    ],
+    "header": [
+      {
+        "class": "page-title daily-title",
+        "display": "grid",
+        "width": "754px",
+        "padding": "5px 8px",
+        "gap": "8px",
+        "columns": "636px 92px",
+        "flex": "0 0 auto"
+      },
+      {
+        "class": "daily-heading",
+        "display": "block",
+        "width": "636px",
+        "padding": "0px",
+        "gap": "normal",
+        "columns": "none",
+        "flex": "0 1 auto"
+      },
+      {
+        "class": "daily-score",
+        "display": "grid",
+        "width": "92px",
+        "padding": "5px 8px",
+        "gap": "2px",
+        "columns": "74px",
+        "flex": "0 1 auto"
+      }
+    ],
+    "menuActions": 5,
+    "settingsActions": 3
+  },
+  "desktop": {
+    "onboardingHeight": 44,
+    "taskHeight": 614.203125,
+    "onboardingActions": 1,
+    "guide": {
+      "position": "fixed",
+      "height": "44px",
+      "display": "block",
+      "buttonPosition": "static"
+    },
+    "date": [
+      {
+        "id": "dailyDateSwipeZone",
+        "display": "flex",
+        "width": "1191.94px",
+        "minWidth": "0px",
+        "maxWidth": "none",
+        "columns": "104px minmax(0px, 1fr) 104px",
+        "font": "16px",
+        "box": {
+          "x": 26.9375,
+          "y": 85.9375,
+          "width": 1191.9375,
+          "height": 48,
+          "top": 85.9375,
+          "right": 1218.875,
+          "bottom": 133.9375,
+          "left": 26.9375
+        }
+      },
+      {
+        "id": "dailyPrevDay",
+        "display": "flex",
+        "width": "104px",
+        "minWidth": "104px",
+        "maxWidth": "100%",
+        "columns": "none",
+        "font": "21.856px",
+        "box": {
+          "x": 26.9375,
+          "y": 91.9375,
+          "width": 104,
+          "height": 36,
+          "top": 91.9375,
+          "right": 130.9375,
+          "bottom": 127.9375,
+          "left": 26.9375
+        }
+      },
+      {
+        "id": "dailyCalendarToggle",
+        "display": "flex",
+        "width": "967.938px",
+        "minWidth": "0px",
+        "maxWidth": "none",
+        "columns": "none",
+        "font": "16px",
+        "box": {
+          "x": 138.9375,
+          "y": 85.9375,
+          "width": 967.9375,
+          "height": 48,
+          "top": 85.9375,
+          "right": 1106.875,
+          "bottom": 133.9375,
+          "left": 138.9375
+        }
+      },
+      {
+        "id": "dayTitle",
+        "display": "flex",
+        "width": "940.625px",
+        "minWidth": "0px",
+        "maxWidth": "100%",
+        "columns": "none",
+        "font": "30.735px",
+        "box": {
+          "x": 152.59375,
+          "y": 94.5625,
+          "width": 940.625,
+          "height": 30.734375,
+          "top": 94.5625,
+          "right": 1093.21875,
+          "bottom": 125.296875,
+          "left": 152.59375
+        }
+      },
+      {
+        "id": "day-title-date",
+        "display": "block",
+        "width": "251.266px",
+        "minWidth": "0px",
+        "maxWidth": "none",
+        "columns": "none",
+        "font": "30.735px",
+        "box": {
+          "x": 497.265625,
+          "y": 94.5625,
+          "width": 251.265625,
+          "height": 30.734375,
+          "top": 94.5625,
+          "right": 748.53125,
+          "bottom": 125.296875,
+          "left": 497.265625
+        }
+      },
+      {
+        "id": "dailyNextDay",
+        "display": "flex",
+        "width": "104px",
+        "minWidth": "104px",
+        "maxWidth": "100%",
+        "columns": "none",
+        "font": "21.856px",
+        "box": {
+          "x": 1114.875,
+          "y": 91.9375,
+          "width": 104,
+          "height": 36,
+          "top": 91.9375,
+          "right": 1218.875,
+          "bottom": 127.9375,
+          "left": 1114.875
+        }
+      },
+      {
+        "id": "dailyTodayButton",
+        "display": "none",
+        "width": "60px",
+        "minWidth": "60px",
+        "maxWidth": "60px",
+        "columns": "none",
+        "font": "13.66px",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      }
+    ],
+    "header": [
+      {
+        "class": "page-title daily-title",
+        "display": "grid",
+        "width": "1341.44px",
+        "padding": "5px 13.66px",
+        "gap": "10.928px",
+        "columns": "1191.94px 109.266px",
+        "flex": "0 1 auto"
+      },
+      {
+        "class": "daily-heading",
+        "display": "block",
+        "width": "1191.94px",
+        "padding": "0px",
+        "gap": "normal",
+        "columns": "none",
+        "flex": "0 1 auto"
+      },
+      {
+        "class": "daily-score",
+        "display": "grid",
+        "width": "109.266px",
+        "padding": "5px 10.928px",
+        "gap": "2px",
+        "columns": "85.4219px",
+        "flex": "0 1 auto"
+      }
+    ],
+    "menuActions": 5,
+    "settingsActions": 3
+  },
+  "mac-safari": {
+    "onboardingHeight": 44,
+    "taskHeight": 614.203125,
+    "onboardingActions": 1,
+    "guide": {
+      "position": "fixed",
+      "height": "44px",
+      "display": "block",
+      "buttonPosition": "static"
+    },
+    "date": [
+      {
+        "id": "dailyDateSwipeZone",
+        "display": "flex",
+        "width": "1257.390625px",
+        "minWidth": "0px",
+        "maxWidth": "none",
+        "columns": "104px minmax(0px, 1fr) 104px",
+        "font": "16px",
+        "box": {
+          "x": 27.953125,
+          "y": 85.9375,
+          "width": 1257.390625,
+          "height": 48,
+          "top": 85.9375,
+          "right": 1285.34375,
+          "bottom": 133.9375,
+          "left": 27.953125
+        }
+      },
+      {
+        "id": "dailyPrevDay",
+        "display": "flex",
+        "width": "104px",
+        "minWidth": "104px",
+        "maxWidth": "100%",
+        "columns": "none",
+        "font": "22px",
+        "box": {
+          "x": 27.953125,
+          "y": 91.9375,
+          "width": 104,
+          "height": 36,
+          "top": 91.9375,
+          "right": 131.953125,
+          "bottom": 127.9375,
+          "left": 27.953125
+        }
+      },
+      {
+        "id": "dailyCalendarToggle",
+        "display": "flex",
+        "width": "1033.390625px",
+        "minWidth": "0px",
+        "maxWidth": "none",
+        "columns": "none",
+        "font": "16px",
+        "box": {
+          "x": 139.953125,
+          "y": 85.9375,
+          "width": 1033.390625,
+          "height": 48,
+          "top": 85.9375,
+          "right": 1173.34375,
+          "bottom": 133.9375,
+          "left": 139.953125
+        }
+      },
+      {
+        "id": "dayTitle",
+        "display": "flex",
+        "width": "1005.390625px",
+        "minWidth": "0px",
+        "maxWidth": "100%",
+        "columns": "none",
+        "font": "32.399998px",
+        "box": {
+          "x": 153.953125,
+          "y": 93.9375,
+          "width": 1005.390625,
+          "height": 32,
+          "top": 93.9375,
+          "right": 1159.34375,
+          "bottom": 125.9375,
+          "left": 153.953125
+        }
+      },
+      {
+        "id": "day-title-date",
+        "display": "block",
+        "width": "264.5px",
+        "minWidth": "0px",
+        "maxWidth": "none",
+        "columns": "none",
+        "font": "32.399998px",
+        "box": {
+          "x": 524.390625,
+          "y": 93.9375,
+          "width": 264.5,
+          "height": 32,
+          "top": 93.9375,
+          "right": 788.890625,
+          "bottom": 125.9375,
+          "left": 524.390625
+        }
+      },
+      {
+        "id": "dailyNextDay",
+        "display": "flex",
+        "width": "104px",
+        "minWidth": "104px",
+        "maxWidth": "100%",
+        "columns": "none",
+        "font": "22px",
+        "box": {
+          "x": 1181.34375,
+          "y": 91.9375,
+          "width": 104,
+          "height": 36,
+          "top": 91.9375,
+          "right": 1285.34375,
+          "bottom": 127.9375,
+          "left": 1181.34375
+        }
+      },
+      {
+        "id": "dailyTodayButton",
+        "display": "none",
+        "width": "60px",
+        "minWidth": "60px",
+        "maxWidth": "60px",
+        "columns": "none",
+        "font": "14px",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      }
+    ],
+    "header": [
+      {
+        "class": "page-title daily-title",
+        "display": "grid",
+        "width": "1414.09375px",
+        "padding": "5px 14px",
+        "gap": "11.52px",
+        "columns": "1257.390625px 115.1875px",
+        "flex": "0 1 auto"
+      },
+      {
+        "class": "daily-heading",
+        "display": "block",
+        "width": "1257.390625px",
+        "padding": "0px",
+        "gap": "normal",
+        "columns": "none",
+        "flex": "0 1 auto"
+      },
+      {
+        "class": "daily-score",
+        "display": "grid",
+        "width": "115.1875px",
+        "padding": "5px 11.52px",
+        "gap": "2px",
+        "columns": "90.15625px",
+        "flex": "0 1 auto"
+      }
+    ],
+    "menuActions": 5,
+    "settingsActions": 3
+  },
+  "compact-ceo": {
+    "onboardingHeight": 44,
+    "taskHeight": 528,
+    "onboardingActions": 1,
+    "guide": {
+      "position": "relative",
+      "height": "44px",
+      "display": "block",
+      "buttonPosition": "static"
+    },
+    "date": [
+      {
+        "id": "dailyDateSwipeZone",
+        "display": "flex",
+        "width": "284px",
+        "minWidth": "0px",
+        "maxWidth": "none",
+        "columns": "44px minmax(0px, 1fr) 44px",
+        "font": "16px",
+        "box": {
+          "x": 28,
+          "y": 165,
+          "width": 284,
+          "height": 38,
+          "top": 165,
+          "right": 312,
+          "bottom": 203,
+          "left": 28
+        }
+      },
+      {
+        "id": "dailyPrevDay",
+        "display": "flex",
+        "width": "44px",
+        "minWidth": "44px",
+        "maxWidth": "100%",
+        "columns": "none",
+        "font": "30px",
+        "box": {
+          "x": 28,
+          "y": 164,
+          "width": 44,
+          "height": 40,
+          "top": 164,
+          "right": 72,
+          "bottom": 204,
+          "left": 28
+        }
+      },
+      {
+        "id": "dailyCalendarToggle",
+        "display": "flex",
+        "width": "180px",
+        "minWidth": "0px",
+        "maxWidth": "none",
+        "columns": "none",
+        "font": "16px",
+        "box": {
+          "x": 80,
+          "y": 165,
+          "width": 180,
+          "height": 38,
+          "top": 165,
+          "right": 260,
+          "bottom": 203,
+          "left": 80
+        }
+      },
+      {
+        "id": "dayTitle",
+        "display": "flex",
+        "width": "174px",
+        "minWidth": "0px",
+        "maxWidth": "100%",
+        "columns": "none",
+        "font": "14px",
+        "box": {
+          "x": 83,
+          "y": 177,
+          "width": 174,
+          "height": 14,
+          "top": 177,
+          "right": 257,
+          "bottom": 191,
+          "left": 83
+        }
+      },
+      {
+        "id": "day-title-date",
+        "display": "block",
+        "width": "123.984px",
+        "minWidth": "0px",
+        "maxWidth": "none",
+        "columns": "none",
+        "font": "14px",
+        "box": {
+          "x": 108,
+          "y": 177,
+          "width": 123.984375,
+          "height": 14,
+          "top": 177,
+          "right": 231.984375,
+          "bottom": 191,
+          "left": 108
+        }
+      },
+      {
+        "id": "dailyNextDay",
+        "display": "flex",
+        "width": "44px",
+        "minWidth": "44px",
+        "maxWidth": "100%",
+        "columns": "none",
+        "font": "30px",
+        "box": {
+          "x": 268,
+          "y": 164,
+          "width": 44,
+          "height": 40,
+          "top": 164,
+          "right": 312,
+          "bottom": 204,
+          "left": 268
+        }
+      },
+      {
+        "id": "dailyTodayButton",
+        "display": "none",
+        "width": "44px",
+        "minWidth": "44px",
+        "maxWidth": "44px",
+        "columns": "none",
+        "font": "16px",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      }
+    ],
+    "header": [
+      {
+        "class": "page-title daily-title",
+        "display": "grid",
+        "width": "384px",
+        "padding": "5px 9px",
+        "gap": "8px",
+        "columns": "284px 72px",
+        "flex": "0 0 auto"
+      },
+      {
+        "class": "daily-heading",
+        "display": "block",
+        "width": "284px",
+        "padding": "0px",
+        "gap": "normal",
+        "columns": "none",
+        "flex": "0 1 auto"
+      },
+      {
+        "class": "daily-score",
+        "display": "grid",
+        "width": "72px",
+        "padding": "5px 2px",
+        "gap": "2px",
+        "columns": "66px",
+        "flex": "0 1 auto"
+      }
+    ],
+    "menuActions": 5,
+    "settingsActions": 3
+  }
+}
