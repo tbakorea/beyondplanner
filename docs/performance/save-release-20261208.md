@@ -92,3 +92,10 @@ DB 대기 중 마지막 화면 유지 및 DB 준비 즉시 진입 조건을 그�
 종료 대기 timeout 10초도 늘리지 않는다. 앱/영상 파일은 변경하지 않는다.
 이 변경은 관찰된 artificial-seek 실패를 실제 제품 경로와 구분하기 위한 것으로,
 모든 환경의 디코더 문제를 해결했다는 주장은 하지 않는다.
+
+영상의 자연 재생/즉시 진입/차단 대비/동작 줄이기 검사 **20건**이 로컬 네 환경에서
+통과했다. 최종 검사 후보 `d121ef492f02540e54fd9bff9a7cc13c44785360`의
+[회귀 CI](https://github.com/tbakorea/beyondplanner/actions/runs/48051019812)와
+[브라우저 CI](https://github.com/tbakorea/beyondplanner/actions/runs/48051019811)는
+**9개 프로젝트 모두 통과**했다. 날짜 보완 후보 `81e05ac`의 전체 CI도 통과했다.
+최종 기록 후속 커밋은 문서만 바꾸며 앱·테스트·workflow는 최종 검사 후보와 같다.

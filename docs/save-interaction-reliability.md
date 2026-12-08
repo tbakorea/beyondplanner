@@ -29,8 +29,8 @@ unchanged local app passed; those repetitions alone did not disprove the race.
 
 Automatic alignment and its correction now explicitly request `instant`.
 Explicit user paging retains smooth motion. No controls are replaced, and no
-extra startup wait is introduced. The asset query version is advanced so old
-HTML requests a distinct version of the updated application script.
+extra startup wait is introduced. The asset query version is advanced so newly
+fetched HTML requests a distinct version of the updated application script.
 
 This fixes the demonstrated moving-target defect. It is not a forensic claim
 that every previous browser failure or reported account incident had this cause.
