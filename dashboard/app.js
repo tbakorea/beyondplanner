@@ -11407,10 +11407,12 @@ function scrollDayPanel(panel, behavior = "smooth") {
   updateDayGuideState();
   const left = target.offsetLeft;
   window.requestAnimationFrame(() => {
-    node.scrollTo({ left, behavior });
+    // "auto" inherits CSS scroll-behavior:smooth. Startup/resize alignment
+    // must finish immediately so a completion target cannot slide under a tap.
+    node.scrollTo({ left, behavior: behavior === "auto" ? "instant" : behavior });
     if (behavior === "auto") {
       window.setTimeout(() => {
-        if (Math.abs(node.scrollLeft - left) > 4) node.scrollTo({ left, behavior: "auto" });
+        if (Math.abs(node.scrollLeft - left) > 4) node.scrollTo({ left, behavior: "instant" });
       }, 80);
     }
   });
