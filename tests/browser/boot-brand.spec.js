@@ -66,9 +66,10 @@ test('the film settles and holds its final check pose while the database is pend
   try {
     const video=page.locator('#bootBrandVideo');
     await expect.poll(()=>video.evaluate(v=>v.readyState)).toBeGreaterThanOrEqual(2);
-    // Autoplay/progress is checked separately above. Seek into the tail to
-    // verify end/hold semantics independently of a software decoder's speed.
-    await video.evaluate(async v=>{v.currentTime=v.duration-0.25;await v.play();});
+    // Exercise the production path: natural autoplay through the final frame.
+    // A CI tail-seek fixture stopped at duration-epsilon without an ended event;
+    // the application itself never performs that artificial seek.
+    await expect.poll(()=>video.evaluate(v=>v.currentTime)).toBeGreaterThan(0.12);
     await expect.poll(()=>video.evaluate(v=>({ended:v.ended,paused:v.paused,time:v.currentTime})),{timeout:10000})
       .toEqual(expect.objectContaining({ended:true,paused:true}));
     expect(await video.evaluate(v=>({loop:v.loop,paused:v.paused}))).toEqual({loop:false,paused:true});
