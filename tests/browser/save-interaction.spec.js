@@ -33,6 +33,8 @@ test('automatic panel alignment is instant even when CSS requests smooth scrolli
 });
 
 test('completion paints before acknowledgement and never claims an unconfirmed save',async({context,page,request},info)=>{
+  const initial=await(await request.get('/qa/snapshot')).json();
+  const today=Object.keys(initial.state.days).sort().at(-1);
   await open(context,page,info);
   let release,posting=false;
   const gate=new Promise(resolve=>{release=resolve;});
@@ -48,7 +50,6 @@ test('completion paints before acknowledgement and never claims an unconfirmed s
     await expect.poll(()=>posting).toBe(true);
     await expect(page.locator('#topSaveStatus')).not.toHaveAttribute('data-save-state','saved');
     const snapshot=await(await request.get('/qa/snapshot')).json();
-    const today=Object.keys(snapshot.state.days).sort().at(-1);
     expect(snapshot.state.days[today].tasks.A[0].done).toBe(false);
     const second=page.locator('#taskBoard .task-row').filter({has:page.locator('input[value="QA 업무 02"]')});
     await second.locator('.task-cycle').click();
@@ -106,6 +107,8 @@ test('sleeping offline edits preserve both newer completions from other devices'
 });
 
 test('closing immediately after an offline completion preserves it through restart and reconnect',async({context,page,request},info)=>{
+  const initial=await(await request.get('/qa/snapshot')).json();
+  const today=Object.keys(initial.state.days).sort().at(-1);
   await open(context,page,info);
   let offline=true;
   await context.route('**/api/state',route=>offline&&route.request().method()==='POST'?route.abort():route.continue());
@@ -121,7 +124,6 @@ test('closing immediately after an offline completion preserves it through resta
   await page.evaluate(()=>window.dispatchEvent(new Event('online')));
   await expect(page.locator('#topSaveStatus')).toHaveAttribute('data-save-state','saved');
   const snapshot=await(await request.get('/qa/snapshot')).json();
-  const today=Object.keys(snapshot.state.days).sort().at(-1);
   expect(snapshot.state.days[today].tasks.A[0].done).toBe(true);
   expect(snapshot.state.days[today].tasks.A[1].done).toBe(false);
   await page.reload();
