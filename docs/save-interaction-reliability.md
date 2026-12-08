@@ -66,5 +66,5 @@ diagnostic runs use trace-off because this host can stall while archiving a
 failed WebKit trace; the repository retains trace-on-failure for remote CI.
 
 Final validation, performance comparisons and deployment evidence are recorded
-in the release follow-up. These are browser-engine fixtures, not physical
+in [the release follow-up](performance/save-release-20261208.md). These are browser-engine fixtures, not physical
 iPhone/iPad testing or live Supabase account acceptance.

@@ -149,6 +149,16 @@ releases before work so a retry cannot repeat an already completed step.
 
 ## Run log
 
+- 2026-12-08, separate App Store readiness request: candidate `83cec01` fixes
+  automatic pager alignment inheriting CSS smooth motion and moving the first
+  completion target during a press. A deterministic old-source missed-click
+  reproduction fails; the fixed version, four new save/restart/multi-context
+  journeys, 19 JS suites, 23 Python tests and all nine remote browser projects
+  pass. Baseline/repeat/candidate measurements preserve all 600 samples and pass
+  both 160-gate comparisons. Production `8376709729` matches all six measured
+  assets. Save/load APIs, DB rules, v6 and existing user records are unchanged.
+  See [release evidence](performance/save-release-20261208.md). This is not
+  early execution of steps 3–5; their scheduled dates remain unchanged.
 - 2026-11-27: Roadmap prepared. No upgrade step executed yet. Existing opening
   speed and the current brand/save-clock designs are the protected baseline.
 - 2026-11-29, step 1: Began from `ec721c9` in isolated branch
