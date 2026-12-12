@@ -25507,7 +25507,7 @@ body:is(.classic-mode, .ceo-mode) #onboardingPanel .onboarding-actions button {
   color: #fff !important;
   box-shadow: none !important;
 }
-#planner-app .memo-list-item.is-active {
+#planner-app:is(.classic-mode, .ceo-mode) .memo-list-item.is-active {
   background: #eef2ef !important;
   border-color: var(--forest) !important;
 }
