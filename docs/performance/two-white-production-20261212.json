@@ -1,0 +1,34 @@
+{
+  "checkedAt": "2026-12-12T04:41:22.941777+00:00",
+  "sourceCommit": "d7a82d3f0fbabd854d3517510d5575df4b934676",
+  "deploymentId": "8489924951",
+  "readOnly": true,
+  "accountRecordsAccessed": false,
+  "assets": {
+    "index.html": {
+      "sha256": "aa0bb4aa80dd0f4c12b87522a04bd87f4477aeb1cba9bcbdfc25e7bef3004b57",
+      "matches": true
+    },
+    "styles.css": {
+      "sha256": "ab00a837811c6e98ea944cf3d18299e8d9314c977ebdd7c0896a8ad100cf46ef",
+      "matches": true
+    },
+    "assets/boot/beyond-planner-intro-v6.jpg": {
+      "sha256": "ea808d56feb2a80a9338cc0622d827b83785a3f7cf8be69fdd7551c7641006a6",
+      "matches": true
+    },
+    "assets/boot/beyond-planner-intro-v6.mp4": {
+      "sha256": "f7130b0626f8e7cb1198b544180ce988194373881b42593c25252c9168e8b2fc",
+      "matches": true
+    },
+    "data.js": {
+      "sha256": "10d9a6ce3c4e230238bcc9863b6c5f5e3d5bb70335cc13f9bf4c658cf00c63bb",
+      "matches": true
+    },
+    "app.js": {
+      "sha256": "142c60a86450c46eedb499bd209ee2cc2ae941225cdb8de4cbf74df4152dcd9c",
+      "matches": true
+    }
+  },
+  "dbStorage": "supabase-db"
+}
