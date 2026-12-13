@@ -51,5 +51,5 @@ async function runCanonicalStartupRegression(source) {
 
 if(typeof require!=="undefined"&&require.main===module){
   const fs=require("node:fs"),path=require("node:path");
-  runCanonicalStartupRegression(fs.readFileSync(path.join(__dirname,"../dashboard/app.js"),"utf8")).then(console.log).catch(error=>{console.error(error);process.exitCode=1;});
+  runCanonicalStartupRegression(require('../scripts/planner-assets.cjs').readPlannerSource()).then(console.log).catch(error=>{console.error(error);process.exitCode=1;});
 }

@@ -1,5 +1,5 @@
 const fs=require('node:fs'),assert=require('node:assert/strict');
-const source=fs.readFileSync(require('node:path').join(__dirname,'../dashboard/app.js'),'utf8');
+const source=require('../scripts/planner-assets.cjs').readPlannerSource();
 const program=source.slice(0,source.lastIndexOf('\nsetup().catch('));
 const storage=new Map([['beyondWorkAuthSession.v1',JSON.stringify({email:'weekly-qa@example.test',provider:'supabase',accessToken:'fixture-only',expiresAt:4102444800})]]);
 const win={location:{search:'',pathname:'/dashboard/index.html',hash:''},setTimeout:()=>1,clearTimeout:()=>{}};

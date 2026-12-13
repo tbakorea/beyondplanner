@@ -51,5 +51,5 @@ function runCarryoverEditRegression(source) {
 }
 if(typeof require!=="undefined"&&require.main===module){
   const fs=require("node:fs"),path=require("node:path");
-  console.log(runCarryoverEditRegression(fs.readFileSync(path.join(__dirname,"../dashboard/app.js"),"utf8")));
+  console.log(runCarryoverEditRegression(require('../scripts/planner-assets.cjs').readPlannerSource()));
 }

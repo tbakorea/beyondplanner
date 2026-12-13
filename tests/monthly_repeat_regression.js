@@ -1,7 +1,7 @@
 // Execute the complete production module, with only browser storage/DOM replaced.
 const fs = require('node:fs');
 const path = require('node:path');
-const source = fs.readFileSync(path.join(__dirname, '../dashboard/app.js'), 'utf8');
+const source = require('../scripts/planner-assets.cjs').readPlannerSource();
 const program = source.slice(0, source.lastIndexOf('\nsetup().catch('));
 const cache = new Map([['beyondWorkAuthSession.v1', JSON.stringify({email:'repeat-qa@example.test',provider:'supabase',accessToken:'fixture-only',expiresAt:4102444800})]]);
 const storage = {getItem:key=>cache.get(key)||null,setItem:(key,value)=>cache.set(key,value),removeItem:key=>cache.delete(key)};

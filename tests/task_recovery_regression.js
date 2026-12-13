@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs');
-const source=fs.readFileSync(require('node:path').join(__dirname,'../dashboard/app.js'),'utf8');
+const source=require('../scripts/planner-assets.cjs').readPlannerSource();
 const extract=n=>source.match(new RegExp(`function ${n}\\([^\\n]*\\{\\n[\\s\\S]*?\\n\\}`))[0];
 new Function('assert',`
 ${['taskRecoverySnapshot','collectTaskRecoveryChanges','captureTaskRecoveryHistory','restoreTaskRecoveryCopy'].map(extract).join('\n')}

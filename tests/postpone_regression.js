@@ -54,7 +54,7 @@ function runPostponeRegression(source) {
 
 if (typeof require !== "undefined" && require.main === module) {
   const fs = require("node:fs"), path = require("node:path");
-  const source = fs.readFileSync(path.join(__dirname, "../dashboard/app.js"), "utf8");
+  const source = require('../scripts/planner-assets.cjs').readPlannerSource();
   console.log(runPostponeRegression(source));
   runPostponeCompletionRegression(source);
 }

@@ -43,5 +43,5 @@ function runDelegationRegression(source) {
 if (typeof require !== "undefined" && require.main === module) {
   const fs = require("node:fs");
   const path = require("node:path");
-  console.log(runDelegationRegression(fs.readFileSync(path.join(__dirname, "../dashboard/app.js"), "utf8")));
+  console.log(runDelegationRegression(require('../scripts/planner-assets.cjs').readPlannerSource()));
 }

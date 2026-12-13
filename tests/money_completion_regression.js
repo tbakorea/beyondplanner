@@ -107,5 +107,5 @@ function runMoneyCompletionRegression(source) {
 
 if (typeof require !== "undefined" && require.main === module) {
   const fs = require("node:fs"), path = require("node:path");
-  console.log(runMoneyCompletionRegression(fs.readFileSync(path.join(__dirname,"../dashboard/app.js"),"utf8")));
+  console.log(runMoneyCompletionRegression(require('../scripts/planner-assets.cjs').readPlannerSource()));
 }

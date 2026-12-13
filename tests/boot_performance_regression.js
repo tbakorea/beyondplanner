@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const assert = require("node:assert/strict");
 
-const source = fs.readFileSync(path.join(__dirname, "../dashboard/app.js"), "utf8");
+const source = require('../scripts/planner-assets.cjs').readPlannerSource();
 const end = source.lastIndexOf("\nsetup().catch(");
 assert(end > 0, "production startup entry point must exist");
 const storage = new Map();

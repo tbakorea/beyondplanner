@@ -1,5 +1,5 @@
 const fs=require('node:fs'),assert=require('node:assert/strict');
-const source=fs.readFileSync(require('node:path').join(__dirname,'../dashboard/app.js'),'utf8');
+const source=require('../scripts/planner-assets.cjs').readPlannerSource();
 const names=['weatherTemperatureNumber','formatWeatherTemperatureRange','getWeatherConditionIcon','getWeatherCodeInfo'];
 const functions=names.map(name=>source.match(new RegExp(`function ${name}\\([^\\n]*\\{\\n[\\s\\S]*?\\n\\}`))[0]).join('\n');
 const {range,icon}=new Function(functions+';return {range:formatWeatherTemperatureRange,icon:getWeatherConditionIcon};')();

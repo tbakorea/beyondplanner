@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
-const source = fs.readFileSync(path.join(__dirname, '../dashboard/app.js'), 'utf8');
+const source = require('../scripts/planner-assets.cjs').readPlannerSource();
 const program = source.slice(0, source.lastIndexOf('\nsetup().catch('));
 const AsyncFunction = Object.getPrototypeOf(async function() {}).constructor;
 
