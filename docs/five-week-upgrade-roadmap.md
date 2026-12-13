@@ -50,7 +50,7 @@ the next planned Sunday and accurately record a missed run.
 | --- | --- | --- | --- |
 | 1 | 2026-11-29 | Measure performance and remove proven redundant work | Released — see run log |
 | 2 | 2026-12-06 | Simplify Today, navigation and settings | Released — see run log |
-| 3 | 2026-12-13 | Split JavaScript/CSS and lighten feature loading | Candidate — validation in progress |
+| 3 | 2026-12-13 | Split JavaScript/CSS and lighten feature loading | Released — see run log |
 | 4 | 2026-12-20 | Optimize input, row updates and repeated calculations | Planned |
 | 5 | 2026-12-27 | Cross-device acceptance, regressions and final polish | Planned |
 
@@ -153,13 +153,29 @@ releases before work so a retry cannot repeat an already completed step.
   isolated branch `upgrade/step-3-20261213`. The preceding documentation CI's
   browser installation failed on an external apt HTTP 403; its failed job was
   retried and all nine prior projects passed. Prepared the source-loading test
-  harness separately (`ac9c4ff`), retaining all existing assertions; all 20 JS
-  suites and 23 Python tests pass locally. The bounded extraction moves Excel
-  generation on demand and separates the final screen theme in the same cascade
-  order. Load deduplication, timeout/retry, cached-HTML compatibility and current
-  settings receipt tracking are protected by new isolated browser checks.
-  See [scope](performance/step3-scope-20261213.md). Validation and deployment
-  remain pending; this entry does not mark step 3 released or advance steps 4–5.
+  harness separately (`ac9c4ff`), retaining all existing assertions. Product
+  `7230e71` moves Excel generation on demand and separates the screen theme in
+  the same cascade order; final candidate `0417882` preserves preferences edited
+  while export/backup is pending. Load deduplication, three failure/retry paths,
+  old-HTML compatibility, file round-trip and receipt tracking are protected.
+  Local checks passed 48 browser cases (two profile skips), six additional
+  concurrent-preference checks, all 20 JS suites and 23 Python tests. Final
+  [regressions](https://github.com/tbakorea/beyondplanner/actions/runs/49044967615)
+  and [all nine browser projects](https://github.com/tbakorea/beyondplanner/actions/runs/49044967589)
+  passed: 259 cases, 22 profile skips. The paired 600-sample measurement passed
+  both 160-gate comparisons; first-usable median increase was at most 1.3ms.
+  The optional module avoids 6,041 bytes on normal Today entry; net app.js is
+  3,188 bytes smaller. Parallel theme CSS adds one request (8→9); no large speed
+  improvement is claimed. The inventory now hashes all eight declared assets,
+  including optional JS. See [scope](performance/step3-scope-20261213.md) and
+  [measurements/release evidence](performance/step3-results-20261213.md).
+  Preview `8504410490` succeeded but remained Vercel-login protected. Candidate
+  `0417882` was fast-forwarded/pushed to main. Production `8504485405` succeeded;
+  read-only public checks matched all eight measured hashes and `supabase-db`
+  configuration. No account records or live emails were accessed/sent. The
+  following documentation-only commit records the completed release without
+  changing validated product/test/workflow bytes. Steps 4–5 remain planned for
+  December 20 and 27; larger extractions remain incremental future work.
 
 - 2026-12-08, separate App Store readiness request: candidate `83cec01` fixes
   automatic pager alignment inheriting CSS smooth motion and moving the first
