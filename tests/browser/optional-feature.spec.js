@@ -3,7 +3,10 @@ const fs = require('node:fs/promises');
 const session = { email:'optional-qa@example.test', provider:'supabase', accessToken:'isolated-fixture-only', tier:'ceo', expiresAt:4102444800 };
 
 async function open(context, page) {
-  await context.addInitScript(s => localStorage.setItem('beyondWorkAuthSession.v1', JSON.stringify(s)), session);
+  await context.addInitScript(({ session, mode }) => {
+    localStorage.setItem('beyondWorkAuthSession.v1', JSON.stringify(session));
+    if (mode) localStorage.setItem('beyondWorkMode', mode);
+  }, { session, mode:test.info().project.metadata.plannerMode });
   await context.route('**/*', route => new URL(route.request().url()).hostname === '127.0.0.1' ? route.continue() : route.abort());
   await page.goto('/dashboard/index.html');
   await expect(page.locator('#bootScreen')).toHaveCount(0);
@@ -24,13 +27,14 @@ test.beforeEach(async ({ request }) => {
   await request.post('/api/state', { data:{state:snapshot.state, baseUpdatedAt:snapshot.updatedAt} });
 });
 
-test('Today does not load export code; concurrent requests use one module and the latest saved input', async ({ context, page, request }) => {
+test('Today does not load export code; concurrent requests use one module and the latest saved input', async ({ context, page, request }, info) => {
   const requests = [];
   page.on('request', r => { if (r.url().includes('/features/workbook.js')) requests.push(r.url()); });
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await open(context, page);
   expect(requests).toHaveLength(0);
+  await page.screenshot({ path:info.outputPath('split-styles-today.png') });
   let release;
   const held = new Promise(resolve => { release = resolve; });
   await page.route('**/features/workbook.js?*', async route => { await held; await route.continue(); });
@@ -105,13 +109,16 @@ for (const failure of ['network', 'missing registration', 'timeout']) {
   });
 }
 
-test('email backup awaits the export module and a failed load never marks it sent', async ({ context, page }) => {
+test('email backup awaits the module, records success and preserves preferences edited during the request', async ({ context, page, request }) => {
   await open(context, page);
   let attempts = 0;
   await page.route('**/features/workbook.js?*', route => ++attempts === 1 ? route.abort('failed') : route.continue());
   const sent = [];
+  let release;
+  const pending = new Promise(resolve => { release = resolve; });
   await page.route('**/api/email-backup', async route => {
     sent.push(route.request().postDataJSON());
+    await pending;
     await route.fulfill({ json:{ ok:true } }); // Isolated sink; no email is sent.
   });
   const before = await page.evaluate(() => state.appSettings.sections.backup.email.lastSentAt);
@@ -119,12 +126,24 @@ test('email backup awaits the export module and a failed load never marks it sen
   expect(failed).toBe(false);
   expect(sent).toHaveLength(0);
   expect(await page.evaluate(() => state.appSettings.sections.backup.email.lastSentAt)).toBe(before);
-  const success = await page.evaluate(() => sendBackupEmailNow({ silent:true, recipient:'fixture@example.test' }));
-  expect(success).toBe(true);
+  await exportButton(page);
+  await page.evaluate(() => setSettingsTab('app'));
+  const success = page.evaluate(() => sendBackupEmailNow({ silent:true, recipient:'fixture@example.test' }));
+  try {
+    await expect.poll(() => sent.length).toBe(1);
+    await page.locator('#backupEmailRecipient').fill('updated@example.test');
+    await page.locator('#backupEmailRecipient').dispatchEvent('change');
+    await expect(page.locator('#topSaveStatus')).toHaveAttribute('data-save-state', 'saved');
+  } finally { release(); }
+  expect(await success).toBe(true);
   expect(sent).toHaveLength(1);
   expect(sent[0].contentType).toBe('application/vnd.ms-excel');
   expect(sent[0].content).toContain('BEYOND_WORK_BACKUP_JSON');
   expect(await page.evaluate(() => Boolean(state.appSettings.sections.backup.email.lastSentAt))).toBe(true);
+  await expect(page.locator('#topSaveStatus')).toHaveAttribute('data-save-state', 'saved');
+  const snapshot = await (await request.get('/qa/snapshot')).json();
+  expect(snapshot.state.appSettings.sections.backup.email.recipient).toBe('updated@example.test');
+  expect(snapshot.state.appSettings.sections.backup.email.lastSentAt).toBeTruthy();
 });
 
 test('an older HTML shell without the feature manifest can still export its records', async ({ context, page, request }) => {

@@ -7535,6 +7535,7 @@ async function sendBackupEmailNow(options = {}) {
   const silent = Boolean(options.silent);
   state.appSettings = normalizeAppSettings(state.appSettings);
   const email = state.appSettings.sections.backup.email;
+  const recipientBeforeSend = email.recipient;
   const recipient = String(options.recipient || el("backupEmailRecipient")?.value || email.recipient || getAuthSession()?.email || "").trim();
   if (!recipient || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipient)) {
     if (!silent) alert("백업을 받을 이메일 주소를 입력하세요.");
@@ -7566,7 +7567,7 @@ async function sendBackupEmailNow(options = {}) {
     // Settings rendering/normalization can replace the object while loading
     // the module or awaiting the response. Record success on current settings.
     const currentEmail = getBackupEmailSettings();
-    currentEmail.recipient = recipient;
+    if (currentEmail.recipient === recipientBeforeSend) currentEmail.recipient = recipient;
     currentEmail.lastSentAt = new Date().toISOString();
     saveState({ fastSave: true });
     renderBackupEmailSettings("백업 메일을 발송했습니다.");
