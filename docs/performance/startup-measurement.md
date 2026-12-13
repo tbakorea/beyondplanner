@@ -72,9 +72,11 @@ The JSON includes raw samples, median/p75/max summaries, fixture hashes, product
 asset hashes/sizes, browser version, platform and channel. `appCommit` records
 HEAD; run the release comparison on a committed product candidate and verify its
 asset manifest, since measurements of uncommitted edits would otherwise describe
-HEAD plus those edits. Its declared-asset
-manifest is separate from variable transfer/cache measurements. A future bundle
-split must extend asset inspection to any additional dynamic dependencies.
+HEAD plus those edits. Its declared-asset manifest is separate from variable
+transfer/cache measurements. From step 3, the shared asset inventory includes
+both linked stylesheets and all optional scripts declared in the HTML feature
+manifest, even when an optional script is not fetched during startup. Legacy
+monolithic releases remain measurable with the same runner.
 
 ## Acceptance
 

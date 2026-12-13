@@ -14,6 +14,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: node --check dashboard/app.js
+      - run: node --check dashboard/features/workbook.js
       - run: node tests/source_loader_regression.js
       - run: node tests/weather_display_regression.js
       - run: node tests/weekly_carryover_regression.js

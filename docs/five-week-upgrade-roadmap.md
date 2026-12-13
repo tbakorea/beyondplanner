@@ -50,7 +50,7 @@ the next planned Sunday and accurately record a missed run.
 | --- | --- | --- | --- |
 | 1 | 2026-11-29 | Measure performance and remove proven redundant work | Released — see run log |
 | 2 | 2026-12-06 | Simplify Today, navigation and settings | Released — see run log |
-| 3 | 2026-12-13 | Split JavaScript/CSS and lighten feature loading | Planned |
+| 3 | 2026-12-13 | Split JavaScript/CSS and lighten feature loading | Candidate — validation in progress |
 | 4 | 2026-12-20 | Optimize input, row updates and repeated calculations | Planned |
 | 5 | 2026-12-27 | Cross-device acceptance, regressions and final polish | Planned |
 
@@ -148,6 +148,18 @@ schedule problem if needed and stop/delete an expired automation. Check recorded
 releases before work so a retry cannot repeat an already completed step.
 
 ## Run log
+
+- 2026-12-13 09:01 KST, step 3: Started from `2799be8` on `origin/main` in
+  isolated branch `upgrade/step-3-20261213`. The preceding documentation CI's
+  browser installation failed on an external apt HTTP 403; its failed job was
+  retried and all nine prior projects passed. Prepared the source-loading test
+  harness separately (`ac9c4ff`), retaining all existing assertions; all 20 JS
+  suites and 23 Python tests pass locally. The bounded extraction moves Excel
+  generation on demand and separates the final screen theme in the same cascade
+  order. Load deduplication, timeout/retry, cached-HTML compatibility and current
+  settings receipt tracking are protected by new isolated browser checks.
+  See [scope](performance/step3-scope-20261213.md). Validation and deployment
+  remain pending; this entry does not mark step 3 released or advance steps 4–5.
 
 - 2026-12-08, separate App Store readiness request: candidate `83cec01` fixes
   automatic pager alignment inheriting CSS smooth motion and moving the first

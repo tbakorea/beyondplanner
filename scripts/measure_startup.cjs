@@ -6,6 +6,7 @@ const path = require('node:path');
 const os = require('node:os');
 const crypto = require('node:crypto');
 const assert = require('node:assert/strict');
+const { plannerAssets } = require('./planner-assets.cjs');
 const root = path.resolve(__dirname, '..');
 const args = {};
 for (let i=2;i<process.argv.length;i+=2) {
@@ -45,11 +46,9 @@ function fixture(name) {
 }
 const sha=value=>crypto.createHash('sha256').update(value).digest('hex');
 const manifest={};
-const html=fs.readFileSync(path.join(appRoot,'dashboard/index.html'),'utf8');
-const assets=new Set(['index.html',...Array.from(html.matchAll(/\b(?:src|href|poster)="\.\/([^"?#]+)(?:\?[^\"]*)?"/g),match=>match[1])]);
-for(const file of assets) {
-  const content=fs.readFileSync(path.join(appRoot,'dashboard',file));
-  manifest[file]={bytes:content.length,sha256:sha(content)};
+for(const asset of plannerAssets(appRoot)) {
+  const content=fs.readFileSync(asset.file);
+  manifest[asset.name]={bytes:content.length,sha256:sha(content)};
 }
 const report={schemaVersion:1,createdAt:new Date().toISOString(),appCommit:execFileSync('git',['rev-parse','HEAD'],{cwd:appRoot,encoding:'utf8'}).trim(),
   environment:{platform:os.platform(),arch:os.arch(),node:process.version,channel:args.channel||'bundled',cpuThrottle:1,timezone:'Asia/Seoul'},
