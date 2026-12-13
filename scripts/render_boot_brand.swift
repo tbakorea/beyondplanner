@@ -12,8 +12,8 @@ let frameRate: Int32 = 60
 let duration = 3.2
 let outputDirectory = URL(fileURLWithPath: CommandLine.arguments.dropFirst().first ?? "dashboard/assets/boot", isDirectory: true)
 try FileManager.default.createDirectory(at: outputDirectory, withIntermediateDirectories: true)
-let movieURL = outputDirectory.appendingPathComponent("beyond-planner-intro-v6.mp4")
-let posterURL = outputDirectory.appendingPathComponent("beyond-planner-intro-v6.jpg")
+let movieURL = outputDirectory.appendingPathComponent("beyond-planner-intro-v7.mp4")
+let posterURL = outputDirectory.appendingPathComponent("beyond-planner-intro-v7.jpg")
 if FileManager.default.fileExists(atPath: movieURL.path) {
     try FileManager.default.removeItem(at: movieURL)
 }
@@ -22,8 +22,8 @@ let forest = CGColor(red: 0.055, green: 0.13, blue: 0.105, alpha: 1)
 let gold = CGColor(red: 0.86, green: 0.73, blue: 0.46, alpha: 1)
 let handRed = CGColor(red: 0.96, green: 0.16, blue: 0.20, alpha: 1)
 let paper = CGColor(red: 0.97, green: 0.96, blue: 0.91, alpha: 1)
-let displayFont = CTFontCreateUIFontForLanguage(.emphasizedSystem, 154, nil)!
-let detailFont = CTFontCreateUIFontForLanguage(.system, 31, nil)!
+let displayFont = CTFontCreateUIFontForLanguage(.emphasizedSystem, 136, nil)!
+let detailFont = CTFontCreateUIFontForLanguage(.system, 108, nil)!
 
 func textLine(_ text: String, font: CTFont, tracking: CGFloat = 0, color: CGColor = forest) -> CTLine {
     let attributes: [NSAttributedString.Key: Any] = [
@@ -76,7 +76,7 @@ func drawBrand(in context: CGContext, time: Double) {
     let progress = max(0, min(1, time / 2.45))
     let sweep = progress - 0.075 * sin(progress * 2 * .pi)
     let check = ease(2.45, 3.05, time)
-    let pivot = CGPoint(x: 640 - 30 * check, y: 485 - 60 * check)
+    let pivot = CGPoint(x: 640 - 30 * check, y: 505 - 60 * check)
     let longAngle = .pi / 3 - sweep * 2 * .pi - check * .pi / 12
     let shortAngle = -.pi / 4 - sweep * 11 * .pi / 12 - check * .pi / 12
     drawHand(in: context, center: pivot, angle: shortAngle, length: 95,
@@ -86,14 +86,14 @@ func drawBrand(in context: CGContext, time: Double) {
 
     let title = textLine("BEYOND", font: displayFont, tracking: 5, color: paper)
     let titleWidth = CTLineGetTypographicBounds(title, nil, nil, nil)
-    context.textPosition = CGPoint(x: (Double(width) - titleWidth) / 2 + 2.5, y: 200)
+    context.textPosition = CGPoint(x: (Double(width) - titleWidth) / 2 + 2.5, y: 215)
     CTLineDraw(title, context)
 
-    let subtitleTracking: CGFloat = 17
+    // PLANNER is a legible part of the wordmark, not a tiny spaced caption.
+    let subtitleTracking: CGFloat = 7
     let subtitle = textLine("PLANNER", font: detailFont, tracking: subtitleTracking, color: paper)
     let subtitleWidth = CTLineGetTypographicBounds(subtitle, nil, nil, nil)
-    context.setAlpha(0.86)
-    context.textPosition = CGPoint(x: (Double(width) - subtitleWidth) / 2 + subtitleTracking / 2, y: 135)
+    context.textPosition = CGPoint(x: (Double(width) - subtitleWidth) / 2 + subtitleTracking / 2, y: 92)
     CTLineDraw(subtitle, context)
     context.setAlpha(1)
 
@@ -112,7 +112,7 @@ let settings: [String: Any] = [
         AVVideoYCbCrMatrixKey: AVVideoYCbCrMatrix_ITU_R_709_2,
     ],
     AVVideoCompressionPropertiesKey: [
-        AVVideoAverageBitRateKey: 800_000,
+        AVVideoAverageBitRateKey: 760_000,
         AVVideoProfileLevelKey: AVVideoProfileLevelH264BaselineAutoLevel,
         AVVideoExpectedSourceFrameRateKey: frameRate,
         AVVideoMaxKeyFrameIntervalKey: frameRate,
