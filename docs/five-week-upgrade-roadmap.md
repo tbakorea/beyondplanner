@@ -149,6 +149,24 @@ releases before work so a retry cannot repeat an already completed step.
 
 ## Run log
 
+- 2026-12-13 14:11 KST, separate user opening refinement: retained the English
+  BEYOND PLANNER name and replaced the tiny PLANNER caption with a balanced v7
+  wordmark (136/108 design units, with clearer tracking/contrast). Clockwise
+  light/gold hands and final red check remain, with additional text clearance.
+  The movie is still silent 3.2s/60fps/1280×720 H.264; there is no mandatory wait.
+  Combined media bytes decrease by 2,738. Local opening coverage passed 35 cases
+  across seven profiles; final product `d2ab027` passed all nine remote browser
+  projects (259 passed, 22 profile skips), 20 JS suites and 23 Python tests.
+  Fresh baseline/repeat/candidate timing retained 600 samples and both 160-gate
+  comparisons passed; first-usable median increase was at most 4ms. An auxiliary
+  save-ack distribution shift is recorded alongside the unchanged-product
+  variation; runtime JS/CSS/save/API bytes are unchanged. Main was fast-forwarded
+  and pushed. Production `8507716550` succeeded and all eight public asset hashes
+  matched; config remained `supabase-db`. No account data was accessed or changed.
+  See [opening evidence](performance/intro-balanced-wordmark-20261213.md).
+  Preserve v7 as the latest user-requested opening visual. This is not another
+  Sunday roadmap stage; steps 4–5 retain December 20 and 27.
+
 - 2026-12-13 09:01 KST, step 3: Started from `2799be8` on `origin/main` in
   isolated branch `upgrade/step-3-20261213`. The preceding documentation CI's
   browser installation failed on an external apt HTTP 403; its failed job was
