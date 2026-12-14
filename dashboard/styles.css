@@ -24577,21 +24577,6 @@ body.classic-mode.day-view-active #dayTitle {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-/* A quiet, persistent caption makes the clock readable without moving controls. */
-#headerSaveClock .save-clock-caption {
-  position: absolute;
-  top: calc(100% + 2px);
-  left: 50%;
-  transform: translateX(-50%);
-  width: max-content;
-  color: currentColor;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 14px;
-  letter-spacing: -.2px;
-  white-space: nowrap;
-  pointer-events: none;
-}
 #headerSaveClock .save-clock-dial { opacity: .8; stroke-width: 1.4; }
 #headerSaveClock .save-clock-indices { opacity: .85; stroke-width: 1.35; }
 #headerSaveClock .save-clock-pivot { fill: currentColor; stroke: none; }
