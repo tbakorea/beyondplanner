@@ -36,6 +36,14 @@ test('completion paints before acknowledgement and never claims an unconfirmed s
   const initial=await(await request.get('/qa/snapshot')).json();
   const today=Object.keys(initial.state.days).sort().at(-1);
   await open(context,page,info);
+  await expect(page.locator('#headerSaveCaption')).toHaveText('저장 완료');
+  const headerGeometry=()=>page.evaluate(()=>Object.fromEntries(
+    ['.brand-row h1','#weatherChip','#headerSaveClock','#coachBubble','#dailyDateSwipeZone'].map(selector=>{
+      const {x,y,width,height}=document.querySelector(selector).getBoundingClientRect();
+      return [selector,{x,y,width,height}];
+    })
+  ));
+  const before=await headerGeometry();
   let release,posting=false;
   const gate=new Promise(resolve=>{release=resolve;});
   await context.route('**/api/state',async route=>{
@@ -49,6 +57,18 @@ test('completion paints before acknowledgement and never claims an unconfirmed s
     await expect(page.locator('#dailyCompletion')).toHaveText('1/20');
     await expect.poll(()=>posting).toBe(true);
     await expect(page.locator('#topSaveStatus')).not.toHaveAttribute('data-save-state','saved');
+    await expect(page.locator('#headerSaveCaption')).toHaveText('저장 중');
+    await expect(page.locator('#headerSaveCaption')).toBeVisible();
+    await expect(page.locator('#headerSaveClock')).toHaveAttribute('aria-label',/저장 완료 표시 후 닫아 주세요/);
+    expect(await headerGeometry()).toEqual(before);
+    const caption=await page.locator('#headerSaveCaption').boundingBox();
+    const header=await page.locator('.app-header').boundingBox();
+    expect(caption.x).toBeGreaterThanOrEqual(0);
+    expect(caption.x+caption.width).toBeLessThanOrEqual(page.viewportSize().width);
+    expect(caption.y+caption.height).toBeLessThanOrEqual(header.y+header.height);
+    await page.screenshot({path:info.outputPath('save-awareness.png')});
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await expect(page.locator('#headerSaveCaption')).toHaveText('저장 중');
     const snapshot=await(await request.get('/qa/snapshot')).json();
     expect(snapshot.state.days[today].tasks.A[0].done).toBe(false);
     const second=page.locator('#taskBoard .task-row').filter({has:page.locator('input[value="QA 업무 02"]')});
@@ -56,6 +76,8 @@ test('completion paints before acknowledgement and never claims an unconfirmed s
     await expect(second).toHaveClass(/marker-check/);
     release();
     await expect(page.locator('#topSaveStatus')).toHaveAttribute('data-save-state','saved');
+    await expect(page.locator('#headerSaveCaption')).toHaveText('저장 완료');
+    await expect(page.locator('#headerSaveClock')).not.toHaveAttribute('aria-label',/닫아 주세요/);
     const saved=await(await request.get('/qa/snapshot')).json();
     expect(saved.state.days[today].tasks.A.slice(0,2).map(t=>t.done)).toEqual([true,true]);
     await page.reload();
@@ -120,9 +142,12 @@ test('closing immediately after an offline completion preserves it through resta
   await expect(page.locator('#bootScreen')).toHaveCount(0);
   await expect(first).toHaveClass(/marker-check/);
   await expect(page.locator('#topSaveStatus')).not.toHaveAttribute('data-save-state','saved');
+  await expect(page.locator('#headerSaveCaption')).not.toHaveText('저장 완료');
+  await expect(page.locator('#headerSaveClock')).toHaveAttribute('aria-label',/저장 완료 표시 후 닫아 주세요/);
   offline=false;
   await page.evaluate(()=>window.dispatchEvent(new Event('online')));
   await expect(page.locator('#topSaveStatus')).toHaveAttribute('data-save-state','saved');
+  await expect(page.locator('#headerSaveCaption')).toHaveText('저장 완료');
   const snapshot=await(await request.get('/qa/snapshot')).json();
   expect(snapshot.state.days[today].tasks.A[0].done).toBe(true);
   expect(snapshot.state.days[today].tasks.A[1].done).toBe(false);

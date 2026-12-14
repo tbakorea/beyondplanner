@@ -6953,15 +6953,27 @@ function renderPlannerSaveStatus() {
       : fullStatusText === "저장됨" && !dirty ? "saved" : "waiting";
     const connectionStatus = el("plannerConnectionStatus");
     const headerClock = el("headerSaveClock");
+    // Presentation only: completion still depends on the existing server acknowledgement.
+    const pendingSave = saveState !== "saved" && dirty;
+    const statusDescription = pendingSave
+      ? `${fullStatusText} · 저장 완료 표시 후 닫아 주세요`
+      : fullStatusText;
+    const headerCaption = el("headerSaveCaption");
+    if (headerCaption) {
+      headerCaption.textContent = saveState === "saved" ? "저장 완료"
+        : saveState === "alert" ? "확인 필요"
+        : saveState === "saving" && pendingSave ? "저장 중"
+        : pendingSave ? "미저장" : "확인 중";
+    }
     if (headerClock) {
       headerClock.dataset.saveState = saveState;
-      headerClock.title = fullStatusText;
-      headerClock.setAttribute("aria-label", `저장 상태: ${fullStatusText}`);
+      headerClock.title = statusDescription;
+      headerClock.setAttribute("aria-label", `저장 상태: ${statusDescription}`);
     }
     if (connectionStatus) {
       connectionStatus.dataset.saveState = saveState;
       connectionStatus.hidden = saveState === "saved";
-      connectionStatus.textContent = fullStatusText;
+      connectionStatus.textContent = statusDescription;
     }
     saveStatusNode.dataset.saveState = saveState;
     saveStatusNode.textContent = compactSaveStatusLabel(saveState);
