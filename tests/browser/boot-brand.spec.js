@@ -121,12 +121,6 @@ test('reduced motion keeps precise clock hands still while a real save completes
   await expect(page.locator('#headerSaveClock')).toHaveAttribute('data-save-state','saving');
   await expect(page.locator('#headerSaveClock .save-clock-minute')).toHaveCSS('animation-name','none');
   await expect(page.locator('#headerSaveClock .save-clock-hour')).toHaveCSS('animation-name','none');
-  // The confirmed check is intentionally brief; observe frames rather than
-  // missing it between the growing intervals of an attribute assertion.
-  await page.waitForFunction(()=>document.querySelector('#headerSaveClock').dataset.clockPhase==='checking');
   await expect(page.locator('#headerSaveClock')).toHaveAttribute('data-save-state','saved');
   await expect(page.locator('#headerSaveClock .save-clock-check')).toHaveCSS('opacity','1');
-  await expect(page.locator('#headerSaveClock')).toHaveAttribute('data-clock-phase','idle');
-  await expect(page.locator('#headerSaveClock .save-clock-check')).toHaveCSS('opacity','0');
-  await expect(page.locator('#headerSaveClock .save-clock-minute')).toHaveCSS('opacity','1');
 });

@@ -537,8 +537,6 @@ let activeCoachSection = "";
 let activeCoachTab = "coach";
 let coachActionRegistry = [];
 let saveStatus = { ready: false, environment: "db", message: "저장 확인 중", saving: false };
-// Visual feedback only; server acknowledgements remain the source of save truth.
-let headerSaveMotion = { node: null, armed: false, generation: 0, timer: 0, animations: [] };
 let accountSaveReady = false;
 let initialServerHydrationFinished = false;
 let accountSaveTimer = 0;
@@ -6959,10 +6957,6 @@ function renderPlannerSaveStatus() {
       headerClock.dataset.saveState = saveState;
       headerClock.title = fullStatusText;
       headerClock.setAttribute("aria-label", `저장 상태: ${fullStatusText}`);
-      // Do not initialize the motion controller on the startup/read-only path.
-      if (dirty || headerSaveMotion.armed || headerClock.dataset.clockPhase !== "idle") {
-        renderHeaderSaveClockMotion(headerClock, saveState, dirty);
-      }
     }
     if (connectionStatus) {
       connectionStatus.dataset.saveState = saveState;
@@ -6981,60 +6975,6 @@ function renderPlannerSaveStatus() {
       manageSummary.setAttribute("aria-label", `관리 메뉴, 저장 상태: ${fullStatusText || "확인 중"}`);
     }
   }
-}
-
-function cancelHeaderSaveClockMotion() {
-  window.clearTimeout(headerSaveMotion.timer);
-  headerSaveMotion.generation += 1;
-  headerSaveMotion.animations.forEach(animation => animation.cancel());
-  headerSaveMotion.animations = [];
-}
-
-function renderHeaderSaveClockMotion(clock, saveState, dirty) {
-  if (headerSaveMotion.node !== clock) {
-    cancelHeaderSaveClockMotion();
-    headerSaveMotion.node = clock;
-    headerSaveMotion.armed = false;
-  }
-  clock.setAttribute("aria-busy", String(dirty));
-  if (dirty || saveState !== "saved") {
-    const phase = saveState === "alert" ? "alert" : dirty ? "saving" : "idle";
-    if (clock.dataset.clockPhase !== phase) {
-      cancelHeaderSaveClockMotion();
-      clock.dataset.clockPhase = phase;
-      clock.removeAttribute("data-clock-static-check");
-    }
-    headerSaveMotion.armed = dirty;
-    return;
-  }
-  if (!headerSaveMotion.armed) return;
-  headerSaveMotion.armed = false;
-  cancelHeaderSaveClockMotion();
-  const generation = headerSaveMotion.generation;
-  const hands = [clock.querySelector?.(".save-clock-hour"), clock.querySelector?.(".save-clock-minute")];
-  const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  const canMorph = !reduced && hands.every(hand => typeof hand?.animate === "function");
-  const startTransforms = canMorph ? hands.map(hand => getComputedStyle(hand).transform) : [];
-  clock.dataset.clockPhase = "checking";
-  clock.dataset.clockStaticCheck = String(!canMorph);
-  if (canMorph) {
-    const targets = ["translate(-1px, 1.6px) rotate(-45deg) scaleY(1.1)", "translate(-1px, 1.6px) rotate(45deg) scaleY(1.3)"];
-    headerSaveMotion.animations = hands.map((hand, index) => hand.animate(
-      [{ transform: startTransforms[index] }, { transform: targets[index] }],
-      { duration: 220, easing: "cubic-bezier(.2,.8,.2,1)", fill: "forwards" }
-    ));
-  }
-  // Timers choreograph the confirmed check only; they never mark data as saved.
-  headerSaveMotion.timer = window.setTimeout(() => {
-    if (headerSaveMotion.generation !== generation) return;
-    clock.dataset.clockPhase = "returning";
-    headerSaveMotion.timer = window.setTimeout(() => {
-      if (headerSaveMotion.generation !== generation) return;
-      cancelHeaderSaveClockMotion();
-      clock.dataset.clockPhase = "idle";
-      clock.removeAttribute("data-clock-static-check");
-    }, reduced ? 0 : 300);
-  }, 520);
 }
 
 function compactSaveStatusLabel(stateName = "waiting") {
