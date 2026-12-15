@@ -1,0 +1,6350 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-15T01:26:58.430Z",
+  "appCommit": "1926d5a72ba14bfc0fc3260aab6ce0ca36a48d6d",
+  "environment": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v24.16.0",
+    "channel": "chrome",
+    "cpuThrottle": 1,
+    "timezone": "Asia/Seoul",
+    "desktop": {
+      "engine": "chromium",
+      "version": "159.0.8154.59",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      }
+    },
+    "iphone-compact": {
+      "engine": "webkit",
+      "version": "26.0",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "isMobile": true,
+      "hasTouch": true
+    },
+    "iphone-large": {
+      "engine": "webkit",
+      "version": "26.0",
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "isMobile": true,
+      "hasTouch": true
+    },
+    "ipad": {
+      "engine": "webkit",
+      "version": "26.0",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "isMobile": true,
+      "hasTouch": true
+    },
+    "mac-webkit": {
+      "engine": "webkit",
+      "version": "26.0",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    }
+  },
+  "conditions": {
+    "samples": 10,
+    "fixtureDate": "2026-11-29",
+    "serverDelayMs": 0,
+    "network": "loopback HTTP; no network throttling",
+    "cache": "cold = empty context; warm = one priming navigation then reload; no request routing",
+    "pageMotion": "no-preference",
+    "productionData": false
+  },
+  "manifest": {
+    "index.html": {
+      "bytes": 67075,
+      "sha256": "c7e40bb2f59f88b1c9709dcda0e25443a5f28623b3689dacb9e4b702adff2423"
+    },
+    "styles.css": {
+      "bytes": 597798,
+      "sha256": "a84d13e6f695b1d96ba6fe44a697fb7f55050ab1713e6ff763b11ece2e474bcb"
+    },
+    "styles/clean-surfaces.css": {
+      "bytes": 7076,
+      "sha256": "f4e17f94f2c731c81e0375bf7abc3ea3c23b84e54a145217f663b7742a82dcca"
+    },
+    "assets/boot/beyond-planner-intro-v7.jpg": {
+      "bytes": 70599,
+      "sha256": "74d817c4339ba814c8cb86dd02bc9b1a7a555a378887fb33e77b2512f97e8dbe"
+    },
+    "assets/boot/beyond-planner-intro-v7.mp4": {
+      "bytes": 323334,
+      "sha256": "e5f400b5dd436a33ad1c89dcc9791e0d51d0cd91f6c4f0dc97d0137cb6d86bf8"
+    },
+    "data.js": {
+      "bytes": 1434,
+      "sha256": "10d9a6ce3c4e230238bcc9863b6c5f5e3d5bb70335cc13f9bf4c658cf00c63bb"
+    },
+    "app.js": {
+      "bytes": 781629,
+      "sha256": "1246aa2c13673aa89131dd90704601645313114f3f30fe23c7db351787b3a6aa"
+    },
+    "features/workbook.js": {
+      "bytes": 6041,
+      "sha256": "920729d4f9d150d3ab0861a1c83d1cc4fee1a38d45dfb4ac7d9aecc6a5600408"
+    }
+  },
+  "fixtureHashes": {
+    "short": "41b2765465f66f13d723356c6268bf7f5521b17732c5ba7f1397374de5c7055a",
+    "year": "a3cdbd40985b98196eb8d8b0270000a82ede2de4199a7da11932ac50e499c513"
+  },
+  "groups": [
+    {
+      "profile": "desktop",
+      "fixture": "short",
+      "cache": "cold",
+      "samples": [
+        {
+          "firstUsableMs": 129.69999998807907,
+          "bootHiddenMs": 118.40000000596046,
+          "dbRequestStartMs": 71.59999999403954,
+          "dbResponseEndMs": 74.30000001192093,
+          "dbTransferMs": 2.7000000178813934,
+          "afterDbUsableMs": 55.39999997615814,
+          "longTaskMs": 0,
+          "encodedBytes": 1527837,
+          "transferredBytes": 1530237,
+          "requestCount": 9,
+          "checkboxPaintMs": 43.5,
+          "saveAckMs": 232.19999998807907,
+          "weekPaintMs": 28.400000005960464
+        },
+        {
+          "firstUsableMs": 110.80000001192093,
+          "bootHiddenMs": 100.7000000178814,
+          "dbRequestStartMs": 57.900000005960464,
+          "dbResponseEndMs": 58.599999994039536,
+          "dbTransferMs": 0.699999988079071,
+          "afterDbUsableMs": 52.20000001788139,
+          "longTaskMs": 0,
+          "encodedBytes": 1527837,
+          "transferredBytes": 1530237,
+          "requestCount": 9,
+          "checkboxPaintMs": 46.900000005960464,
+          "saveAckMs": 198,
+          "weekPaintMs": 31.200000017881393
+        },
+        {
+          "firstUsableMs": 120.19999998807907,
+          "bootHiddenMs": 99.69999998807907,
+          "dbRequestStartMs": 56.400000005960464,
+          "dbResponseEndMs": 57.29999998211861,
+          "dbTransferMs": 0.8999999761581421,
+          "afterDbUsableMs": 62.900000005960464,
+          "longTaskMs": 0,
+          "encodedBytes": 1527837,
+          "transferredBytes": 1530237,
+          "requestCount": 9,
+          "checkboxPaintMs": 32,
+          "saveAckMs": 203.2000000178814,
+          "weekPaintMs": 31.200000017881393
+        },
+        {
+          "firstUsableMs": 116.90000000596046,
+          "bootHiddenMs": 106.09999999403954,
+          "dbRequestStartMs": 61.900000005960464,
+          "dbResponseEndMs": 63.5,
+          "dbTransferMs": 1.5999999940395355,
+          "afterDbUsableMs": 53.400000005960464,
+          "longTaskMs": 0,
+          "encodedBytes": 1527837,
+          "transferredBytes": 1530237,
+          "requestCount": 9,
+          "checkboxPaintMs": 47.5,
+          "saveAckMs": 208,
+          "weekPaintMs": 32.79999998211861
+        },
+        {
+          "firstUsableMs": 110.7000000178814,
+          "bootHiddenMs": 100.7000000178814,
+          "dbRequestStartMs": 58.5,
+          "dbResponseEndMs": 59.30000001192093,
+          "dbTransferMs": 0.800000011920929,
+          "afterDbUsableMs": 51.400000005960464,
+          "longTaskMs": 0,
+          "encodedBytes": 1527837,
+          "transferredBytes": 1530237,
+          "requestCount": 9,
+          "checkboxPaintMs": 47.599999994039536,
+          "saveAckMs": 208.09999999403954,
+          "weekPaintMs": 31.200000017881393
+        },
+        {
+          "firstUsableMs": 104.09999999403954,
+          "bootHiddenMs": 94.19999998807907,
+          "dbRequestStartMs": 52.19999998807907,
+          "dbResponseEndMs": 52.89999997615814,
+          "dbTransferMs": 0.699999988079071,
+          "afterDbUsableMs": 51.20000001788139,
+          "longTaskMs": 0,
+          "encodedBytes": 1527837,
+          "transferredBytes": 1530237,
+          "requestCount": 9,
+          "checkboxPaintMs": 48,
+          "saveAckMs": 200.30000001192093,
+          "weekPaintMs": 32.599999994039536
+        },
+        {
+          "firstUsableMs": 119,
+          "bootHiddenMs": 101.40000000596046,
+          "dbRequestStartMs": 58.19999998807907,
+          "dbResponseEndMs": 58.900000005960464,
+          "dbTransferMs": 0.7000000178813934,
+          "afterDbUsableMs": 60.099999994039536,
+          "longTaskMs": 0,
+          "encodedBytes": 1527837,
+          "transferredBytes": 1530237,
+          "requestCount": 9,
+          "checkboxPaintMs": 31.69999998807907,
+          "saveAckMs": 205.69999998807907,
+          "weekPaintMs": 31.30000001192093
+        },
+        {
+          "firstUsableMs": 101.90000000596046,
+          "bootHiddenMs": 92.40000000596046,
+          "dbRequestStartMs": 50.20000001788139,
+          "dbResponseEndMs": 51.30000001192093,
+          "dbTransferMs": 1.0999999940395355,
+          "afterDbUsableMs": 50.599999994039536,
+          "longTaskMs": 0,
+          "encodedBytes": 1527837,
+          "transferredBytes": 1530237,
+          "requestCount": 9,
+          "checkboxPaintMs": 49.099999994039536,
+          "saveAckMs": 202.59999999403954,
+          "weekPaintMs": 31.5
+        },
+        {
+          "firstUsableMs": 103.60000002384186,
+          "bootHiddenMs": 93.40000000596046,
+          "dbRequestStartMs": 51.400000005960464,
+          "dbResponseEndMs": 52.10000002384186,
+          "dbTransferMs": 0.7000000178813934,
+          "afterDbUsableMs": 51.5,
+          "longTaskMs": 0,
+          "encodedBytes": 1527837,
+          "transferredBytes": 1530237,
+          "requestCount": 9,
+          "checkboxPaintMs": 49.099999994039536,
+          "saveAckMs": 204.2999999821186,
+          "weekPaintMs": 31.400000005960464
+        },
+        {
+          "firstUsableMs": 107.69999998807907,
+          "bootHiddenMs": 98.19999998807907,
+          "dbRequestStartMs": 56,
+          "dbResponseEndMs": 56.5,
+          "dbTransferMs": 0.5,
+          "afterDbUsableMs": 51.19999998807907,
+          "longTaskMs": 0,
+          "encodedBytes": 1527837,
+          "transferredBytes": 1530237,
+          "requestCount": 9,
+          "checkboxPaintMs": 30.900000005960464,
+          "saveAckMs": 200,
+          "weekPaintMs": 31.30000001192093
+        }
+      ],
+      "summary": {
+        "firstUsableMs": {
+          "median": 110.7000000178814,
+          "p75": 119,
+          "max": 129.69999998807907
+        },
+        "bootHiddenMs": {
+          "median": 99.69999998807907,
+          "p75": 101.40000000596046,
+          "max": 118.40000000596046
+        },
+        "dbRequestStartMs": {
+          "median": 56.400000005960464,
+          "p75": 58.5,
+          "max": 71.59999999403954
+        },
+        "dbResponseEndMs": {
+          "median": 57.29999998211861,
+          "p75": 59.30000001192093,
+          "max": 74.30000001192093
+        },
+        "dbTransferMs": {
+          "median": 0.7000000178813934,
+          "p75": 1.0999999940395355,
+          "max": 2.7000000178813934
+        },
+        "afterDbUsableMs": {
+          "median": 51.5,
+          "p75": 55.39999997615814,
+          "max": 62.900000005960464
+        },
+        "checkboxPaintMs": {
+          "median": 46.900000005960464,
+          "p75": 48,
+          "max": 49.099999994039536
+        },
+        "saveAckMs": {
+          "median": 203.2000000178814,
+          "p75": 208,
+          "max": 232.19999998807907
+        },
+        "weekPaintMs": {
+          "median": 31.30000001192093,
+          "p75": 31.5,
+          "max": 32.79999998211861
+        },
+        "longTaskMs": {
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "requestCount": {
+          "median": 9,
+          "p75": 9,
+          "max": 9
+        },
+        "encodedBytes": {
+          "median": 1527837,
+          "p75": 1527837,
+          "max": 1527837
+        },
+        "transferredBytes": {
+          "median": 1530237,
+          "p75": 1530237,
+          "max": 1530237
+        }
+      }
+    },
+    {
+      "profile": "desktop",
+      "fixture": "short",
+      "cache": "warm",
+      "samples": [
+        {
+          "firstUsableMs": 50.89999997615814,
+          "bootHiddenMs": 41,
+          "dbRequestStartMs": 22.099999994039536,
+          "dbResponseEndMs": 23,
+          "dbTransferMs": 0.9000000059604645,
+          "afterDbUsableMs": 27.899999976158142,
+          "longTaskMs": 0,
+          "encodedBytes": 1527837,
+          "transferredBytes": 3126,
+          "requestCount": 9,
+          "checkboxPaintMs": 31.5,
+          "saveAckMs": 204.7999999821186,
+          "weekPaintMs": 30.900000005960464
+        },
+        {
+          "firstUsableMs": 48.60000002384186,
+          "bootHiddenMs": 38.900000005960464,
+          "dbRequestStartMs": 19.700000017881393,
+          "dbResponseEndMs": 20.5,
+          "dbTransferMs": 0.7999999821186066,
+          "afterDbUsableMs": 28.100000023841858,
+          "longTaskMs": 0,
+          "encodedBytes": 1527837,
+          "transferredBytes": 3126,
+          "requestCount": 9,
+          "checkboxPaintMs": 33.19999998807907,
+          "saveAckMs": 203.69999998807907,
+          "weekPaintMs": 31
+        },
+        {
+          "firstUsableMs": 60.30000001192093,
+          "bootHiddenMs": 44.30000001192093,
+          "dbRequestStartMs": 22.900000005960464,
+          "dbResponseEndMs": 23.5,
+          "dbTransferMs": 0.5999999940395355,
+          "afterDbUsableMs": 36.80000001192093,
+          "longTaskMs": 0,
+          "encodedBytes": 1556259,
+          "transferredBytes": 3126,
+          "requestCount": 10,
+          "checkboxPaintMs": 31.5,
+          "saveAckMs": 208.69999998807907,
+          "weekPaintMs": 31.299999982118607
+        },
+        {
+          "firstUsableMs": 55.39999997615814,
+          "bootHiddenMs": 41.39999997615814,
+          "dbRequestStartMs": 20.399999976158142,
+          "dbResponseEndMs": 21.19999998807907,
+          "dbTransferMs": 0.800000011920929,
+          "afterDbUsableMs": 34.19999998807907,
+          "longTaskMs": 0,
+          "encodedBytes": 1527837,
+          "transferredBytes": 3126,
+          "requestCount": 9,
+          "checkboxPaintMs": 31.599999994039536,
+          "saveAckMs": 208.40000000596046,
+          "weekPaintMs": 31.5
+        },
+        {
+          "firstUsableMs": 47.400000005960464,
+          "bootHiddenMs": 36.79999998211861,
+          "dbRequestStartMs": 16.19999998807907,
+          "dbResponseEndMs": 16.900000005960464,
+          "dbTransferMs": 0.7000000178813934,
+          "afterDbUsableMs": 30.5,
+          "longTaskMs": 0,
+          "encodedBytes": 1527837,
+          "transferredBytes": 3126,
+          "requestCount": 9,
+          "checkboxPaintMs": 33.599999994039536,
+          "saveAckMs": 210.59999999403954,
+          "weekPaintMs": 31.399999976158142
+        },
+        {
+          "firstUsableMs": 57.70000001788139,
+          "bootHiddenMs": 44.60000002384186,
+          "dbRequestStartMs": 23.30000001192093,
+          "dbResponseEndMs": 24.200000017881393,
+          "dbTransferMs": 0.9000000059604645,
+          "afterDbUsableMs": 33.5,
+          "longTaskMs": 0,
+          "encodedBytes": 1527837,
+          "transferredBytes": 3126,
+          "requestCount": 9,
+          "checkboxPaintMs": 30.599999994039536,
+          "saveAckMs": 207.09999999403954,
+          "weekPaintMs": 31.599999994039536
+        },
+        {
+          "firstUsableMs": 57.89999997615814,
+          "bootHiddenMs": 43.79999998211861,
+          "dbRequestStartMs": 22.399999976158142,
+          "dbResponseEndMs": 23.099999994039536,
+          "dbTransferMs": 0.7000000178813934,
+          "afterDbUsableMs": 34.79999998211861,
+          "longTaskMs": 0,
+          "encodedBytes": 1527837,
+          "transferredBytes": 3126,
+          "requestCount": 9,
+          "checkboxPaintMs": 31.69999998807907,
+          "saveAckMs": 208.69999998807907,
+          "weekPaintMs": 31.700000017881393
+        },
+        {
+          "firstUsableMs": 58.20000001788139,
+          "bootHiddenMs": 43.20000001788139,
+          "dbRequestStartMs": 22,
+          "dbResponseEndMs": 22.700000017881393,
+          "dbTransferMs": 0.7000000178813934,
+          "afterDbUsableMs": 35.5,
+          "longTaskMs": 0,
+          "encodedBytes": 1527837,
+          "transferredBytes": 3126,
+          "requestCount": 9,
+          "checkboxPaintMs": 33.099999994039536,
+          "saveAckMs": 206,
+          "weekPaintMs": 31.400000005960464
+        },
+        {
+          "firstUsableMs": 49.5,
+          "bootHiddenMs": 36.400000005960464,
+          "dbRequestStartMs": 16,
+          "dbResponseEndMs": 16.600000023841858,
+          "dbTransferMs": 0.6000000238418579,
+          "afterDbUsableMs": 32.89999997615814,
+          "longTaskMs": 0,
+          "encodedBytes": 1527837,
+          "transferredBytes": 3126,
+          "requestCount": 9,
+          "checkboxPaintMs": 34.599999994039536,
+          "saveAckMs": 209.90000000596046,
+          "weekPaintMs": 31.30000001192093
+        },
+        {
+          "firstUsableMs": 47.5,
+          "bootHiddenMs": 38.099999994039536,
+          "dbRequestStartMs": 19.400000005960464,
+          "dbResponseEndMs": 20.099999994039536,
+          "dbTransferMs": 0.699999988079071,
+          "afterDbUsableMs": 27.400000005960464,
+          "longTaskMs": 0,
+          "encodedBytes": 1527837,
+          "transferredBytes": 3126,
+          "requestCount": 9,
+          "checkboxPaintMs": 31,
+          "saveAckMs": 201.59999999403954,
+          "weekPaintMs": 30.900000005960464
+        }
+      ],
+      "summary": {
+        "firstUsableMs": {
+          "median": 50.89999997615814,
+          "p75": 57.89999997615814,
+          "max": 60.30000001192093
+        },
+        "bootHiddenMs": {
+          "median": 41,
+          "p75": 43.79999998211861,
+          "max": 44.60000002384186
+        },
+        "dbRequestStartMs": {
+          "median": 20.399999976158142,
+          "p75": 22.399999976158142,
+          "max": 23.30000001192093
+        },
+        "dbResponseEndMs": {
+          "median": 21.19999998807907,
+          "p75": 23.099999994039536,
+          "max": 24.200000017881393
+        },
+        "dbTransferMs": {
+          "median": 0.7000000178813934,
+          "p75": 0.800000011920929,
+          "max": 0.9000000059604645
+        },
+        "afterDbUsableMs": {
+          "median": 32.89999997615814,
+          "p75": 34.79999998211861,
+          "max": 36.80000001192093
+        },
+        "checkboxPaintMs": {
+          "median": 31.599999994039536,
+          "p75": 33.19999998807907,
+          "max": 34.599999994039536
+        },
+        "saveAckMs": {
+          "median": 207.09999999403954,
+          "p75": 208.69999998807907,
+          "max": 210.59999999403954
+        },
+        "weekPaintMs": {
+          "median": 31.30000001192093,
+          "p75": 31.5,
+          "max": 31.700000017881393
+        },
+        "longTaskMs": {
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "requestCount": {
+          "median": 9,
+          "p75": 9,
+          "max": 10
+        },
+        "encodedBytes": {
+          "median": 1527837,
+          "p75": 1527837,
+          "max": 1556259
+        },
+        "transferredBytes": {
+          "median": 3126,
+          "p75": 3126,
+          "max": 3126
+        }
+      }
+    },
+    {
+      "profile": "desktop",
+      "fixture": "year",
+      "cache": "cold",
+      "samples": [
+        {
+          "firstUsableMs": 192.59999999403954,
+          "bootHiddenMs": 182.2999999821186,
+          "dbRequestStartMs": 55.599999994039536,
+          "dbResponseEndMs": 84.59999999403954,
+          "dbTransferMs": 29,
+          "afterDbUsableMs": 108,
+          "longTaskMs": 95,
+          "encodedBytes": 2467685,
+          "transferredBytes": 2470085,
+          "requestCount": 9,
+          "checkboxPaintMs": 64.7999999821186,
+          "saveAckMs": 348.09999999403954,
+          "weekPaintMs": 32.599999994039536
+        },
+        {
+          "firstUsableMs": 198,
+          "bootHiddenMs": 188,
+          "dbRequestStartMs": 59.19999998807907,
+          "dbResponseEndMs": 91.59999999403954,
+          "dbTransferMs": 32.400000005960464,
+          "afterDbUsableMs": 106.40000000596046,
+          "longTaskMs": 93,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 122.40000000596046,
+          "saveAckMs": 207.19999998807907,
+          "weekPaintMs": 32.400000005960464
+        },
+        {
+          "firstUsableMs": 197.59999999403954,
+          "bootHiddenMs": 186.90000000596046,
+          "dbRequestStartMs": 57.80000001192093,
+          "dbResponseEndMs": 89.69999998807907,
+          "dbTransferMs": 31.899999976158142,
+          "afterDbUsableMs": 107.90000000596046,
+          "longTaskMs": 93,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 109.7000000178814,
+          "saveAckMs": 195.5,
+          "weekPaintMs": 32.099999994039536
+        },
+        {
+          "firstUsableMs": 193.39999997615814,
+          "bootHiddenMs": 183,
+          "dbRequestStartMs": 56.89999997615814,
+          "dbResponseEndMs": 87.89999997615814,
+          "dbTransferMs": 31,
+          "afterDbUsableMs": 105.5,
+          "longTaskMs": 92,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 123.09999999403954,
+          "saveAckMs": 208.19999998807907,
+          "weekPaintMs": 33.20000001788139
+        },
+        {
+          "firstUsableMs": 182.69999998807907,
+          "bootHiddenMs": 172.2999999821186,
+          "dbRequestStartMs": 49.5,
+          "dbResponseEndMs": 76.5,
+          "dbTransferMs": 27,
+          "afterDbUsableMs": 106.19999998807907,
+          "longTaskMs": 93,
+          "encodedBytes": 2467685,
+          "transferredBytes": 2470085,
+          "requestCount": 9,
+          "checkboxPaintMs": 80.09999999403954,
+          "saveAckMs": 377.90000000596046,
+          "weekPaintMs": 32.69999998807907
+        },
+        {
+          "firstUsableMs": 186.2000000178814,
+          "bootHiddenMs": 175.90000000596046,
+          "dbRequestStartMs": 49.80000001192093,
+          "dbResponseEndMs": 79.2000000178814,
+          "dbTransferMs": 29.400000005960464,
+          "afterDbUsableMs": 107,
+          "longTaskMs": 93,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 63.900000005960464,
+          "saveAckMs": 339.19999998807907,
+          "weekPaintMs": 32.89999997615814
+        },
+        {
+          "firstUsableMs": 192.39999997615814,
+          "bootHiddenMs": 182.19999998807907,
+          "dbRequestStartMs": 57.29999998211861,
+          "dbResponseEndMs": 86,
+          "dbTransferMs": 28.700000017881393,
+          "afterDbUsableMs": 106.39999997615814,
+          "longTaskMs": 93,
+          "encodedBytes": 2467685,
+          "transferredBytes": 2470085,
+          "requestCount": 9,
+          "checkboxPaintMs": 65.09999999403954,
+          "saveAckMs": 349.5,
+          "weekPaintMs": 33.29999998211861
+        },
+        {
+          "firstUsableMs": 196.80000001192093,
+          "bootHiddenMs": 186.30000001192093,
+          "dbRequestStartMs": 56,
+          "dbResponseEndMs": 89.19999998807907,
+          "dbTransferMs": 33.19999998807907,
+          "afterDbUsableMs": 107.60000002384186,
+          "longTaskMs": 93,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 106.09999999403954,
+          "saveAckMs": 163.30000001192093,
+          "weekPaintMs": 31.30000001192093
+        },
+        {
+          "firstUsableMs": 192.80000001192093,
+          "bootHiddenMs": 182.2000000178814,
+          "dbRequestStartMs": 56,
+          "dbResponseEndMs": 85.5,
+          "dbTransferMs": 29.5,
+          "afterDbUsableMs": 107.30000001192093,
+          "longTaskMs": 93,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 80.59999999403954,
+          "saveAckMs": 384.5,
+          "weekPaintMs": 33.79999998211861
+        },
+        {
+          "firstUsableMs": 189.5,
+          "bootHiddenMs": 178.90000000596046,
+          "dbRequestStartMs": 51.20000001788139,
+          "dbResponseEndMs": 78.5,
+          "dbTransferMs": 27.299999982118607,
+          "afterDbUsableMs": 111,
+          "longTaskMs": 97,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 63.69999998807907,
+          "saveAckMs": 383.89999997615814,
+          "weekPaintMs": 34.39999997615814
+        }
+      ],
+      "summary": {
+        "firstUsableMs": {
+          "median": 192.59999999403954,
+          "p75": 196.80000001192093,
+          "max": 198
+        },
+        "bootHiddenMs": {
+          "median": 182.2000000178814,
+          "p75": 186.30000001192093,
+          "max": 188
+        },
+        "dbRequestStartMs": {
+          "median": 56,
+          "p75": 57.29999998211861,
+          "max": 59.19999998807907
+        },
+        "dbResponseEndMs": {
+          "median": 85.5,
+          "p75": 89.19999998807907,
+          "max": 91.59999999403954
+        },
+        "dbTransferMs": {
+          "median": 29.400000005960464,
+          "p75": 31.899999976158142,
+          "max": 33.19999998807907
+        },
+        "afterDbUsableMs": {
+          "median": 107,
+          "p75": 107.90000000596046,
+          "max": 111
+        },
+        "checkboxPaintMs": {
+          "median": 80.09999999403954,
+          "p75": 109.7000000178814,
+          "max": 123.09999999403954
+        },
+        "saveAckMs": {
+          "median": 339.19999998807907,
+          "p75": 377.90000000596046,
+          "max": 384.5
+        },
+        "weekPaintMs": {
+          "median": 32.69999998807907,
+          "p75": 33.29999998211861,
+          "max": 34.39999997615814
+        },
+        "longTaskMs": {
+          "median": 93,
+          "p75": 93,
+          "max": 97
+        },
+        "requestCount": {
+          "median": 9,
+          "p75": 9,
+          "max": 9
+        },
+        "encodedBytes": {
+          "median": 2791019,
+          "p75": 2791019,
+          "max": 2791019
+        },
+        "transferredBytes": {
+          "median": 2793719,
+          "p75": 2793719,
+          "max": 2793719
+        }
+      }
+    },
+    {
+      "profile": "desktop",
+      "fixture": "year",
+      "cache": "warm",
+      "samples": [
+        {
+          "firstUsableMs": 168.19999998807907,
+          "bootHiddenMs": 156.40000000596046,
+          "dbRequestStartMs": 37.400000005960464,
+          "dbResponseEndMs": 66.80000001192093,
+          "dbTransferMs": 29.400000005960464,
+          "afterDbUsableMs": 101.39999997615814,
+          "longTaskMs": 87,
+          "encodedBytes": 2791019,
+          "transferredBytes": 942974,
+          "requestCount": 9,
+          "checkboxPaintMs": 109.40000000596046,
+          "saveAckMs": 198.2999999821186,
+          "weekPaintMs": 32.29999998211861
+        },
+        {
+          "firstUsableMs": 159.09999999403954,
+          "bootHiddenMs": 149.2999999821186,
+          "dbRequestStartMs": 35,
+          "dbResponseEndMs": 64.19999998807907,
+          "dbTransferMs": 29.19999998807907,
+          "afterDbUsableMs": 94.90000000596046,
+          "longTaskMs": 82,
+          "encodedBytes": 2791019,
+          "transferredBytes": 942974,
+          "requestCount": 9,
+          "checkboxPaintMs": 105.7999999821186,
+          "saveAckMs": 161,
+          "weekPaintMs": 30.80000001192093
+        },
+        {
+          "firstUsableMs": 159.60000002384186,
+          "bootHiddenMs": 149.60000002384186,
+          "dbRequestStartMs": 36.10000002384186,
+          "dbResponseEndMs": 64.60000002384186,
+          "dbTransferMs": 28.5,
+          "afterDbUsableMs": 95,
+          "longTaskMs": 82,
+          "encodedBytes": 2791019,
+          "transferredBytes": 942974,
+          "requestCount": 9,
+          "checkboxPaintMs": 107,
+          "saveAckMs": 162.89999997615814,
+          "weekPaintMs": 31.399999976158142
+        },
+        {
+          "firstUsableMs": 159.10000002384186,
+          "bootHiddenMs": 149.60000002384186,
+          "dbRequestStartMs": 35.60000002384186,
+          "dbResponseEndMs": 64.80000001192093,
+          "dbTransferMs": 29.19999998807907,
+          "afterDbUsableMs": 94.30000001192093,
+          "longTaskMs": 82,
+          "encodedBytes": 2791019,
+          "transferredBytes": 942974,
+          "requestCount": 9,
+          "checkboxPaintMs": 107.2999999821186,
+          "saveAckMs": 163.09999999403954,
+          "weekPaintMs": 30.899999976158142
+        },
+        {
+          "firstUsableMs": 164.59999999403954,
+          "bootHiddenMs": 152.5,
+          "dbRequestStartMs": 35.5,
+          "dbResponseEndMs": 65,
+          "dbTransferMs": 29.5,
+          "afterDbUsableMs": 99.59999999403954,
+          "longTaskMs": 85,
+          "encodedBytes": 2791019,
+          "transferredBytes": 942974,
+          "requestCount": 9,
+          "checkboxPaintMs": 107.09999999403954,
+          "saveAckMs": 194.59999999403954,
+          "weekPaintMs": 32
+        },
+        {
+          "firstUsableMs": 168.90000000596046,
+          "bootHiddenMs": 156.69999998807907,
+          "dbRequestStartMs": 37.599999994039536,
+          "dbResponseEndMs": 66.90000000596046,
+          "dbTransferMs": 29.30000001192093,
+          "afterDbUsableMs": 102,
+          "longTaskMs": 87,
+          "encodedBytes": 2791019,
+          "transferredBytes": 942974,
+          "requestCount": 9,
+          "checkboxPaintMs": 107.40000000596046,
+          "saveAckMs": 197.60000002384186,
+          "weekPaintMs": 31.900000005960464
+        },
+        {
+          "firstUsableMs": 158.40000000596046,
+          "bootHiddenMs": 148.7000000178814,
+          "dbRequestStartMs": 35.20000001788139,
+          "dbResponseEndMs": 64.40000000596046,
+          "dbTransferMs": 29.19999998807907,
+          "afterDbUsableMs": 94,
+          "longTaskMs": 81,
+          "encodedBytes": 2791019,
+          "transferredBytes": 942974,
+          "requestCount": 9,
+          "checkboxPaintMs": 103.7999999821186,
+          "saveAckMs": 190.2999999821186,
+          "weekPaintMs": 32.30000001192093
+        },
+        {
+          "firstUsableMs": 158.30000001192093,
+          "bootHiddenMs": 148.40000000596046,
+          "dbRequestStartMs": 34.80000001192093,
+          "dbResponseEndMs": 63,
+          "dbTransferMs": 28.19999998807907,
+          "afterDbUsableMs": 95.30000001192093,
+          "longTaskMs": 82,
+          "encodedBytes": 2791019,
+          "transferredBytes": 942974,
+          "requestCount": 9,
+          "checkboxPaintMs": 106.09999999403954,
+          "saveAckMs": 190.30000001192093,
+          "weekPaintMs": 32.60000002384186
+        },
+        {
+          "firstUsableMs": 163.19999998807907,
+          "bootHiddenMs": 153,
+          "dbRequestStartMs": 36.099999994039536,
+          "dbResponseEndMs": 64.7999999821186,
+          "dbTransferMs": 28.69999998807907,
+          "afterDbUsableMs": 98.40000000596046,
+          "longTaskMs": 84,
+          "encodedBytes": 2791019,
+          "transferredBytes": 942974,
+          "requestCount": 9,
+          "checkboxPaintMs": 106.59999999403954,
+          "saveAckMs": 198.59999999403954,
+          "weekPaintMs": 33.10000002384186
+        },
+        {
+          "firstUsableMs": 166.19999998807907,
+          "bootHiddenMs": 153.69999998807907,
+          "dbRequestStartMs": 36.099999994039536,
+          "dbResponseEndMs": 65.09999999403954,
+          "dbTransferMs": 29,
+          "afterDbUsableMs": 101.09999999403954,
+          "longTaskMs": 86,
+          "encodedBytes": 2791019,
+          "transferredBytes": 942974,
+          "requestCount": 9,
+          "checkboxPaintMs": 109.19999998807907,
+          "saveAckMs": 199.5,
+          "weekPaintMs": 32.20000001788139
+        }
+      ],
+      "summary": {
+        "firstUsableMs": {
+          "median": 159.60000002384186,
+          "p75": 166.19999998807907,
+          "max": 168.90000000596046
+        },
+        "bootHiddenMs": {
+          "median": 149.60000002384186,
+          "p75": 153.69999998807907,
+          "max": 156.69999998807907
+        },
+        "dbRequestStartMs": {
+          "median": 35.60000002384186,
+          "p75": 36.10000002384186,
+          "max": 37.599999994039536
+        },
+        "dbResponseEndMs": {
+          "median": 64.7999999821186,
+          "p75": 65.09999999403954,
+          "max": 66.90000000596046
+        },
+        "dbTransferMs": {
+          "median": 29.19999998807907,
+          "p75": 29.30000001192093,
+          "max": 29.5
+        },
+        "afterDbUsableMs": {
+          "median": 95.30000001192093,
+          "p75": 101.09999999403954,
+          "max": 102
+        },
+        "checkboxPaintMs": {
+          "median": 107,
+          "p75": 107.40000000596046,
+          "max": 109.40000000596046
+        },
+        "saveAckMs": {
+          "median": 190.30000001192093,
+          "p75": 198.2999999821186,
+          "max": 199.5
+        },
+        "weekPaintMs": {
+          "median": 32,
+          "p75": 32.30000001192093,
+          "max": 33.10000002384186
+        },
+        "longTaskMs": {
+          "median": 82,
+          "p75": 86,
+          "max": 87
+        },
+        "requestCount": {
+          "median": 9,
+          "p75": 9,
+          "max": 9
+        },
+        "encodedBytes": {
+          "median": 2791019,
+          "p75": 2791019,
+          "max": 2791019
+        },
+        "transferredBytes": {
+          "median": 942974,
+          "p75": 942974,
+          "max": 942974
+        }
+      }
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "short",
+      "cache": "cold",
+      "samples": [
+        {
+          "firstUsableMs": 228,
+          "bootHiddenMs": 188,
+          "dbRequestStartMs": 139,
+          "dbResponseEndMs": 139,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 89,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 33.99999999999994,
+          "saveAckMs": 35.99999999999994,
+          "weekPaintMs": 28.000000000000057
+        },
+        {
+          "firstUsableMs": 175.00000000000003,
+          "bootHiddenMs": 131,
+          "dbRequestStartMs": 80,
+          "dbResponseEndMs": 81,
+          "dbTransferMs": 1,
+          "afterDbUsableMs": 94.00000000000003,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 31,
+          "saveAckMs": 33,
+          "weekPaintMs": 30
+        },
+        {
+          "firstUsableMs": 170,
+          "bootHiddenMs": 123,
+          "dbRequestStartMs": 80,
+          "dbResponseEndMs": 80,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 90,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 31,
+          "saveAckMs": 32,
+          "weekPaintMs": 32
+        },
+        {
+          "firstUsableMs": 157,
+          "bootHiddenMs": 124,
+          "dbRequestStartMs": 81,
+          "dbResponseEndMs": 81,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 76,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 38,
+          "saveAckMs": 41,
+          "weekPaintMs": 30
+        },
+        {
+          "firstUsableMs": 167,
+          "bootHiddenMs": 138,
+          "dbRequestStartMs": 80,
+          "dbResponseEndMs": 80,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 87,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 31,
+          "saveAckMs": 33,
+          "weekPaintMs": 30
+        },
+        {
+          "firstUsableMs": 173.00000000000003,
+          "bootHiddenMs": 125,
+          "dbRequestStartMs": 81,
+          "dbResponseEndMs": 81,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 92.00000000000003,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 26.99999999999997,
+          "saveAckMs": 29,
+          "weekPaintMs": 29.999999999999943
+        },
+        {
+          "firstUsableMs": 157,
+          "bootHiddenMs": 126,
+          "dbRequestStartMs": 81,
+          "dbResponseEndMs": 81,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 76,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 24.99999999999997,
+          "saveAckMs": 26.99999999999997,
+          "weekPaintMs": 30
+        },
+        {
+          "firstUsableMs": 157,
+          "bootHiddenMs": 125,
+          "dbRequestStartMs": 81,
+          "dbResponseEndMs": 81,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 76,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 29,
+          "saveAckMs": 30,
+          "weekPaintMs": 29.999999999999943
+        },
+        {
+          "firstUsableMs": 160,
+          "bootHiddenMs": 117,
+          "dbRequestStartMs": 69,
+          "dbResponseEndMs": 70,
+          "dbTransferMs": 1,
+          "afterDbUsableMs": 90,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 34,
+          "saveAckMs": 36.00000000000003,
+          "weekPaintMs": 29.999999999999943
+        },
+        {
+          "firstUsableMs": 149,
+          "bootHiddenMs": 116,
+          "dbRequestStartMs": 70,
+          "dbResponseEndMs": 71.00000000000001,
+          "dbTransferMs": 1.0000000000000142,
+          "afterDbUsableMs": 77.99999999999999,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 23,
+          "saveAckMs": 25,
+          "weekPaintMs": 30
+        }
+      ],
+      "summary": {
+        "firstUsableMs": {
+          "median": 160,
+          "p75": 173.00000000000003,
+          "max": 228
+        },
+        "bootHiddenMs": {
+          "median": 125,
+          "p75": 131,
+          "max": 188
+        },
+        "dbRequestStartMs": {
+          "median": 80,
+          "p75": 81,
+          "max": 139
+        },
+        "dbResponseEndMs": {
+          "median": 81,
+          "p75": 81,
+          "max": 139
+        },
+        "dbTransferMs": {
+          "median": 0,
+          "p75": 1,
+          "max": 1.0000000000000142
+        },
+        "afterDbUsableMs": {
+          "median": 87,
+          "p75": 90,
+          "max": 94.00000000000003
+        },
+        "checkboxPaintMs": {
+          "median": 31,
+          "p75": 33.99999999999994,
+          "max": 38
+        },
+        "saveAckMs": {
+          "median": 32,
+          "p75": 35.99999999999994,
+          "max": 41
+        },
+        "weekPaintMs": {
+          "median": 30,
+          "p75": 30,
+          "max": 32
+        },
+        "longTaskMs": {
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "requestCount": {
+          "median": 9,
+          "p75": 9,
+          "max": 9
+        },
+        "encodedBytes": {
+          "median": 1851171,
+          "p75": 1851171,
+          "max": 1851171
+        },
+        "transferredBytes": {
+          "median": 1853871,
+          "p75": 1853871,
+          "max": 1853871
+        }
+      }
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "short",
+      "cache": "warm",
+      "samples": [
+        {
+          "firstUsableMs": 64,
+          "bootHiddenMs": 44,
+          "dbRequestStartMs": 27,
+          "dbResponseEndMs": 27,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 37,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 30,
+          "saveAckMs": 206,
+          "weekPaintMs": 31
+        },
+        {
+          "firstUsableMs": 94,
+          "bootHiddenMs": 58,
+          "dbRequestStartMs": 24,
+          "dbResponseEndMs": 25,
+          "dbTransferMs": 1,
+          "afterDbUsableMs": 69,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 30,
+          "saveAckMs": 181,
+          "weekPaintMs": 29.000000000000057
+        },
+        {
+          "firstUsableMs": 59.00000000000001,
+          "bootHiddenMs": 40,
+          "dbRequestStartMs": 23,
+          "dbResponseEndMs": 24,
+          "dbTransferMs": 1,
+          "afterDbUsableMs": 35.00000000000001,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 33,
+          "saveAckMs": 182,
+          "weekPaintMs": 30
+        },
+        {
+          "firstUsableMs": 66,
+          "bootHiddenMs": 44,
+          "dbRequestStartMs": 27,
+          "dbResponseEndMs": 27,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 39,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 31,
+          "saveAckMs": 206,
+          "weekPaintMs": 30
+        },
+        {
+          "firstUsableMs": 67,
+          "bootHiddenMs": 45,
+          "dbRequestStartMs": 28,
+          "dbResponseEndMs": 29,
+          "dbTransferMs": 1,
+          "afterDbUsableMs": 38,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 30,
+          "saveAckMs": 198,
+          "weekPaintMs": 30
+        },
+        {
+          "firstUsableMs": 59.00000000000001,
+          "bootHiddenMs": 40,
+          "dbRequestStartMs": 23,
+          "dbResponseEndMs": 24,
+          "dbTransferMs": 1,
+          "afterDbUsableMs": 35.00000000000001,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 30,
+          "saveAckMs": 190,
+          "weekPaintMs": 30.999999999999943
+        },
+        {
+          "firstUsableMs": 61,
+          "bootHiddenMs": 42,
+          "dbRequestStartMs": 25,
+          "dbResponseEndMs": 26.000000000000004,
+          "dbTransferMs": 1.0000000000000036,
+          "afterDbUsableMs": 35,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 30.999999999999986,
+          "saveAckMs": 206,
+          "weekPaintMs": 27.999999999999943
+        },
+        {
+          "firstUsableMs": 65,
+          "bootHiddenMs": 43,
+          "dbRequestStartMs": 26.000000000000004,
+          "dbResponseEndMs": 27,
+          "dbTransferMs": 0.9999999999999964,
+          "afterDbUsableMs": 38,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 33,
+          "saveAckMs": 203,
+          "weekPaintMs": 31
+        },
+        {
+          "firstUsableMs": 85,
+          "bootHiddenMs": 45,
+          "dbRequestStartMs": 24,
+          "dbResponseEndMs": 25,
+          "dbTransferMs": 1,
+          "afterDbUsableMs": 60,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 33,
+          "saveAckMs": 186,
+          "weekPaintMs": 28
+        },
+        {
+          "firstUsableMs": 67,
+          "bootHiddenMs": 44,
+          "dbRequestStartMs": 27,
+          "dbResponseEndMs": 28,
+          "dbTransferMs": 1,
+          "afterDbUsableMs": 39,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 30,
+          "saveAckMs": 204,
+          "weekPaintMs": 29
+        }
+      ],
+      "summary": {
+        "firstUsableMs": {
+          "median": 65,
+          "p75": 67,
+          "max": 94
+        },
+        "bootHiddenMs": {
+          "median": 44,
+          "p75": 45,
+          "max": 58
+        },
+        "dbRequestStartMs": {
+          "median": 25,
+          "p75": 27,
+          "max": 28
+        },
+        "dbResponseEndMs": {
+          "median": 26.000000000000004,
+          "p75": 27,
+          "max": 29
+        },
+        "dbTransferMs": {
+          "median": 1,
+          "p75": 1,
+          "max": 1.0000000000000036
+        },
+        "afterDbUsableMs": {
+          "median": 38,
+          "p75": 39,
+          "max": 69
+        },
+        "checkboxPaintMs": {
+          "median": 30,
+          "p75": 33,
+          "max": 33
+        },
+        "saveAckMs": {
+          "median": 198,
+          "p75": 206,
+          "max": 206
+        },
+        "weekPaintMs": {
+          "median": 30,
+          "p75": 30.999999999999943,
+          "max": 31
+        },
+        "longTaskMs": {
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "requestCount": {
+          "median": 9,
+          "p75": 9,
+          "max": 9
+        },
+        "encodedBytes": {
+          "median": 392635,
+          "p75": 392635,
+          "max": 392635
+        },
+        "transferredBytes": {
+          "median": 393835,
+          "p75": 393835,
+          "max": 393835
+        }
+      }
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "year",
+      "cache": "cold",
+      "samples": [
+        {
+          "firstUsableMs": 256,
+          "bootHiddenMs": 226,
+          "dbRequestStartMs": 83,
+          "dbResponseEndMs": 108,
+          "dbTransferMs": 25,
+          "afterDbUsableMs": 148,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 87,
+          "saveAckMs": 108.00000000000006,
+          "weekPaintMs": 27
+        },
+        {
+          "firstUsableMs": 252,
+          "bootHiddenMs": 224,
+          "dbRequestStartMs": 81,
+          "dbResponseEndMs": 106,
+          "dbTransferMs": 25,
+          "afterDbUsableMs": 146,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 82,
+          "saveAckMs": 104,
+          "weekPaintMs": 32
+        },
+        {
+          "firstUsableMs": 269,
+          "bootHiddenMs": 225,
+          "dbRequestStartMs": 72.00000000000001,
+          "dbResponseEndMs": 101,
+          "dbTransferMs": 28.999999999999986,
+          "afterDbUsableMs": 168,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 86.00000000000006,
+          "saveAckMs": 109,
+          "weekPaintMs": 32.000000000000114
+        },
+        {
+          "firstUsableMs": 261,
+          "bootHiddenMs": 221,
+          "dbRequestStartMs": 81,
+          "dbResponseEndMs": 107,
+          "dbTransferMs": 26,
+          "afterDbUsableMs": 154,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 86.00000000000006,
+          "saveAckMs": 108,
+          "weekPaintMs": 31.000000000000114
+        },
+        {
+          "firstUsableMs": 249,
+          "bootHiddenMs": 221,
+          "dbRequestStartMs": 79,
+          "dbResponseEndMs": 105,
+          "dbTransferMs": 26,
+          "afterDbUsableMs": 144,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 82,
+          "saveAckMs": 104,
+          "weekPaintMs": 30
+        },
+        {
+          "firstUsableMs": 267,
+          "bootHiddenMs": 222,
+          "dbRequestStartMs": 82,
+          "dbResponseEndMs": 107,
+          "dbTransferMs": 25,
+          "afterDbUsableMs": 160,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 88,
+          "saveAckMs": 109,
+          "weekPaintMs": 31.999999999999886
+        },
+        {
+          "firstUsableMs": 252,
+          "bootHiddenMs": 223,
+          "dbRequestStartMs": 81,
+          "dbResponseEndMs": 106,
+          "dbTransferMs": 25,
+          "afterDbUsableMs": 146,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 83,
+          "saveAckMs": 104.00000000000006,
+          "weekPaintMs": 31.000000000000114
+        },
+        {
+          "firstUsableMs": 251,
+          "bootHiddenMs": 222,
+          "dbRequestStartMs": 79,
+          "dbResponseEndMs": 105,
+          "dbTransferMs": 26,
+          "afterDbUsableMs": 146,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 84,
+          "saveAckMs": 106.00000000000006,
+          "weekPaintMs": 31.000000000000114
+        },
+        {
+          "firstUsableMs": 259,
+          "bootHiddenMs": 214,
+          "dbRequestStartMs": 71.00000000000001,
+          "dbResponseEndMs": 97,
+          "dbTransferMs": 25.999999999999986,
+          "afterDbUsableMs": 162,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 84,
+          "saveAckMs": 105,
+          "weekPaintMs": 30
+        },
+        {
+          "firstUsableMs": 265,
+          "bootHiddenMs": 221,
+          "dbRequestStartMs": 80,
+          "dbResponseEndMs": 105,
+          "dbTransferMs": 25,
+          "afterDbUsableMs": 160,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 83.00000000000006,
+          "saveAckMs": 104,
+          "weekPaintMs": 31
+        }
+      ],
+      "summary": {
+        "firstUsableMs": {
+          "median": 256,
+          "p75": 265,
+          "max": 269
+        },
+        "bootHiddenMs": {
+          "median": 222,
+          "p75": 224,
+          "max": 226
+        },
+        "dbRequestStartMs": {
+          "median": 80,
+          "p75": 81,
+          "max": 83
+        },
+        "dbResponseEndMs": {
+          "median": 105,
+          "p75": 107,
+          "max": 108
+        },
+        "dbTransferMs": {
+          "median": 25,
+          "p75": 26,
+          "max": 28.999999999999986
+        },
+        "afterDbUsableMs": {
+          "median": 148,
+          "p75": 160,
+          "max": 168
+        },
+        "checkboxPaintMs": {
+          "median": 84,
+          "p75": 86.00000000000006,
+          "max": 88
+        },
+        "saveAckMs": {
+          "median": 105,
+          "p75": 108.00000000000006,
+          "max": 109
+        },
+        "weekPaintMs": {
+          "median": 31.000000000000114,
+          "p75": 31.999999999999886,
+          "max": 32.000000000000114
+        },
+        "longTaskMs": {
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "requestCount": {
+          "median": 9,
+          "p75": 9,
+          "max": 9
+        },
+        "encodedBytes": {
+          "median": 2791019,
+          "p75": 2791019,
+          "max": 2791019
+        },
+        "transferredBytes": {
+          "median": 2793719,
+          "p75": 2793719,
+          "max": 2793719
+        }
+      }
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "year",
+      "cache": "warm",
+      "samples": [
+        {
+          "firstUsableMs": 188,
+          "bootHiddenMs": 161,
+          "dbRequestStartMs": 50,
+          "dbResponseEndMs": 76,
+          "dbTransferMs": 26,
+          "afterDbUsableMs": 112,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 58,
+          "saveAckMs": 282,
+          "weekPaintMs": 38
+        },
+        {
+          "firstUsableMs": 186,
+          "bootHiddenMs": 162,
+          "dbRequestStartMs": 50,
+          "dbResponseEndMs": 75,
+          "dbTransferMs": 25,
+          "afterDbUsableMs": 111,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 58,
+          "saveAckMs": 282,
+          "weekPaintMs": 39
+        },
+        {
+          "firstUsableMs": 188,
+          "bootHiddenMs": 163,
+          "dbRequestStartMs": 49,
+          "dbResponseEndMs": 74,
+          "dbTransferMs": 25,
+          "afterDbUsableMs": 114,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 58,
+          "saveAckMs": 282,
+          "weekPaintMs": 40
+        },
+        {
+          "firstUsableMs": 183,
+          "bootHiddenMs": 159,
+          "dbRequestStartMs": 47,
+          "dbResponseEndMs": 73,
+          "dbTransferMs": 26,
+          "afterDbUsableMs": 110,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 58,
+          "saveAckMs": 286,
+          "weekPaintMs": 39
+        },
+        {
+          "firstUsableMs": 193,
+          "bootHiddenMs": 165,
+          "dbRequestStartMs": 53,
+          "dbResponseEndMs": 78,
+          "dbTransferMs": 25,
+          "afterDbUsableMs": 115,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 58,
+          "saveAckMs": 281,
+          "weekPaintMs": 63.000000000000114
+        },
+        {
+          "firstUsableMs": 194,
+          "bootHiddenMs": 168,
+          "dbRequestStartMs": 50,
+          "dbResponseEndMs": 75,
+          "dbTransferMs": 25,
+          "afterDbUsableMs": 119,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 58,
+          "saveAckMs": 283,
+          "weekPaintMs": 39
+        },
+        {
+          "firstUsableMs": 189,
+          "bootHiddenMs": 162,
+          "dbRequestStartMs": 51.00000000000001,
+          "dbResponseEndMs": 76,
+          "dbTransferMs": 24.999999999999993,
+          "afterDbUsableMs": 113,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 57.99999999999997,
+          "saveAckMs": 280,
+          "weekPaintMs": 39
+        },
+        {
+          "firstUsableMs": 184,
+          "bootHiddenMs": 160,
+          "dbRequestStartMs": 50,
+          "dbResponseEndMs": 75,
+          "dbTransferMs": 25,
+          "afterDbUsableMs": 109,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 58,
+          "saveAckMs": 282,
+          "weekPaintMs": 39
+        },
+        {
+          "firstUsableMs": 188,
+          "bootHiddenMs": 162,
+          "dbRequestStartMs": 50,
+          "dbResponseEndMs": 75,
+          "dbTransferMs": 25,
+          "afterDbUsableMs": 113,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 59.99999999999997,
+          "saveAckMs": 278,
+          "weekPaintMs": 38
+        },
+        {
+          "firstUsableMs": 190,
+          "bootHiddenMs": 163,
+          "dbRequestStartMs": 50,
+          "dbResponseEndMs": 76,
+          "dbTransferMs": 26,
+          "afterDbUsableMs": 114,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 59,
+          "saveAckMs": 280,
+          "weekPaintMs": 38
+        }
+      ],
+      "summary": {
+        "firstUsableMs": {
+          "median": 188,
+          "p75": 190,
+          "max": 194
+        },
+        "bootHiddenMs": {
+          "median": 162,
+          "p75": 163,
+          "max": 168
+        },
+        "dbRequestStartMs": {
+          "median": 50,
+          "p75": 50,
+          "max": 53
+        },
+        "dbResponseEndMs": {
+          "median": 75,
+          "p75": 76,
+          "max": 78
+        },
+        "dbTransferMs": {
+          "median": 25,
+          "p75": 26,
+          "max": 26
+        },
+        "afterDbUsableMs": {
+          "median": 113,
+          "p75": 114,
+          "max": 119
+        },
+        "checkboxPaintMs": {
+          "median": 58,
+          "p75": 58,
+          "max": 59.99999999999997
+        },
+        "saveAckMs": {
+          "median": 282,
+          "p75": 282,
+          "max": 286
+        },
+        "weekPaintMs": {
+          "median": 39,
+          "p75": 39,
+          "max": 63.000000000000114
+        },
+        "longTaskMs": {
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "requestCount": {
+          "median": 9,
+          "p75": 9,
+          "max": 9
+        },
+        "encodedBytes": {
+          "median": 1332483,
+          "p75": 1332483,
+          "max": 1332483
+        },
+        "transferredBytes": {
+          "median": 1333683,
+          "p75": 1333683,
+          "max": 1333683
+        }
+      }
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "short",
+      "cache": "cold",
+      "samples": [
+        {
+          "firstUsableMs": 159,
+          "bootHiddenMs": 120,
+          "dbRequestStartMs": 75,
+          "dbResponseEndMs": 76,
+          "dbTransferMs": 1,
+          "afterDbUsableMs": 83,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 32,
+          "saveAckMs": 34,
+          "weekPaintMs": 30
+        },
+        {
+          "firstUsableMs": 172,
+          "bootHiddenMs": 133,
+          "dbRequestStartMs": 81,
+          "dbResponseEndMs": 82,
+          "dbTransferMs": 1,
+          "afterDbUsableMs": 90,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 32,
+          "saveAckMs": 34,
+          "weekPaintMs": 30
+        },
+        {
+          "firstUsableMs": 173.00000000000003,
+          "bootHiddenMs": 126,
+          "dbRequestStartMs": 81,
+          "dbResponseEndMs": 82,
+          "dbTransferMs": 1,
+          "afterDbUsableMs": 91.00000000000003,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 22.99999999999997,
+          "saveAckMs": 24.99999999999997,
+          "weekPaintMs": 30
+        },
+        {
+          "firstUsableMs": 159,
+          "bootHiddenMs": 127,
+          "dbRequestStartMs": 79,
+          "dbResponseEndMs": 80,
+          "dbTransferMs": 1,
+          "afterDbUsableMs": 79,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 31,
+          "saveAckMs": 32,
+          "weekPaintMs": 31
+        },
+        {
+          "firstUsableMs": 157,
+          "bootHiddenMs": 126,
+          "dbRequestStartMs": 81,
+          "dbResponseEndMs": 81,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 76,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 30,
+          "saveAckMs": 31,
+          "weekPaintMs": 31
+        },
+        {
+          "firstUsableMs": 156,
+          "bootHiddenMs": 124,
+          "dbRequestStartMs": 81,
+          "dbResponseEndMs": 81,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 75,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 31,
+          "saveAckMs": 32,
+          "weekPaintMs": 30
+        },
+        {
+          "firstUsableMs": 149,
+          "bootHiddenMs": 117,
+          "dbRequestStartMs": 71.00000000000001,
+          "dbResponseEndMs": 72.00000000000001,
+          "dbTransferMs": 1,
+          "afterDbUsableMs": 76.99999999999999,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 33,
+          "saveAckMs": 35.00000000000003,
+          "weekPaintMs": 30
+        },
+        {
+          "firstUsableMs": 153,
+          "bootHiddenMs": 122,
+          "dbRequestStartMs": 79,
+          "dbResponseEndMs": 79,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 74,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 31,
+          "saveAckMs": 33,
+          "weekPaintMs": 30
+        },
+        {
+          "firstUsableMs": 156,
+          "bootHiddenMs": 124,
+          "dbRequestStartMs": 81,
+          "dbResponseEndMs": 81,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 75,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 32,
+          "saveAckMs": 33.00000000000003,
+          "weekPaintMs": 28.999999999999943
+        },
+        {
+          "firstUsableMs": 157,
+          "bootHiddenMs": 126,
+          "dbRequestStartMs": 79,
+          "dbResponseEndMs": 80,
+          "dbTransferMs": 1,
+          "afterDbUsableMs": 77,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 32,
+          "saveAckMs": 34,
+          "weekPaintMs": 31
+        }
+      ],
+      "summary": {
+        "firstUsableMs": {
+          "median": 157,
+          "p75": 159,
+          "max": 173.00000000000003
+        },
+        "bootHiddenMs": {
+          "median": 124,
+          "p75": 126,
+          "max": 133
+        },
+        "dbRequestStartMs": {
+          "median": 79,
+          "p75": 81,
+          "max": 81
+        },
+        "dbResponseEndMs": {
+          "median": 80,
+          "p75": 81,
+          "max": 82
+        },
+        "dbTransferMs": {
+          "median": 1,
+          "p75": 1,
+          "max": 1
+        },
+        "afterDbUsableMs": {
+          "median": 76.99999999999999,
+          "p75": 83,
+          "max": 91.00000000000003
+        },
+        "checkboxPaintMs": {
+          "median": 31,
+          "p75": 32,
+          "max": 33
+        },
+        "saveAckMs": {
+          "median": 33,
+          "p75": 34,
+          "max": 35.00000000000003
+        },
+        "weekPaintMs": {
+          "median": 30,
+          "p75": 31,
+          "max": 31
+        },
+        "longTaskMs": {
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "requestCount": {
+          "median": 9,
+          "p75": 9,
+          "max": 9
+        },
+        "encodedBytes": {
+          "median": 1851171,
+          "p75": 1851171,
+          "max": 1851171
+        },
+        "transferredBytes": {
+          "median": 1853871,
+          "p75": 1853871,
+          "max": 1853871
+        }
+      }
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "short",
+      "cache": "warm",
+      "samples": [
+        {
+          "firstUsableMs": 60,
+          "bootHiddenMs": 41,
+          "dbRequestStartMs": 24,
+          "dbResponseEndMs": 24,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 36,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 30,
+          "saveAckMs": 219,
+          "weekPaintMs": 31
+        },
+        {
+          "firstUsableMs": 96,
+          "bootHiddenMs": 59.00000000000001,
+          "dbRequestStartMs": 23,
+          "dbResponseEndMs": 24,
+          "dbTransferMs": 1,
+          "afterDbUsableMs": 72,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 30,
+          "saveAckMs": 189.99999999999997,
+          "weekPaintMs": 29
+        },
+        {
+          "firstUsableMs": 60,
+          "bootHiddenMs": 40,
+          "dbRequestStartMs": 23,
+          "dbResponseEndMs": 24,
+          "dbTransferMs": 1,
+          "afterDbUsableMs": 36,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 30,
+          "saveAckMs": 172,
+          "weekPaintMs": 29.999999999999943
+        },
+        {
+          "firstUsableMs": 65,
+          "bootHiddenMs": 43,
+          "dbRequestStartMs": 26.000000000000004,
+          "dbResponseEndMs": 27,
+          "dbTransferMs": 0.9999999999999964,
+          "afterDbUsableMs": 38,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 31,
+          "saveAckMs": 196,
+          "weekPaintMs": 28.999999999999943
+        },
+        {
+          "firstUsableMs": 59.00000000000001,
+          "bootHiddenMs": 39,
+          "dbRequestStartMs": 24,
+          "dbResponseEndMs": 24,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 35.00000000000001,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 31,
+          "saveAckMs": 193,
+          "weekPaintMs": 30
+        },
+        {
+          "firstUsableMs": 61,
+          "bootHiddenMs": 41,
+          "dbRequestStartMs": 24,
+          "dbResponseEndMs": 24,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 37,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 29.999999999999986,
+          "saveAckMs": 206,
+          "weekPaintMs": 29.999999999999943
+        },
+        {
+          "firstUsableMs": 61,
+          "bootHiddenMs": 41,
+          "dbRequestStartMs": 24,
+          "dbResponseEndMs": 24,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 37,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 30,
+          "saveAckMs": 201,
+          "weekPaintMs": 30
+        },
+        {
+          "firstUsableMs": 59.00000000000001,
+          "bootHiddenMs": 40,
+          "dbRequestStartMs": 24,
+          "dbResponseEndMs": 24,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 35.00000000000001,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 30,
+          "saveAckMs": 197,
+          "weekPaintMs": 32
+        },
+        {
+          "firstUsableMs": 61,
+          "bootHiddenMs": 41,
+          "dbRequestStartMs": 24,
+          "dbResponseEndMs": 25,
+          "dbTransferMs": 1,
+          "afterDbUsableMs": 36,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 30,
+          "saveAckMs": 197,
+          "weekPaintMs": 28
+        },
+        {
+          "firstUsableMs": 59.00000000000001,
+          "bootHiddenMs": 39,
+          "dbRequestStartMs": 23,
+          "dbResponseEndMs": 24,
+          "dbTransferMs": 1,
+          "afterDbUsableMs": 35.00000000000001,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 30,
+          "saveAckMs": 194,
+          "weekPaintMs": 29
+        }
+      ],
+      "summary": {
+        "firstUsableMs": {
+          "median": 60,
+          "p75": 61,
+          "max": 96
+        },
+        "bootHiddenMs": {
+          "median": 41,
+          "p75": 41,
+          "max": 59.00000000000001
+        },
+        "dbRequestStartMs": {
+          "median": 24,
+          "p75": 24,
+          "max": 26.000000000000004
+        },
+        "dbResponseEndMs": {
+          "median": 24,
+          "p75": 24,
+          "max": 27
+        },
+        "dbTransferMs": {
+          "median": 0,
+          "p75": 1,
+          "max": 1
+        },
+        "afterDbUsableMs": {
+          "median": 36,
+          "p75": 37,
+          "max": 72
+        },
+        "checkboxPaintMs": {
+          "median": 30,
+          "p75": 30,
+          "max": 31
+        },
+        "saveAckMs": {
+          "median": 196,
+          "p75": 201,
+          "max": 219
+        },
+        "weekPaintMs": {
+          "median": 29.999999999999943,
+          "p75": 30,
+          "max": 32
+        },
+        "longTaskMs": {
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "requestCount": {
+          "median": 9,
+          "p75": 9,
+          "max": 9
+        },
+        "encodedBytes": {
+          "median": 392635,
+          "p75": 392635,
+          "max": 392635
+        },
+        "transferredBytes": {
+          "median": 393835,
+          "p75": 393835,
+          "max": 393835
+        }
+      }
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "year",
+      "cache": "cold",
+      "samples": [
+        {
+          "firstUsableMs": 247,
+          "bootHiddenMs": 222,
+          "dbRequestStartMs": 81,
+          "dbResponseEndMs": 106,
+          "dbTransferMs": 25,
+          "afterDbUsableMs": 141,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 87,
+          "saveAckMs": 109,
+          "weekPaintMs": 32
+        },
+        {
+          "firstUsableMs": 245,
+          "bootHiddenMs": 216,
+          "dbRequestStartMs": 75,
+          "dbResponseEndMs": 100,
+          "dbTransferMs": 25,
+          "afterDbUsableMs": 145,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 83,
+          "saveAckMs": 104,
+          "weekPaintMs": 29
+        },
+        {
+          "firstUsableMs": 247,
+          "bootHiddenMs": 223,
+          "dbRequestStartMs": 81,
+          "dbResponseEndMs": 107,
+          "dbTransferMs": 26,
+          "afterDbUsableMs": 140,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 85,
+          "saveAckMs": 106,
+          "weekPaintMs": 29
+        },
+        {
+          "firstUsableMs": 250,
+          "bootHiddenMs": 225,
+          "dbRequestStartMs": 80,
+          "dbResponseEndMs": 106,
+          "dbTransferMs": 26,
+          "afterDbUsableMs": 144,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 85,
+          "saveAckMs": 109.00000000000006,
+          "weekPaintMs": 33.000000000000114
+        },
+        {
+          "firstUsableMs": 250,
+          "bootHiddenMs": 225,
+          "dbRequestStartMs": 82,
+          "dbResponseEndMs": 108,
+          "dbTransferMs": 26,
+          "afterDbUsableMs": 142,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 84,
+          "saveAckMs": 107.00000000000006,
+          "weekPaintMs": 33
+        },
+        {
+          "firstUsableMs": 240,
+          "bootHiddenMs": 213,
+          "dbRequestStartMs": 72.00000000000001,
+          "dbResponseEndMs": 98,
+          "dbTransferMs": 25.999999999999986,
+          "afterDbUsableMs": 142,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 85,
+          "saveAckMs": 106,
+          "weekPaintMs": 32
+        },
+        {
+          "firstUsableMs": 258,
+          "bootHiddenMs": 232,
+          "dbRequestStartMs": 85,
+          "dbResponseEndMs": 112,
+          "dbTransferMs": 27,
+          "afterDbUsableMs": 146,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 90,
+          "saveAckMs": 112,
+          "weekPaintMs": 33
+        },
+        {
+          "firstUsableMs": 248,
+          "bootHiddenMs": 223,
+          "dbRequestStartMs": 80,
+          "dbResponseEndMs": 106,
+          "dbTransferMs": 26,
+          "afterDbUsableMs": 142,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 84,
+          "saveAckMs": 105,
+          "weekPaintMs": 33
+        },
+        {
+          "firstUsableMs": 250,
+          "bootHiddenMs": 224,
+          "dbRequestStartMs": 82,
+          "dbResponseEndMs": 107,
+          "dbTransferMs": 25,
+          "afterDbUsableMs": 143,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 86,
+          "saveAckMs": 108.00000000000006,
+          "weekPaintMs": 32
+        },
+        {
+          "firstUsableMs": 252,
+          "bootHiddenMs": 225,
+          "dbRequestStartMs": 83,
+          "dbResponseEndMs": 108,
+          "dbTransferMs": 25,
+          "afterDbUsableMs": 144,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 84,
+          "saveAckMs": 106,
+          "weekPaintMs": 31
+        }
+      ],
+      "summary": {
+        "firstUsableMs": {
+          "median": 248,
+          "p75": 250,
+          "max": 258
+        },
+        "bootHiddenMs": {
+          "median": 223,
+          "p75": 225,
+          "max": 232
+        },
+        "dbRequestStartMs": {
+          "median": 81,
+          "p75": 82,
+          "max": 85
+        },
+        "dbResponseEndMs": {
+          "median": 106,
+          "p75": 108,
+          "max": 112
+        },
+        "dbTransferMs": {
+          "median": 25.999999999999986,
+          "p75": 26,
+          "max": 27
+        },
+        "afterDbUsableMs": {
+          "median": 142,
+          "p75": 144,
+          "max": 146
+        },
+        "checkboxPaintMs": {
+          "median": 85,
+          "p75": 86,
+          "max": 90
+        },
+        "saveAckMs": {
+          "median": 106,
+          "p75": 109,
+          "max": 112
+        },
+        "weekPaintMs": {
+          "median": 32,
+          "p75": 33,
+          "max": 33.000000000000114
+        },
+        "longTaskMs": {
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "requestCount": {
+          "median": 9,
+          "p75": 9,
+          "max": 9
+        },
+        "encodedBytes": {
+          "median": 2791019,
+          "p75": 2791019,
+          "max": 2791019
+        },
+        "transferredBytes": {
+          "median": 2793719,
+          "p75": 2793719,
+          "max": 2793719
+        }
+      }
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "year",
+      "cache": "warm",
+      "samples": [
+        {
+          "firstUsableMs": 189,
+          "bootHiddenMs": 165,
+          "dbRequestStartMs": 48,
+          "dbResponseEndMs": 73,
+          "dbTransferMs": 25,
+          "afterDbUsableMs": 116,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 59,
+          "saveAckMs": 283,
+          "weekPaintMs": 48.000000000000114
+        },
+        {
+          "firstUsableMs": 189,
+          "bootHiddenMs": 164,
+          "dbRequestStartMs": 49,
+          "dbResponseEndMs": 76,
+          "dbTransferMs": 27,
+          "afterDbUsableMs": 113,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 59,
+          "saveAckMs": 283,
+          "weekPaintMs": 40
+        },
+        {
+          "firstUsableMs": 180,
+          "bootHiddenMs": 158,
+          "dbRequestStartMs": 47,
+          "dbResponseEndMs": 72.00000000000001,
+          "dbTransferMs": 25.000000000000014,
+          "afterDbUsableMs": 107.99999999999999,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 61,
+          "saveAckMs": 284,
+          "weekPaintMs": 39
+        },
+        {
+          "firstUsableMs": 183,
+          "bootHiddenMs": 158,
+          "dbRequestStartMs": 47,
+          "dbResponseEndMs": 72.00000000000001,
+          "dbTransferMs": 25.000000000000014,
+          "afterDbUsableMs": 110.99999999999999,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 58.00000000000006,
+          "saveAckMs": 280,
+          "weekPaintMs": 38
+        },
+        {
+          "firstUsableMs": 181,
+          "bootHiddenMs": 158,
+          "dbRequestStartMs": 47,
+          "dbResponseEndMs": 73,
+          "dbTransferMs": 26,
+          "afterDbUsableMs": 108,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 60,
+          "saveAckMs": 282,
+          "weekPaintMs": 38
+        },
+        {
+          "firstUsableMs": 182,
+          "bootHiddenMs": 160,
+          "dbRequestStartMs": 48,
+          "dbResponseEndMs": 73,
+          "dbTransferMs": 25,
+          "afterDbUsableMs": 109,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 58,
+          "saveAckMs": 280,
+          "weekPaintMs": 39
+        },
+        {
+          "firstUsableMs": 189,
+          "bootHiddenMs": 164,
+          "dbRequestStartMs": 49,
+          "dbResponseEndMs": 75,
+          "dbTransferMs": 26,
+          "afterDbUsableMs": 114,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 61,
+          "saveAckMs": 286,
+          "weekPaintMs": 38
+        },
+        {
+          "firstUsableMs": 186,
+          "bootHiddenMs": 160,
+          "dbRequestStartMs": 47,
+          "dbResponseEndMs": 73,
+          "dbTransferMs": 26,
+          "afterDbUsableMs": 113,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 59,
+          "saveAckMs": 286,
+          "weekPaintMs": 38
+        },
+        {
+          "firstUsableMs": 189,
+          "bootHiddenMs": 164,
+          "dbRequestStartMs": 47,
+          "dbResponseEndMs": 73,
+          "dbTransferMs": 26,
+          "afterDbUsableMs": 116,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 58.99999999999997,
+          "saveAckMs": 282,
+          "weekPaintMs": 67.00000000000011
+        },
+        {
+          "firstUsableMs": 181,
+          "bootHiddenMs": 159,
+          "dbRequestStartMs": 48,
+          "dbResponseEndMs": 73,
+          "dbTransferMs": 25,
+          "afterDbUsableMs": 108,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 58,
+          "saveAckMs": 283,
+          "weekPaintMs": 59
+        }
+      ],
+      "summary": {
+        "firstUsableMs": {
+          "median": 183,
+          "p75": 189,
+          "max": 189
+        },
+        "bootHiddenMs": {
+          "median": 160,
+          "p75": 164,
+          "max": 165
+        },
+        "dbRequestStartMs": {
+          "median": 47,
+          "p75": 48,
+          "max": 49
+        },
+        "dbResponseEndMs": {
+          "median": 73,
+          "p75": 73,
+          "max": 76
+        },
+        "dbTransferMs": {
+          "median": 25.000000000000014,
+          "p75": 26,
+          "max": 27
+        },
+        "afterDbUsableMs": {
+          "median": 110.99999999999999,
+          "p75": 114,
+          "max": 116
+        },
+        "checkboxPaintMs": {
+          "median": 59,
+          "p75": 60,
+          "max": 61
+        },
+        "saveAckMs": {
+          "median": 283,
+          "p75": 284,
+          "max": 286
+        },
+        "weekPaintMs": {
+          "median": 39,
+          "p75": 48.000000000000114,
+          "max": 67.00000000000011
+        },
+        "longTaskMs": {
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "requestCount": {
+          "median": 9,
+          "p75": 9,
+          "max": 9
+        },
+        "encodedBytes": {
+          "median": 1332483,
+          "p75": 1332483,
+          "max": 1332483
+        },
+        "transferredBytes": {
+          "median": 1333683,
+          "p75": 1333683,
+          "max": 1333683
+        }
+      }
+    },
+    {
+      "profile": "ipad",
+      "fixture": "short",
+      "cache": "cold",
+      "samples": [
+        {
+          "firstUsableMs": 198,
+          "bootHiddenMs": 144.00000000000003,
+          "dbRequestStartMs": 90,
+          "dbResponseEndMs": 91,
+          "dbTransferMs": 1,
+          "afterDbUsableMs": 107,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 31,
+          "saveAckMs": 33.00000000000006,
+          "weekPaintMs": 35
+        },
+        {
+          "firstUsableMs": 197,
+          "bootHiddenMs": 149,
+          "dbRequestStartMs": 96,
+          "dbResponseEndMs": 96,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 101,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 29.000000000000057,
+          "saveAckMs": 31.000000000000057,
+          "weekPaintMs": 35
+        },
+        {
+          "firstUsableMs": 199,
+          "bootHiddenMs": 151,
+          "dbRequestStartMs": 98,
+          "dbResponseEndMs": 98,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 101,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 31,
+          "saveAckMs": 32,
+          "weekPaintMs": 34
+        },
+        {
+          "firstUsableMs": 212,
+          "bootHiddenMs": 165,
+          "dbRequestStartMs": 112,
+          "dbResponseEndMs": 113,
+          "dbTransferMs": 1,
+          "afterDbUsableMs": 99,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 29,
+          "saveAckMs": 31,
+          "weekPaintMs": 32.99999999999994
+        },
+        {
+          "firstUsableMs": 212,
+          "bootHiddenMs": 164,
+          "dbRequestStartMs": 111,
+          "dbResponseEndMs": 111,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 101,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 26,
+          "saveAckMs": 28,
+          "weekPaintMs": 32
+        },
+        {
+          "firstUsableMs": 206.00000000000003,
+          "bootHiddenMs": 157,
+          "dbRequestStartMs": 102.00000000000001,
+          "dbResponseEndMs": 103.00000000000001,
+          "dbTransferMs": 1,
+          "afterDbUsableMs": 103.00000000000001,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 30,
+          "saveAckMs": 32.00000000000006,
+          "weekPaintMs": 32
+        },
+        {
+          "firstUsableMs": 198,
+          "bootHiddenMs": 150,
+          "dbRequestStartMs": 97,
+          "dbResponseEndMs": 97,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 101,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 30,
+          "saveAckMs": 32,
+          "weekPaintMs": 34
+        },
+        {
+          "firstUsableMs": 197,
+          "bootHiddenMs": 151,
+          "dbRequestStartMs": 98,
+          "dbResponseEndMs": 99,
+          "dbTransferMs": 1,
+          "afterDbUsableMs": 98,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 30,
+          "saveAckMs": 32.00000000000006,
+          "weekPaintMs": 33
+        },
+        {
+          "firstUsableMs": 195,
+          "bootHiddenMs": 149,
+          "dbRequestStartMs": 96,
+          "dbResponseEndMs": 97,
+          "dbTransferMs": 1,
+          "afterDbUsableMs": 98,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 30,
+          "saveAckMs": 33.00000000000006,
+          "weekPaintMs": 33
+        },
+        {
+          "firstUsableMs": 200,
+          "bootHiddenMs": 150,
+          "dbRequestStartMs": 97,
+          "dbResponseEndMs": 98,
+          "dbTransferMs": 1,
+          "afterDbUsableMs": 102,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 31,
+          "saveAckMs": 32,
+          "weekPaintMs": 31
+        }
+      ],
+      "summary": {
+        "firstUsableMs": {
+          "median": 198,
+          "p75": 206.00000000000003,
+          "max": 212
+        },
+        "bootHiddenMs": {
+          "median": 150,
+          "p75": 157,
+          "max": 165
+        },
+        "dbRequestStartMs": {
+          "median": 97,
+          "p75": 102.00000000000001,
+          "max": 112
+        },
+        "dbResponseEndMs": {
+          "median": 98,
+          "p75": 103.00000000000001,
+          "max": 113
+        },
+        "dbTransferMs": {
+          "median": 1,
+          "p75": 1,
+          "max": 1
+        },
+        "afterDbUsableMs": {
+          "median": 101,
+          "p75": 102,
+          "max": 107
+        },
+        "checkboxPaintMs": {
+          "median": 30,
+          "p75": 31,
+          "max": 31
+        },
+        "saveAckMs": {
+          "median": 32,
+          "p75": 32.00000000000006,
+          "max": 33.00000000000006
+        },
+        "weekPaintMs": {
+          "median": 33,
+          "p75": 34,
+          "max": 35
+        },
+        "longTaskMs": {
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "requestCount": {
+          "median": 9,
+          "p75": 9,
+          "max": 9
+        },
+        "encodedBytes": {
+          "median": 1851171,
+          "p75": 1851171,
+          "max": 1851171
+        },
+        "transferredBytes": {
+          "median": 1853871,
+          "p75": 1853871,
+          "max": 1853871
+        }
+      }
+    },
+    {
+      "profile": "ipad",
+      "fixture": "short",
+      "cache": "warm",
+      "samples": [
+        {
+          "firstUsableMs": 86,
+          "bootHiddenMs": 49,
+          "dbRequestStartMs": 26.000000000000004,
+          "dbResponseEndMs": 27,
+          "dbTransferMs": 0.9999999999999964,
+          "afterDbUsableMs": 59,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 29,
+          "saveAckMs": 186,
+          "weekPaintMs": 32
+        },
+        {
+          "firstUsableMs": 81,
+          "bootHiddenMs": 51.00000000000001,
+          "dbRequestStartMs": 26.000000000000004,
+          "dbResponseEndMs": 27,
+          "dbTransferMs": 0.9999999999999964,
+          "afterDbUsableMs": 54,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 30,
+          "saveAckMs": 176,
+          "weekPaintMs": 27.999999999999943
+        },
+        {
+          "firstUsableMs": 80,
+          "bootHiddenMs": 49,
+          "dbRequestStartMs": 26.000000000000004,
+          "dbResponseEndMs": 27,
+          "dbTransferMs": 0.9999999999999964,
+          "afterDbUsableMs": 53,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 28,
+          "saveAckMs": 187,
+          "weekPaintMs": 32
+        },
+        {
+          "firstUsableMs": 85,
+          "bootHiddenMs": 48,
+          "dbRequestStartMs": 26.000000000000004,
+          "dbResponseEndMs": 26.000000000000004,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 59,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 30,
+          "saveAckMs": 173,
+          "weekPaintMs": 29.999999999999943
+        },
+        {
+          "firstUsableMs": 79,
+          "bootHiddenMs": 50,
+          "dbRequestStartMs": 26.000000000000004,
+          "dbResponseEndMs": 27,
+          "dbTransferMs": 0.9999999999999964,
+          "afterDbUsableMs": 52,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 31,
+          "saveAckMs": 188,
+          "weekPaintMs": 34
+        },
+        {
+          "firstUsableMs": 79,
+          "bootHiddenMs": 49,
+          "dbRequestStartMs": 26.000000000000004,
+          "dbResponseEndMs": 26.000000000000004,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 53,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 30,
+          "saveAckMs": 185,
+          "weekPaintMs": 31
+        },
+        {
+          "firstUsableMs": 82,
+          "bootHiddenMs": 52.00000000000001,
+          "dbRequestStartMs": 27,
+          "dbResponseEndMs": 28,
+          "dbTransferMs": 1,
+          "afterDbUsableMs": 54,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 30,
+          "saveAckMs": 188,
+          "weekPaintMs": 35
+        },
+        {
+          "firstUsableMs": 81,
+          "bootHiddenMs": 50,
+          "dbRequestStartMs": 26.000000000000004,
+          "dbResponseEndMs": 26.000000000000004,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 55,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 29,
+          "saveAckMs": 186,
+          "weekPaintMs": 32
+        },
+        {
+          "firstUsableMs": 86,
+          "bootHiddenMs": 50,
+          "dbRequestStartMs": 26.000000000000004,
+          "dbResponseEndMs": 26.000000000000004,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 60,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 30,
+          "saveAckMs": 190,
+          "weekPaintMs": 32
+        },
+        {
+          "firstUsableMs": 84,
+          "bootHiddenMs": 48,
+          "dbRequestStartMs": 26.000000000000004,
+          "dbResponseEndMs": 26.000000000000004,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 58,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 29,
+          "saveAckMs": 177,
+          "weekPaintMs": 27.999999999999943
+        }
+      ],
+      "summary": {
+        "firstUsableMs": {
+          "median": 81,
+          "p75": 85,
+          "max": 86
+        },
+        "bootHiddenMs": {
+          "median": 49,
+          "p75": 50,
+          "max": 52.00000000000001
+        },
+        "dbRequestStartMs": {
+          "median": 26.000000000000004,
+          "p75": 26.000000000000004,
+          "max": 27
+        },
+        "dbResponseEndMs": {
+          "median": 26.000000000000004,
+          "p75": 27,
+          "max": 28
+        },
+        "dbTransferMs": {
+          "median": 0,
+          "p75": 0.9999999999999964,
+          "max": 1
+        },
+        "afterDbUsableMs": {
+          "median": 54,
+          "p75": 59,
+          "max": 60
+        },
+        "checkboxPaintMs": {
+          "median": 30,
+          "p75": 30,
+          "max": 31
+        },
+        "saveAckMs": {
+          "median": 186,
+          "p75": 188,
+          "max": 190
+        },
+        "weekPaintMs": {
+          "median": 32,
+          "p75": 32,
+          "max": 35
+        },
+        "longTaskMs": {
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "requestCount": {
+          "median": 9,
+          "p75": 9,
+          "max": 9
+        },
+        "encodedBytes": {
+          "median": 392635,
+          "p75": 392635,
+          "max": 392635
+        },
+        "transferredBytes": {
+          "median": 393835,
+          "p75": 393835,
+          "max": 393835
+        }
+      }
+    },
+    {
+      "profile": "ipad",
+      "fixture": "year",
+      "cache": "cold",
+      "samples": [
+        {
+          "firstUsableMs": 287.00000000000006,
+          "bootHiddenMs": 240,
+          "dbRequestStartMs": 96,
+          "dbResponseEndMs": 123,
+          "dbTransferMs": 27,
+          "afterDbUsableMs": 164.00000000000006,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 85,
+          "saveAckMs": 106,
+          "weekPaintMs": 29
+        },
+        {
+          "firstUsableMs": 295,
+          "bootHiddenMs": 245,
+          "dbRequestStartMs": 99,
+          "dbResponseEndMs": 125,
+          "dbTransferMs": 26,
+          "afterDbUsableMs": 170,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 82.99999999999994,
+          "saveAckMs": 103.99999999999994,
+          "weekPaintMs": 34
+        },
+        {
+          "firstUsableMs": 289,
+          "bootHiddenMs": 243,
+          "dbRequestStartMs": 97,
+          "dbResponseEndMs": 124,
+          "dbTransferMs": 27,
+          "afterDbUsableMs": 165,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 84,
+          "saveAckMs": 107,
+          "weekPaintMs": 30.999999999999886
+        },
+        {
+          "firstUsableMs": 276,
+          "bootHiddenMs": 229,
+          "dbRequestStartMs": 83,
+          "dbResponseEndMs": 110,
+          "dbTransferMs": 27,
+          "afterDbUsableMs": 166,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 85,
+          "saveAckMs": 107,
+          "weekPaintMs": 28.000000000000114
+        },
+        {
+          "firstUsableMs": 291,
+          "bootHiddenMs": 242,
+          "dbRequestStartMs": 97,
+          "dbResponseEndMs": 122,
+          "dbTransferMs": 25,
+          "afterDbUsableMs": 169,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 84,
+          "saveAckMs": 107,
+          "weekPaintMs": 29
+        },
+        {
+          "firstUsableMs": 294,
+          "bootHiddenMs": 248,
+          "dbRequestStartMs": 101,
+          "dbResponseEndMs": 127,
+          "dbTransferMs": 26,
+          "afterDbUsableMs": 167,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 83.99999999999994,
+          "saveAckMs": 104.99999999999994,
+          "weekPaintMs": 28.999999999999886
+        },
+        {
+          "firstUsableMs": 287.00000000000006,
+          "bootHiddenMs": 241,
+          "dbRequestStartMs": 96,
+          "dbResponseEndMs": 123,
+          "dbTransferMs": 27,
+          "afterDbUsableMs": 164.00000000000006,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 84,
+          "saveAckMs": 105,
+          "weekPaintMs": 30.999999999999886
+        },
+        {
+          "firstUsableMs": 290,
+          "bootHiddenMs": 242,
+          "dbRequestStartMs": 98,
+          "dbResponseEndMs": 124,
+          "dbTransferMs": 26,
+          "afterDbUsableMs": 166,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 84,
+          "saveAckMs": 107,
+          "weekPaintMs": 28
+        },
+        {
+          "firstUsableMs": 287.00000000000006,
+          "bootHiddenMs": 241,
+          "dbRequestStartMs": 97,
+          "dbResponseEndMs": 123,
+          "dbTransferMs": 26,
+          "afterDbUsableMs": 164.00000000000006,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 84,
+          "saveAckMs": 106,
+          "weekPaintMs": 29
+        },
+        {
+          "firstUsableMs": 284.00000000000006,
+          "bootHiddenMs": 229,
+          "dbRequestStartMs": 85,
+          "dbResponseEndMs": 112,
+          "dbTransferMs": 27,
+          "afterDbUsableMs": 172.00000000000006,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 84,
+          "saveAckMs": 106,
+          "weekPaintMs": 31
+        }
+      ],
+      "summary": {
+        "firstUsableMs": {
+          "median": 287.00000000000006,
+          "p75": 291,
+          "max": 295
+        },
+        "bootHiddenMs": {
+          "median": 241,
+          "p75": 243,
+          "max": 248
+        },
+        "dbRequestStartMs": {
+          "median": 97,
+          "p75": 98,
+          "max": 101
+        },
+        "dbResponseEndMs": {
+          "median": 123,
+          "p75": 124,
+          "max": 127
+        },
+        "dbTransferMs": {
+          "median": 26,
+          "p75": 27,
+          "max": 27
+        },
+        "afterDbUsableMs": {
+          "median": 166,
+          "p75": 169,
+          "max": 172.00000000000006
+        },
+        "checkboxPaintMs": {
+          "median": 84,
+          "p75": 84,
+          "max": 85
+        },
+        "saveAckMs": {
+          "median": 106,
+          "p75": 107,
+          "max": 107
+        },
+        "weekPaintMs": {
+          "median": 29,
+          "p75": 30.999999999999886,
+          "max": 34
+        },
+        "longTaskMs": {
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "requestCount": {
+          "median": 9,
+          "p75": 9,
+          "max": 9
+        },
+        "encodedBytes": {
+          "median": 2791019,
+          "p75": 2791019,
+          "max": 2791019
+        },
+        "transferredBytes": {
+          "median": 2793719,
+          "p75": 2793719,
+          "max": 2793719
+        }
+      }
+    },
+    {
+      "profile": "ipad",
+      "fixture": "year",
+      "cache": "warm",
+      "samples": [
+        {
+          "firstUsableMs": 204.00000000000003,
+          "bootHiddenMs": 161,
+          "dbRequestStartMs": 49,
+          "dbResponseEndMs": 74,
+          "dbTransferMs": 25,
+          "afterDbUsableMs": 130.00000000000003,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 60,
+          "saveAckMs": 278,
+          "weekPaintMs": 45
+        },
+        {
+          "firstUsableMs": 208.00000000000003,
+          "bootHiddenMs": 163,
+          "dbRequestStartMs": 51.00000000000001,
+          "dbResponseEndMs": 76,
+          "dbTransferMs": 24.999999999999993,
+          "afterDbUsableMs": 132.00000000000003,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 59,
+          "saveAckMs": 278,
+          "weekPaintMs": 75
+        },
+        {
+          "firstUsableMs": 210,
+          "bootHiddenMs": 166,
+          "dbRequestStartMs": 49,
+          "dbResponseEndMs": 76,
+          "dbTransferMs": 27,
+          "afterDbUsableMs": 134,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 53,
+          "saveAckMs": 274,
+          "weekPaintMs": 79
+        },
+        {
+          "firstUsableMs": 211,
+          "bootHiddenMs": 167,
+          "dbRequestStartMs": 51.00000000000001,
+          "dbResponseEndMs": 76,
+          "dbTransferMs": 24.999999999999993,
+          "afterDbUsableMs": 135,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 60,
+          "saveAckMs": 280,
+          "weekPaintMs": 66
+        },
+        {
+          "firstUsableMs": 207.00000000000003,
+          "bootHiddenMs": 162,
+          "dbRequestStartMs": 50,
+          "dbResponseEndMs": 76,
+          "dbTransferMs": 26,
+          "afterDbUsableMs": 131.00000000000003,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 58,
+          "saveAckMs": 275,
+          "weekPaintMs": 73
+        },
+        {
+          "firstUsableMs": 207.00000000000003,
+          "bootHiddenMs": 162,
+          "dbRequestStartMs": 49,
+          "dbResponseEndMs": 76,
+          "dbTransferMs": 27,
+          "afterDbUsableMs": 131.00000000000003,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 60,
+          "saveAckMs": 282,
+          "weekPaintMs": 68
+        },
+        {
+          "firstUsableMs": 212,
+          "bootHiddenMs": 168,
+          "dbRequestStartMs": 51.00000000000001,
+          "dbResponseEndMs": 77,
+          "dbTransferMs": 25.999999999999993,
+          "afterDbUsableMs": 135,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 58,
+          "saveAckMs": 279,
+          "weekPaintMs": 67
+        },
+        {
+          "firstUsableMs": 206.00000000000003,
+          "bootHiddenMs": 163,
+          "dbRequestStartMs": 50,
+          "dbResponseEndMs": 76,
+          "dbTransferMs": 26,
+          "afterDbUsableMs": 130.00000000000003,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 61,
+          "saveAckMs": 277,
+          "weekPaintMs": 72
+        },
+        {
+          "firstUsableMs": 210,
+          "bootHiddenMs": 165,
+          "dbRequestStartMs": 50,
+          "dbResponseEndMs": 76,
+          "dbTransferMs": 26,
+          "afterDbUsableMs": 134,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 56,
+          "saveAckMs": 277,
+          "weekPaintMs": 69
+        },
+        {
+          "firstUsableMs": 203,
+          "bootHiddenMs": 159,
+          "dbRequestStartMs": 49,
+          "dbResponseEndMs": 75,
+          "dbTransferMs": 26,
+          "afterDbUsableMs": 128,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 59,
+          "saveAckMs": 280,
+          "weekPaintMs": 47
+        }
+      ],
+      "summary": {
+        "firstUsableMs": {
+          "median": 207.00000000000003,
+          "p75": 210,
+          "max": 212
+        },
+        "bootHiddenMs": {
+          "median": 163,
+          "p75": 166,
+          "max": 168
+        },
+        "dbRequestStartMs": {
+          "median": 50,
+          "p75": 51.00000000000001,
+          "max": 51.00000000000001
+        },
+        "dbResponseEndMs": {
+          "median": 76,
+          "p75": 76,
+          "max": 77
+        },
+        "dbTransferMs": {
+          "median": 26,
+          "p75": 26,
+          "max": 27
+        },
+        "afterDbUsableMs": {
+          "median": 131.00000000000003,
+          "p75": 134,
+          "max": 135
+        },
+        "checkboxPaintMs": {
+          "median": 59,
+          "p75": 60,
+          "max": 61
+        },
+        "saveAckMs": {
+          "median": 278,
+          "p75": 280,
+          "max": 282
+        },
+        "weekPaintMs": {
+          "median": 68,
+          "p75": 73,
+          "max": 79
+        },
+        "longTaskMs": {
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "requestCount": {
+          "median": 9,
+          "p75": 9,
+          "max": 9
+        },
+        "encodedBytes": {
+          "median": 1332483,
+          "p75": 1332483,
+          "max": 1332483
+        },
+        "transferredBytes": {
+          "median": 1333683,
+          "p75": 1333683,
+          "max": 1333683
+        }
+      }
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "short",
+      "cache": "cold",
+      "samples": [
+        {
+          "firstUsableMs": 220,
+          "bootHiddenMs": 136,
+          "dbRequestStartMs": 82,
+          "dbResponseEndMs": 83,
+          "dbTransferMs": 1,
+          "afterDbUsableMs": 137,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 29,
+          "saveAckMs": 32,
+          "weekPaintMs": 38
+        },
+        {
+          "firstUsableMs": 211,
+          "bootHiddenMs": 146,
+          "dbRequestStartMs": 94,
+          "dbResponseEndMs": 94,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 117,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 30,
+          "saveAckMs": 33,
+          "weekPaintMs": 37
+        },
+        {
+          "firstUsableMs": 210,
+          "bootHiddenMs": 146,
+          "dbRequestStartMs": 94,
+          "dbResponseEndMs": 95,
+          "dbTransferMs": 1,
+          "afterDbUsableMs": 115,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 29.000000000000057,
+          "saveAckMs": 32,
+          "weekPaintMs": 35
+        },
+        {
+          "firstUsableMs": 198,
+          "bootHiddenMs": 129,
+          "dbRequestStartMs": 77,
+          "dbResponseEndMs": 77,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 121,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 30.000000000000057,
+          "saveAckMs": 32.00000000000006,
+          "weekPaintMs": 36
+        },
+        {
+          "firstUsableMs": 199,
+          "bootHiddenMs": 130,
+          "dbRequestStartMs": 78,
+          "dbResponseEndMs": 79,
+          "dbTransferMs": 1,
+          "afterDbUsableMs": 120,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 24.000000000000057,
+          "saveAckMs": 26.000000000000057,
+          "weekPaintMs": 37
+        },
+        {
+          "firstUsableMs": 211,
+          "bootHiddenMs": 146,
+          "dbRequestStartMs": 94,
+          "dbResponseEndMs": 94,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 117,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 30,
+          "saveAckMs": 33,
+          "weekPaintMs": 35.99999999999994
+        },
+        {
+          "firstUsableMs": 221,
+          "bootHiddenMs": 156,
+          "dbRequestStartMs": 98,
+          "dbResponseEndMs": 99,
+          "dbTransferMs": 1,
+          "afterDbUsableMs": 122,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 31,
+          "saveAckMs": 34,
+          "weekPaintMs": 37
+        },
+        {
+          "firstUsableMs": 215,
+          "bootHiddenMs": 146,
+          "dbRequestStartMs": 93,
+          "dbResponseEndMs": 94,
+          "dbTransferMs": 1,
+          "afterDbUsableMs": 121,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 30,
+          "saveAckMs": 33,
+          "weekPaintMs": 35.99999999999994
+        },
+        {
+          "firstUsableMs": 210,
+          "bootHiddenMs": 146,
+          "dbRequestStartMs": 94,
+          "dbResponseEndMs": 94,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 116,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 29.000000000000057,
+          "saveAckMs": 32,
+          "weekPaintMs": 36
+        },
+        {
+          "firstUsableMs": 212,
+          "bootHiddenMs": 147,
+          "dbRequestStartMs": 95,
+          "dbResponseEndMs": 95,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 117,
+          "longTaskMs": 0,
+          "encodedBytes": 1851171,
+          "transferredBytes": 1853871,
+          "requestCount": 9,
+          "checkboxPaintMs": 31,
+          "saveAckMs": 34,
+          "weekPaintMs": 36.99999999999994
+        }
+      ],
+      "summary": {
+        "firstUsableMs": {
+          "median": 211,
+          "p75": 215,
+          "max": 221
+        },
+        "bootHiddenMs": {
+          "median": 146,
+          "p75": 146,
+          "max": 156
+        },
+        "dbRequestStartMs": {
+          "median": 94,
+          "p75": 94,
+          "max": 98
+        },
+        "dbResponseEndMs": {
+          "median": 94,
+          "p75": 95,
+          "max": 99
+        },
+        "dbTransferMs": {
+          "median": 0,
+          "p75": 1,
+          "max": 1
+        },
+        "afterDbUsableMs": {
+          "median": 117,
+          "p75": 121,
+          "max": 137
+        },
+        "checkboxPaintMs": {
+          "median": 30,
+          "p75": 30.000000000000057,
+          "max": 31
+        },
+        "saveAckMs": {
+          "median": 32.00000000000006,
+          "p75": 33,
+          "max": 34
+        },
+        "weekPaintMs": {
+          "median": 36,
+          "p75": 37,
+          "max": 38
+        },
+        "longTaskMs": {
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "requestCount": {
+          "median": 9,
+          "p75": 9,
+          "max": 9
+        },
+        "encodedBytes": {
+          "median": 1851171,
+          "p75": 1851171,
+          "max": 1851171
+        },
+        "transferredBytes": {
+          "median": 1853871,
+          "p75": 1853871,
+          "max": 1853871
+        }
+      }
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "short",
+      "cache": "warm",
+      "samples": [
+        {
+          "firstUsableMs": 87.00000000000001,
+          "bootHiddenMs": 54,
+          "dbRequestStartMs": 27,
+          "dbResponseEndMs": 27,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 60.000000000000014,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 30,
+          "saveAckMs": 180,
+          "weekPaintMs": 31
+        },
+        {
+          "firstUsableMs": 87.00000000000001,
+          "bootHiddenMs": 55,
+          "dbRequestStartMs": 25,
+          "dbResponseEndMs": 26.000000000000004,
+          "dbTransferMs": 1.0000000000000036,
+          "afterDbUsableMs": 61.000000000000014,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 30,
+          "saveAckMs": 187,
+          "weekPaintMs": 35
+        },
+        {
+          "firstUsableMs": 86,
+          "bootHiddenMs": 54,
+          "dbRequestStartMs": 26.000000000000004,
+          "dbResponseEndMs": 26.000000000000004,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 60,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 30,
+          "saveAckMs": 184,
+          "weekPaintMs": 31
+        },
+        {
+          "firstUsableMs": 89,
+          "bootHiddenMs": 57,
+          "dbRequestStartMs": 24,
+          "dbResponseEndMs": 24,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 65,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 26,
+          "saveAckMs": 187,
+          "weekPaintMs": 36
+        },
+        {
+          "firstUsableMs": 85,
+          "bootHiddenMs": 53,
+          "dbRequestStartMs": 26.000000000000004,
+          "dbResponseEndMs": 27,
+          "dbTransferMs": 0.9999999999999964,
+          "afterDbUsableMs": 58,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 29,
+          "saveAckMs": 185,
+          "weekPaintMs": 35
+        },
+        {
+          "firstUsableMs": 85,
+          "bootHiddenMs": 53,
+          "dbRequestStartMs": 24,
+          "dbResponseEndMs": 25,
+          "dbTransferMs": 1,
+          "afterDbUsableMs": 60,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 29,
+          "saveAckMs": 188,
+          "weekPaintMs": 34
+        },
+        {
+          "firstUsableMs": 91,
+          "bootHiddenMs": 50,
+          "dbRequestStartMs": 25,
+          "dbResponseEndMs": 25,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 66,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 29,
+          "saveAckMs": 192,
+          "weekPaintMs": 35
+        },
+        {
+          "firstUsableMs": 87.00000000000001,
+          "bootHiddenMs": 55,
+          "dbRequestStartMs": 25,
+          "dbResponseEndMs": 25,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 62.000000000000014,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 29.99999999999997,
+          "saveAckMs": 178.99999999999997,
+          "weekPaintMs": 32
+        },
+        {
+          "firstUsableMs": 87.00000000000001,
+          "bootHiddenMs": 56,
+          "dbRequestStartMs": 25,
+          "dbResponseEndMs": 25,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 62.000000000000014,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 31,
+          "saveAckMs": 190,
+          "weekPaintMs": 35
+        },
+        {
+          "firstUsableMs": 89,
+          "bootHiddenMs": 56,
+          "dbRequestStartMs": 26.000000000000004,
+          "dbResponseEndMs": 26.000000000000004,
+          "dbTransferMs": 0,
+          "afterDbUsableMs": 63,
+          "longTaskMs": 0,
+          "encodedBytes": 392635,
+          "transferredBytes": 393835,
+          "requestCount": 9,
+          "checkboxPaintMs": 28.99999999999997,
+          "saveAckMs": 179.99999999999997,
+          "weekPaintMs": 30
+        }
+      ],
+      "summary": {
+        "firstUsableMs": {
+          "median": 87.00000000000001,
+          "p75": 89,
+          "max": 91
+        },
+        "bootHiddenMs": {
+          "median": 54,
+          "p75": 56,
+          "max": 57
+        },
+        "dbRequestStartMs": {
+          "median": 25,
+          "p75": 26.000000000000004,
+          "max": 27
+        },
+        "dbResponseEndMs": {
+          "median": 25,
+          "p75": 26.000000000000004,
+          "max": 27
+        },
+        "dbTransferMs": {
+          "median": 0,
+          "p75": 0.9999999999999964,
+          "max": 1.0000000000000036
+        },
+        "afterDbUsableMs": {
+          "median": 61.000000000000014,
+          "p75": 63,
+          "max": 66
+        },
+        "checkboxPaintMs": {
+          "median": 29,
+          "p75": 30,
+          "max": 31
+        },
+        "saveAckMs": {
+          "median": 185,
+          "p75": 188,
+          "max": 192
+        },
+        "weekPaintMs": {
+          "median": 34,
+          "p75": 35,
+          "max": 36
+        },
+        "longTaskMs": {
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "requestCount": {
+          "median": 9,
+          "p75": 9,
+          "max": 9
+        },
+        "encodedBytes": {
+          "median": 392635,
+          "p75": 392635,
+          "max": 392635
+        },
+        "transferredBytes": {
+          "median": 393835,
+          "p75": 393835,
+          "max": 393835
+        }
+      }
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "year",
+      "cache": "cold",
+      "samples": [
+        {
+          "firstUsableMs": 283.00000000000006,
+          "bootHiddenMs": 239.00000000000003,
+          "dbRequestStartMs": 94,
+          "dbResponseEndMs": 120,
+          "dbTransferMs": 26,
+          "afterDbUsableMs": 163.00000000000006,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 84.00000000000006,
+          "saveAckMs": 106,
+          "weekPaintMs": 32
+        },
+        {
+          "firstUsableMs": 289,
+          "bootHiddenMs": 244,
+          "dbRequestStartMs": 96,
+          "dbResponseEndMs": 122,
+          "dbTransferMs": 26,
+          "afterDbUsableMs": 167,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 84.99999999999994,
+          "saveAckMs": 106.99999999999994,
+          "weekPaintMs": 32
+        },
+        {
+          "firstUsableMs": 286.00000000000006,
+          "bootHiddenMs": 242,
+          "dbRequestStartMs": 95,
+          "dbResponseEndMs": 121,
+          "dbTransferMs": 26,
+          "afterDbUsableMs": 165.00000000000006,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 85,
+          "saveAckMs": 109,
+          "weekPaintMs": 31.999999999999886
+        },
+        {
+          "firstUsableMs": 283.00000000000006,
+          "bootHiddenMs": 239.00000000000003,
+          "dbRequestStartMs": 94,
+          "dbResponseEndMs": 119.00000000000001,
+          "dbTransferMs": 25.000000000000014,
+          "afterDbUsableMs": 164.00000000000006,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 83.00000000000006,
+          "saveAckMs": 104,
+          "weekPaintMs": 31
+        },
+        {
+          "firstUsableMs": 281,
+          "bootHiddenMs": 237.00000000000003,
+          "dbRequestStartMs": 93,
+          "dbResponseEndMs": 119.00000000000001,
+          "dbTransferMs": 26.000000000000014,
+          "afterDbUsableMs": 162,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 87,
+          "saveAckMs": 110,
+          "weekPaintMs": 32
+        },
+        {
+          "firstUsableMs": 296,
+          "bootHiddenMs": 250,
+          "dbRequestStartMs": 97,
+          "dbResponseEndMs": 124,
+          "dbTransferMs": 27,
+          "afterDbUsableMs": 172,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 89,
+          "saveAckMs": 111,
+          "weekPaintMs": 30
+        },
+        {
+          "firstUsableMs": 292,
+          "bootHiddenMs": 248,
+          "dbRequestStartMs": 96,
+          "dbResponseEndMs": 122,
+          "dbTransferMs": 26,
+          "afterDbUsableMs": 170,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 84.99999999999994,
+          "saveAckMs": 106.99999999999994,
+          "weekPaintMs": 30.999999999999886
+        },
+        {
+          "firstUsableMs": 276,
+          "bootHiddenMs": 229,
+          "dbRequestStartMs": 84,
+          "dbResponseEndMs": 111,
+          "dbTransferMs": 27,
+          "afterDbUsableMs": 165,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 78,
+          "saveAckMs": 249,
+          "weekPaintMs": 70.99999999999989
+        },
+        {
+          "firstUsableMs": 285.00000000000006,
+          "bootHiddenMs": 241,
+          "dbRequestStartMs": 94,
+          "dbResponseEndMs": 119.00000000000001,
+          "dbTransferMs": 25.000000000000014,
+          "afterDbUsableMs": 166.00000000000006,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 85.00000000000006,
+          "saveAckMs": 109,
+          "weekPaintMs": 29.000000000000114
+        },
+        {
+          "firstUsableMs": 295,
+          "bootHiddenMs": 248,
+          "dbRequestStartMs": 98,
+          "dbResponseEndMs": 126,
+          "dbTransferMs": 28,
+          "afterDbUsableMs": 169,
+          "longTaskMs": 0,
+          "encodedBytes": 2791019,
+          "transferredBytes": 2793719,
+          "requestCount": 9,
+          "checkboxPaintMs": 85,
+          "saveAckMs": 107,
+          "weekPaintMs": 32
+        }
+      ],
+      "summary": {
+        "firstUsableMs": {
+          "median": 285.00000000000006,
+          "p75": 292,
+          "max": 296
+        },
+        "bootHiddenMs": {
+          "median": 241,
+          "p75": 248,
+          "max": 250
+        },
+        "dbRequestStartMs": {
+          "median": 94,
+          "p75": 96,
+          "max": 98
+        },
+        "dbResponseEndMs": {
+          "median": 120,
+          "p75": 122,
+          "max": 126
+        },
+        "dbTransferMs": {
+          "median": 26,
+          "p75": 27,
+          "max": 28
+        },
+        "afterDbUsableMs": {
+          "median": 165.00000000000006,
+          "p75": 169,
+          "max": 172
+        },
+        "checkboxPaintMs": {
+          "median": 84.99999999999994,
+          "p75": 85.00000000000006,
+          "max": 89
+        },
+        "saveAckMs": {
+          "median": 107,
+          "p75": 110,
+          "max": 249
+        },
+        "weekPaintMs": {
+          "median": 31.999999999999886,
+          "p75": 32,
+          "max": 70.99999999999989
+        },
+        "longTaskMs": {
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "requestCount": {
+          "median": 9,
+          "p75": 9,
+          "max": 9
+        },
+        "encodedBytes": {
+          "median": 2791019,
+          "p75": 2791019,
+          "max": 2791019
+        },
+        "transferredBytes": {
+          "median": 2793719,
+          "p75": 2793719,
+          "max": 2793719
+        }
+      }
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "year",
+      "cache": "warm",
+      "samples": [
+        {
+          "firstUsableMs": 213,
+          "bootHiddenMs": 170,
+          "dbRequestStartMs": 48,
+          "dbResponseEndMs": 74,
+          "dbTransferMs": 26,
+          "afterDbUsableMs": 139,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 57,
+          "saveAckMs": 279,
+          "weekPaintMs": 71
+        },
+        {
+          "firstUsableMs": 215,
+          "bootHiddenMs": 170,
+          "dbRequestStartMs": 49,
+          "dbResponseEndMs": 74,
+          "dbTransferMs": 25,
+          "afterDbUsableMs": 141,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 61,
+          "saveAckMs": 281,
+          "weekPaintMs": 71
+        },
+        {
+          "firstUsableMs": 212,
+          "bootHiddenMs": 169,
+          "dbRequestStartMs": 49,
+          "dbResponseEndMs": 74,
+          "dbTransferMs": 25,
+          "afterDbUsableMs": 138,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 58,
+          "saveAckMs": 278,
+          "weekPaintMs": 69
+        },
+        {
+          "firstUsableMs": 213,
+          "bootHiddenMs": 170,
+          "dbRequestStartMs": 48,
+          "dbResponseEndMs": 74,
+          "dbTransferMs": 26,
+          "afterDbUsableMs": 139,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 59,
+          "saveAckMs": 281,
+          "weekPaintMs": 69
+        },
+        {
+          "firstUsableMs": 220,
+          "bootHiddenMs": 175.00000000000003,
+          "dbRequestStartMs": 50,
+          "dbResponseEndMs": 77,
+          "dbTransferMs": 27,
+          "afterDbUsableMs": 143,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 60,
+          "saveAckMs": 281,
+          "weekPaintMs": 73
+        },
+        {
+          "firstUsableMs": 219,
+          "bootHiddenMs": 171,
+          "dbRequestStartMs": 49,
+          "dbResponseEndMs": 74,
+          "dbTransferMs": 25,
+          "afterDbUsableMs": 145,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 59,
+          "saveAckMs": 284,
+          "weekPaintMs": 78
+        },
+        {
+          "firstUsableMs": 226,
+          "bootHiddenMs": 178,
+          "dbRequestStartMs": 52.00000000000001,
+          "dbResponseEndMs": 80,
+          "dbTransferMs": 27.999999999999993,
+          "afterDbUsableMs": 146,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 53.99999999999994,
+          "saveAckMs": 285.00000000000006,
+          "weekPaintMs": 78
+        },
+        {
+          "firstUsableMs": 217,
+          "bootHiddenMs": 172,
+          "dbRequestStartMs": 50,
+          "dbResponseEndMs": 76,
+          "dbTransferMs": 26,
+          "afterDbUsableMs": 141,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 59,
+          "saveAckMs": 281,
+          "weekPaintMs": 70
+        },
+        {
+          "firstUsableMs": 217,
+          "bootHiddenMs": 171,
+          "dbRequestStartMs": 48,
+          "dbResponseEndMs": 74,
+          "dbTransferMs": 26,
+          "afterDbUsableMs": 143,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 81.99999999999994,
+          "saveAckMs": 252.99999999999994,
+          "weekPaintMs": 71
+        },
+        {
+          "firstUsableMs": 209,
+          "bootHiddenMs": 167,
+          "dbRequestStartMs": 49,
+          "dbResponseEndMs": 74,
+          "dbTransferMs": 25,
+          "afterDbUsableMs": 135,
+          "longTaskMs": 0,
+          "encodedBytes": 1332483,
+          "transferredBytes": 1333683,
+          "requestCount": 9,
+          "checkboxPaintMs": 56,
+          "saveAckMs": 275,
+          "weekPaintMs": 71
+        }
+      ],
+      "summary": {
+        "firstUsableMs": {
+          "median": 215,
+          "p75": 219,
+          "max": 226
+        },
+        "bootHiddenMs": {
+          "median": 170,
+          "p75": 172,
+          "max": 178
+        },
+        "dbRequestStartMs": {
+          "median": 49,
+          "p75": 50,
+          "max": 52.00000000000001
+        },
+        "dbResponseEndMs": {
+          "median": 74,
+          "p75": 76,
+          "max": 80
+        },
+        "dbTransferMs": {
+          "median": 26,
+          "p75": 26,
+          "max": 27.999999999999993
+        },
+        "afterDbUsableMs": {
+          "median": 141,
+          "p75": 143,
+          "max": 146
+        },
+        "checkboxPaintMs": {
+          "median": 59,
+          "p75": 60,
+          "max": 81.99999999999994
+        },
+        "saveAckMs": {
+          "median": 281,
+          "p75": 281,
+          "max": 285.00000000000006
+        },
+        "weekPaintMs": {
+          "median": 71,
+          "p75": 73,
+          "max": 78
+        },
+        "longTaskMs": {
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "requestCount": {
+          "median": 9,
+          "p75": 9,
+          "max": 9
+        },
+        "encodedBytes": {
+          "median": 1332483,
+          "p75": 1332483,
+          "max": 1332483
+        },
+        "transferredBytes": {
+          "median": 1333683,
+          "p75": 1333683,
+          "max": 1333683
+        }
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "profile": "desktop",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "firstUsableMs",
+      "percentile": "median",
+      "before": 106.19999998807907,
+      "after": 110.7000000178814,
+      "limit": 156.19999998807907,
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "firstUsableMs",
+      "percentile": "p75",
+      "before": 106.80000001192093,
+      "after": 119,
+      "limit": 186.80000001192093,
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "afterDbUsableMs",
+      "percentile": "median",
+      "before": 50.29999998211861,
+      "after": 51.5,
+      "limit": 100.2999999821186,
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "afterDbUsableMs",
+      "percentile": "p75",
+      "before": 50.900000005960464,
+      "after": 55.39999997615814,
+      "limit": 130.90000000596046,
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "checkboxPaintMs",
+      "percentile": "median",
+      "before": 32.900000005960464,
+      "after": 46.900000005960464,
+      "limit": 82.90000000596046,
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "checkboxPaintMs",
+      "percentile": "p75",
+      "before": 47.900000005960464,
+      "after": 48,
+      "limit": 127.90000000596046,
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "weekPaintMs",
+      "percentile": "median",
+      "before": 30.700000017881393,
+      "after": 31.30000001192093,
+      "limit": 80.7000000178814,
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "weekPaintMs",
+      "percentile": "p75",
+      "before": 31.400000005960464,
+      "after": 31.5,
+      "limit": 111.40000000596046,
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "firstUsableMs",
+      "percentile": "median",
+      "before": 55.30000001192093,
+      "after": 50.89999997615814,
+      "limit": 105.30000001192093,
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "firstUsableMs",
+      "percentile": "p75",
+      "before": 59.900000005960464,
+      "after": 57.89999997615814,
+      "limit": 139.90000000596046,
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "afterDbUsableMs",
+      "percentile": "median",
+      "before": 32.19999998807907,
+      "after": 32.89999997615814,
+      "limit": 82.19999998807907,
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "afterDbUsableMs",
+      "percentile": "p75",
+      "before": 41,
+      "after": 34.79999998211861,
+      "limit": 121,
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "checkboxPaintMs",
+      "percentile": "median",
+      "before": 32,
+      "after": 31.599999994039536,
+      "limit": 82,
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "checkboxPaintMs",
+      "percentile": "p75",
+      "before": 32.80000001192093,
+      "after": 33.19999998807907,
+      "limit": 112.80000001192093,
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "weekPaintMs",
+      "percentile": "median",
+      "before": 30.900000005960464,
+      "after": 31.30000001192093,
+      "limit": 80.90000000596046,
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "weekPaintMs",
+      "percentile": "p75",
+      "before": 31.299999982118607,
+      "after": 31.5,
+      "limit": 111.2999999821186,
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "firstUsableMs",
+      "percentile": "median",
+      "before": 188,
+      "after": 192.59999999403954,
+      "limit": 238,
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "firstUsableMs",
+      "percentile": "p75",
+      "before": 191.90000000596046,
+      "after": 196.80000001192093,
+      "limit": 271.90000000596046,
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "afterDbUsableMs",
+      "percentile": "median",
+      "before": 105.5,
+      "after": 107,
+      "limit": 155.5,
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "afterDbUsableMs",
+      "percentile": "p75",
+      "before": 106.69999998807907,
+      "after": 107.90000000596046,
+      "limit": 186.69999998807907,
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "checkboxPaintMs",
+      "percentile": "median",
+      "before": 85.5,
+      "after": 80.09999999403954,
+      "limit": 135.5,
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "checkboxPaintMs",
+      "percentile": "p75",
+      "before": 119,
+      "after": 109.7000000178814,
+      "limit": 199,
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "weekPaintMs",
+      "percentile": "median",
+      "before": 32.19999998807907,
+      "after": 32.69999998807907,
+      "limit": 82.19999998807907,
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "weekPaintMs",
+      "percentile": "p75",
+      "before": 32.400000005960464,
+      "after": 33.29999998211861,
+      "limit": 112.40000000596046,
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "firstUsableMs",
+      "percentile": "median",
+      "before": 157.69999998807907,
+      "after": 159.60000002384186,
+      "limit": 207.69999998807907,
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "firstUsableMs",
+      "percentile": "p75",
+      "before": 158.90000000596046,
+      "after": 166.19999998807907,
+      "limit": 238.90000000596046,
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "afterDbUsableMs",
+      "percentile": "median",
+      "before": 95.09999999403954,
+      "after": 95.30000001192093,
+      "limit": 145.09999999403954,
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "afterDbUsableMs",
+      "percentile": "p75",
+      "before": 96.40000000596046,
+      "after": 101.09999999403954,
+      "limit": 176.40000000596046,
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "checkboxPaintMs",
+      "percentile": "median",
+      "before": 103.80000001192093,
+      "after": 107,
+      "limit": 153.80000001192093,
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "checkboxPaintMs",
+      "percentile": "p75",
+      "before": 105.40000000596046,
+      "after": 107.40000000596046,
+      "limit": 185.40000000596046,
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "weekPaintMs",
+      "percentile": "median",
+      "before": 31.5,
+      "after": 32,
+      "limit": 81.5,
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "weekPaintMs",
+      "percentile": "p75",
+      "before": 31.69999998807907,
+      "after": 32.30000001192093,
+      "limit": 111.69999998807907,
+      "passed": true
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "firstUsableMs",
+      "percentile": "median",
+      "before": 148,
+      "after": 160,
+      "limit": 198,
+      "passed": true
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "firstUsableMs",
+      "percentile": "p75",
+      "before": 155,
+      "after": 173.00000000000003,
+      "limit": 235,
+      "passed": true
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "afterDbUsableMs",
+      "percentile": "median",
+      "before": 76.99999999999999,
+      "after": 87,
+      "limit": 126.99999999999999,
+      "passed": true
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "afterDbUsableMs",
+      "percentile": "p75",
+      "before": 78,
+      "after": 90,
+      "limit": 158,
+      "passed": true
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "checkboxPaintMs",
+      "percentile": "median",
+      "before": 31,
+      "after": 31,
+      "limit": 81,
+      "passed": true
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "checkboxPaintMs",
+      "percentile": "p75",
+      "before": 32,
+      "after": 33.99999999999994,
+      "limit": 112,
+      "passed": true
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "weekPaintMs",
+      "percentile": "median",
+      "before": 30,
+      "after": 30,
+      "limit": 80,
+      "passed": true
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "weekPaintMs",
+      "percentile": "p75",
+      "before": 30,
+      "after": 30,
+      "limit": 110,
+      "passed": true
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "firstUsableMs",
+      "percentile": "median",
+      "before": 61,
+      "after": 65,
+      "limit": 111,
+      "passed": true
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "firstUsableMs",
+      "percentile": "p75",
+      "before": 62,
+      "after": 67,
+      "limit": 142,
+      "passed": true
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "afterDbUsableMs",
+      "percentile": "median",
+      "before": 36,
+      "after": 38,
+      "limit": 86,
+      "passed": true
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "afterDbUsableMs",
+      "percentile": "p75",
+      "before": 36,
+      "after": 39,
+      "limit": 116,
+      "passed": true
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "checkboxPaintMs",
+      "percentile": "median",
+      "before": 30,
+      "after": 30,
+      "limit": 80,
+      "passed": true
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "checkboxPaintMs",
+      "percentile": "p75",
+      "before": 30.00000000000003,
+      "after": 33,
+      "limit": 110.00000000000003,
+      "passed": true
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "weekPaintMs",
+      "percentile": "median",
+      "before": 28.999999999999943,
+      "after": 30,
+      "limit": 78.99999999999994,
+      "passed": true
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "weekPaintMs",
+      "percentile": "p75",
+      "before": 29.999999999999943,
+      "after": 30.999999999999943,
+      "limit": 109.99999999999994,
+      "passed": true
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "firstUsableMs",
+      "percentile": "median",
+      "before": 244,
+      "after": 256,
+      "limit": 294,
+      "passed": true
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "firstUsableMs",
+      "percentile": "p75",
+      "before": 250,
+      "after": 265,
+      "limit": 330,
+      "passed": true
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "afterDbUsableMs",
+      "percentile": "median",
+      "before": 141.00000000000003,
+      "after": 148,
+      "limit": 191.00000000000003,
+      "passed": true
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "afterDbUsableMs",
+      "percentile": "p75",
+      "before": 142.00000000000003,
+      "after": 160,
+      "limit": 222.00000000000003,
+      "passed": true
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "checkboxPaintMs",
+      "percentile": "median",
+      "before": 84,
+      "after": 84,
+      "limit": 134,
+      "passed": true
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "checkboxPaintMs",
+      "percentile": "p75",
+      "before": 85,
+      "after": 86.00000000000006,
+      "limit": 165,
+      "passed": true
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "weekPaintMs",
+      "percentile": "median",
+      "before": 30,
+      "after": 31.000000000000114,
+      "limit": 80,
+      "passed": true
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "weekPaintMs",
+      "percentile": "p75",
+      "before": 32,
+      "after": 31.999999999999886,
+      "limit": 112,
+      "passed": true
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "firstUsableMs",
+      "percentile": "median",
+      "before": 182,
+      "after": 188,
+      "limit": 232,
+      "passed": true
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "firstUsableMs",
+      "percentile": "p75",
+      "before": 186,
+      "after": 190,
+      "limit": 266,
+      "passed": true
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "afterDbUsableMs",
+      "percentile": "median",
+      "before": 109.99999999999999,
+      "after": 113,
+      "limit": 160,
+      "passed": true
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "afterDbUsableMs",
+      "percentile": "p75",
+      "before": 113,
+      "after": 114,
+      "limit": 193,
+      "passed": true
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "checkboxPaintMs",
+      "percentile": "median",
+      "before": 58.00000000000006,
+      "after": 58,
+      "limit": 108.00000000000006,
+      "passed": true
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "checkboxPaintMs",
+      "percentile": "p75",
+      "before": 60,
+      "after": 58,
+      "limit": 140,
+      "passed": true
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "weekPaintMs",
+      "percentile": "median",
+      "before": 39,
+      "after": 39,
+      "limit": 89,
+      "passed": true
+    },
+    {
+      "profile": "iphone-compact",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "weekPaintMs",
+      "percentile": "p75",
+      "before": 40,
+      "after": 39,
+      "limit": 120,
+      "passed": true
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "firstUsableMs",
+      "percentile": "median",
+      "before": 154,
+      "after": 157,
+      "limit": 204,
+      "passed": true
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "firstUsableMs",
+      "percentile": "p75",
+      "before": 156,
+      "after": 159,
+      "limit": 236,
+      "passed": true
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "afterDbUsableMs",
+      "percentile": "median",
+      "before": 74,
+      "after": 76.99999999999999,
+      "limit": 124,
+      "passed": true
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "afterDbUsableMs",
+      "percentile": "p75",
+      "before": 76,
+      "after": 83,
+      "limit": 156,
+      "passed": true
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "checkboxPaintMs",
+      "percentile": "median",
+      "before": 31,
+      "after": 31,
+      "limit": 81,
+      "passed": true
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "checkboxPaintMs",
+      "percentile": "p75",
+      "before": 31,
+      "after": 32,
+      "limit": 111,
+      "passed": true
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "weekPaintMs",
+      "percentile": "median",
+      "before": 29.999999999999943,
+      "after": 30,
+      "limit": 79.99999999999994,
+      "passed": true
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "weekPaintMs",
+      "percentile": "p75",
+      "before": 30,
+      "after": 31,
+      "limit": 110,
+      "passed": true
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "firstUsableMs",
+      "percentile": "median",
+      "before": 59.00000000000001,
+      "after": 60,
+      "limit": 109,
+      "passed": true
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "firstUsableMs",
+      "percentile": "p75",
+      "before": 60,
+      "after": 61,
+      "limit": 140,
+      "passed": true
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "afterDbUsableMs",
+      "percentile": "median",
+      "before": 35.00000000000001,
+      "after": 36,
+      "limit": 85,
+      "passed": true
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "afterDbUsableMs",
+      "percentile": "p75",
+      "before": 36,
+      "after": 37,
+      "limit": 116,
+      "passed": true
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "checkboxPaintMs",
+      "percentile": "median",
+      "before": 30,
+      "after": 30,
+      "limit": 80,
+      "passed": true
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "checkboxPaintMs",
+      "percentile": "p75",
+      "before": 30.00000000000003,
+      "after": 30,
+      "limit": 110.00000000000003,
+      "passed": true
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "weekPaintMs",
+      "percentile": "median",
+      "before": 30,
+      "after": 29.999999999999943,
+      "limit": 80,
+      "passed": true
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "weekPaintMs",
+      "percentile": "p75",
+      "before": 32,
+      "after": 30,
+      "limit": 112,
+      "passed": true
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "firstUsableMs",
+      "percentile": "median",
+      "before": 243,
+      "after": 248,
+      "limit": 293,
+      "passed": true
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "firstUsableMs",
+      "percentile": "p75",
+      "before": 246,
+      "after": 250,
+      "limit": 326,
+      "passed": true
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "afterDbUsableMs",
+      "percentile": "median",
+      "before": 142.00000000000003,
+      "after": 142,
+      "limit": 192.00000000000003,
+      "passed": true
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "afterDbUsableMs",
+      "percentile": "p75",
+      "before": 147,
+      "after": 144,
+      "limit": 227,
+      "passed": true
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "checkboxPaintMs",
+      "percentile": "median",
+      "before": 84,
+      "after": 85,
+      "limit": 134,
+      "passed": true
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "checkboxPaintMs",
+      "percentile": "p75",
+      "before": 84,
+      "after": 86,
+      "limit": 164,
+      "passed": true
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "weekPaintMs",
+      "percentile": "median",
+      "before": 30,
+      "after": 32,
+      "limit": 80,
+      "passed": true
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "weekPaintMs",
+      "percentile": "p75",
+      "before": 31,
+      "after": 33,
+      "limit": 111,
+      "passed": true
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "firstUsableMs",
+      "percentile": "median",
+      "before": 182,
+      "after": 183,
+      "limit": 232,
+      "passed": true
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "firstUsableMs",
+      "percentile": "p75",
+      "before": 184,
+      "after": 189,
+      "limit": 264,
+      "passed": true
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "afterDbUsableMs",
+      "percentile": "median",
+      "before": 109.99999999999999,
+      "after": 110.99999999999999,
+      "limit": 160,
+      "passed": true
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "afterDbUsableMs",
+      "percentile": "p75",
+      "before": 111.99999999999999,
+      "after": 114,
+      "limit": 192,
+      "passed": true
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "checkboxPaintMs",
+      "percentile": "median",
+      "before": 58,
+      "after": 59,
+      "limit": 108,
+      "passed": true
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "checkboxPaintMs",
+      "percentile": "p75",
+      "before": 59,
+      "after": 60,
+      "limit": 139,
+      "passed": true
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "weekPaintMs",
+      "percentile": "median",
+      "before": 39,
+      "after": 39,
+      "limit": 89,
+      "passed": true
+    },
+    {
+      "profile": "iphone-large",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "weekPaintMs",
+      "percentile": "p75",
+      "before": 39,
+      "after": 48.000000000000114,
+      "limit": 119,
+      "passed": true
+    },
+    {
+      "profile": "ipad",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "firstUsableMs",
+      "percentile": "median",
+      "before": 197,
+      "after": 198,
+      "limit": 247,
+      "passed": true
+    },
+    {
+      "profile": "ipad",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "firstUsableMs",
+      "percentile": "p75",
+      "before": 205.00000000000003,
+      "after": 206.00000000000003,
+      "limit": 285,
+      "passed": true
+    },
+    {
+      "profile": "ipad",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "afterDbUsableMs",
+      "percentile": "median",
+      "before": 100,
+      "after": 101,
+      "limit": 150,
+      "passed": true
+    },
+    {
+      "profile": "ipad",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "afterDbUsableMs",
+      "percentile": "p75",
+      "before": 103,
+      "after": 102,
+      "limit": 183,
+      "passed": true
+    },
+    {
+      "profile": "ipad",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "checkboxPaintMs",
+      "percentile": "median",
+      "before": 30,
+      "after": 30,
+      "limit": 80,
+      "passed": true
+    },
+    {
+      "profile": "ipad",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "checkboxPaintMs",
+      "percentile": "p75",
+      "before": 30,
+      "after": 31,
+      "limit": 110,
+      "passed": true
+    },
+    {
+      "profile": "ipad",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "weekPaintMs",
+      "percentile": "median",
+      "before": 33,
+      "after": 33,
+      "limit": 83,
+      "passed": true
+    },
+    {
+      "profile": "ipad",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "weekPaintMs",
+      "percentile": "p75",
+      "before": 33,
+      "after": 34,
+      "limit": 113,
+      "passed": true
+    },
+    {
+      "profile": "ipad",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "firstUsableMs",
+      "percentile": "median",
+      "before": 84,
+      "after": 81,
+      "limit": 134,
+      "passed": true
+    },
+    {
+      "profile": "ipad",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "firstUsableMs",
+      "percentile": "p75",
+      "before": 85,
+      "after": 85,
+      "limit": 165,
+      "passed": true
+    },
+    {
+      "profile": "ipad",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "afterDbUsableMs",
+      "percentile": "median",
+      "before": 57,
+      "after": 54,
+      "limit": 107,
+      "passed": true
+    },
+    {
+      "profile": "ipad",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "afterDbUsableMs",
+      "percentile": "p75",
+      "before": 58,
+      "after": 59,
+      "limit": 138,
+      "passed": true
+    },
+    {
+      "profile": "ipad",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "checkboxPaintMs",
+      "percentile": "median",
+      "before": 29,
+      "after": 30,
+      "limit": 79,
+      "passed": true
+    },
+    {
+      "profile": "ipad",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "checkboxPaintMs",
+      "percentile": "p75",
+      "before": 30,
+      "after": 30,
+      "limit": 110,
+      "passed": true
+    },
+    {
+      "profile": "ipad",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "weekPaintMs",
+      "percentile": "median",
+      "before": 31,
+      "after": 32,
+      "limit": 81,
+      "passed": true
+    },
+    {
+      "profile": "ipad",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "weekPaintMs",
+      "percentile": "p75",
+      "before": 32,
+      "after": 32,
+      "limit": 112,
+      "passed": true
+    },
+    {
+      "profile": "ipad",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "firstUsableMs",
+      "percentile": "median",
+      "before": 286.00000000000006,
+      "after": 287.00000000000006,
+      "limit": 336.00000000000006,
+      "passed": true
+    },
+    {
+      "profile": "ipad",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "firstUsableMs",
+      "percentile": "p75",
+      "before": 292,
+      "after": 291,
+      "limit": 372,
+      "passed": true
+    },
+    {
+      "profile": "ipad",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "afterDbUsableMs",
+      "percentile": "median",
+      "before": 164.00000000000006,
+      "after": 166,
+      "limit": 214.00000000000006,
+      "passed": true
+    },
+    {
+      "profile": "ipad",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "afterDbUsableMs",
+      "percentile": "p75",
+      "before": 168,
+      "after": 169,
+      "limit": 248,
+      "passed": true
+    },
+    {
+      "profile": "ipad",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "checkboxPaintMs",
+      "percentile": "median",
+      "before": 84,
+      "after": 84,
+      "limit": 134,
+      "passed": true
+    },
+    {
+      "profile": "ipad",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "checkboxPaintMs",
+      "percentile": "p75",
+      "before": 85,
+      "after": 84,
+      "limit": 165,
+      "passed": true
+    },
+    {
+      "profile": "ipad",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "weekPaintMs",
+      "percentile": "median",
+      "before": 29,
+      "after": 29,
+      "limit": 79,
+      "passed": true
+    },
+    {
+      "profile": "ipad",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "weekPaintMs",
+      "percentile": "p75",
+      "before": 31.999999999999886,
+      "after": 30.999999999999886,
+      "limit": 111.99999999999989,
+      "passed": true
+    },
+    {
+      "profile": "ipad",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "firstUsableMs",
+      "percentile": "median",
+      "before": 206.00000000000003,
+      "after": 207.00000000000003,
+      "limit": 256,
+      "passed": true
+    },
+    {
+      "profile": "ipad",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "firstUsableMs",
+      "percentile": "p75",
+      "before": 208.00000000000003,
+      "after": 210,
+      "limit": 288,
+      "passed": true
+    },
+    {
+      "profile": "ipad",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "afterDbUsableMs",
+      "percentile": "median",
+      "before": 131.00000000000003,
+      "after": 131.00000000000003,
+      "limit": 181.00000000000003,
+      "passed": true
+    },
+    {
+      "profile": "ipad",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "afterDbUsableMs",
+      "percentile": "p75",
+      "before": 133.00000000000003,
+      "after": 134,
+      "limit": 213.00000000000003,
+      "passed": true
+    },
+    {
+      "profile": "ipad",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "checkboxPaintMs",
+      "percentile": "median",
+      "before": 59,
+      "after": 59,
+      "limit": 109,
+      "passed": true
+    },
+    {
+      "profile": "ipad",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "checkboxPaintMs",
+      "percentile": "p75",
+      "before": 59,
+      "after": 60,
+      "limit": 139,
+      "passed": true
+    },
+    {
+      "profile": "ipad",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "weekPaintMs",
+      "percentile": "median",
+      "before": 68,
+      "after": 68,
+      "limit": 118,
+      "passed": true
+    },
+    {
+      "profile": "ipad",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "weekPaintMs",
+      "percentile": "p75",
+      "before": 75,
+      "after": 73,
+      "limit": 155,
+      "passed": true
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "firstUsableMs",
+      "percentile": "median",
+      "before": 211,
+      "after": 211,
+      "limit": 261,
+      "passed": true
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "firstUsableMs",
+      "percentile": "p75",
+      "before": 214,
+      "after": 215,
+      "limit": 294,
+      "passed": true
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "afterDbUsableMs",
+      "percentile": "median",
+      "before": 117,
+      "after": 117,
+      "limit": 167,
+      "passed": true
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "afterDbUsableMs",
+      "percentile": "p75",
+      "before": 117,
+      "after": 121,
+      "limit": 197,
+      "passed": true
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "checkboxPaintMs",
+      "percentile": "median",
+      "before": 31,
+      "after": 30,
+      "limit": 81,
+      "passed": true
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "checkboxPaintMs",
+      "percentile": "p75",
+      "before": 31,
+      "after": 30.000000000000057,
+      "limit": 111,
+      "passed": true
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "weekPaintMs",
+      "percentile": "median",
+      "before": 36,
+      "after": 36,
+      "limit": 86,
+      "passed": true
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "short",
+      "cache": "cold",
+      "metric": "weekPaintMs",
+      "percentile": "p75",
+      "before": 36.99999999999994,
+      "after": 37,
+      "limit": 116.99999999999994,
+      "passed": true
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "firstUsableMs",
+      "percentile": "median",
+      "before": 87.00000000000001,
+      "after": 87.00000000000001,
+      "limit": 137,
+      "passed": true
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "firstUsableMs",
+      "percentile": "p75",
+      "before": 88,
+      "after": 89,
+      "limit": 168,
+      "passed": true
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "afterDbUsableMs",
+      "percentile": "median",
+      "before": 61.000000000000014,
+      "after": 61.000000000000014,
+      "limit": 111.00000000000001,
+      "passed": true
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "afterDbUsableMs",
+      "percentile": "p75",
+      "before": 63.000000000000014,
+      "after": 63,
+      "limit": 143,
+      "passed": true
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "checkboxPaintMs",
+      "percentile": "median",
+      "before": 29,
+      "after": 29,
+      "limit": 79,
+      "passed": true
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "checkboxPaintMs",
+      "percentile": "p75",
+      "before": 30,
+      "after": 30,
+      "limit": 110,
+      "passed": true
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "weekPaintMs",
+      "percentile": "median",
+      "before": 35,
+      "after": 34,
+      "limit": 85,
+      "passed": true
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "short",
+      "cache": "warm",
+      "metric": "weekPaintMs",
+      "percentile": "p75",
+      "before": 35,
+      "after": 35,
+      "limit": 115,
+      "passed": true
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "firstUsableMs",
+      "percentile": "median",
+      "before": 280,
+      "after": 285.00000000000006,
+      "limit": 330,
+      "passed": true
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "firstUsableMs",
+      "percentile": "p75",
+      "before": 286.00000000000006,
+      "after": 292,
+      "limit": 366.00000000000006,
+      "passed": true
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "afterDbUsableMs",
+      "percentile": "median",
+      "before": 163.00000000000006,
+      "after": 165.00000000000006,
+      "limit": 213.00000000000006,
+      "passed": true
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "afterDbUsableMs",
+      "percentile": "p75",
+      "before": 165.00000000000006,
+      "after": 169,
+      "limit": 245.00000000000006,
+      "passed": true
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "checkboxPaintMs",
+      "percentile": "median",
+      "before": 84.00000000000006,
+      "after": 84.99999999999994,
+      "limit": 134.00000000000006,
+      "passed": true
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "checkboxPaintMs",
+      "percentile": "p75",
+      "before": 85,
+      "after": 85.00000000000006,
+      "limit": 165,
+      "passed": true
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "weekPaintMs",
+      "percentile": "median",
+      "before": 32,
+      "after": 31.999999999999886,
+      "limit": 82,
+      "passed": true
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "year",
+      "cache": "cold",
+      "metric": "weekPaintMs",
+      "percentile": "p75",
+      "before": 34,
+      "after": 32,
+      "limit": 114,
+      "passed": true
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "firstUsableMs",
+      "percentile": "median",
+      "before": 213,
+      "after": 215,
+      "limit": 263,
+      "passed": true
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "firstUsableMs",
+      "percentile": "p75",
+      "before": 219,
+      "after": 219,
+      "limit": 299,
+      "passed": true
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "afterDbUsableMs",
+      "percentile": "median",
+      "before": 138,
+      "after": 141,
+      "limit": 188,
+      "passed": true
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "afterDbUsableMs",
+      "percentile": "p75",
+      "before": 146,
+      "after": 143,
+      "limit": 226,
+      "passed": true
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "checkboxPaintMs",
+      "percentile": "median",
+      "before": 59,
+      "after": 59,
+      "limit": 109,
+      "passed": true
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "checkboxPaintMs",
+      "percentile": "p75",
+      "before": 83.00000000000006,
+      "after": 60,
+      "limit": 163.00000000000006,
+      "passed": true
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "weekPaintMs",
+      "percentile": "median",
+      "before": 69.00000000000011,
+      "after": 71,
+      "limit": 119.00000000000011,
+      "passed": true
+    },
+    {
+      "profile": "mac-webkit",
+      "fixture": "year",
+      "cache": "warm",
+      "metric": "weekPaintMs",
+      "percentile": "p75",
+      "before": 74,
+      "after": 73,
+      "limit": 154,
+      "passed": true
+    }
+  ]
+}
