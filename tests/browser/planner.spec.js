@@ -398,6 +398,13 @@ test('project edits preserve completed actions and update the same open linked a
 
 test('edit, completion, animated save and new browser context preserve server data', async ({browser,context,page,request},info) => {
   await open(context,page);
+  await page.evaluate(()=>{
+    window.__qaSaveConfirmations=[];
+    const clock=document.querySelector('#headerSaveClock');
+    new MutationObserver(()=>{
+      if(clock.dataset.clockPhase==='checking') window.__qaSaveConfirmations.push({state:clock.dataset.saveState,color:getComputedStyle(clock).color});
+    }).observe(clock,{attributes:true,attributeFilter:['data-clock-phase']});
+  });
   await request.post('/qa/delay',{data:{seconds:2}});
   const input=page.locator('.day-task-panel .task-text-input').first();
   await input.fill('QA 수정 완료'); await input.blur();
@@ -411,8 +418,10 @@ test('edit, completion, animated save and new browser context preserve server da
   await page.screenshot({path:info.outputPath('saving-clock.png')});
   await page.locator('#headerSaveClock').screenshot({path:info.outputPath('saving-clock-detail.png')});
   await expect(page.locator('#topSaveStatus')).toHaveAttribute('data-save-state','saved',{timeout:30000});
-  await expect(page.locator('#headerSaveClock .save-clock-check')).toHaveCSS('opacity','1');
-  await expect(minute).toHaveCSS('opacity','0');
+  expect(await page.evaluate(()=>window.__qaSaveConfirmations.some(value=>value.state==='saved'&&value.color==='rgb(207, 54, 50)'))).toBe(true);
+  await expect(page.locator('#headerSaveClock')).toHaveAttribute('data-clock-phase','idle');
+  await expect(minute).toHaveCSS('opacity','1');
+  await expect(page.locator('#headerSaveClock .save-clock-check')).toHaveCSS('opacity','0');
   await page.locator('.day-task-panel .task-cycle').first().click();
   await expect(page.locator('.day-task-panel .task-row').first()).toHaveClass(/done/);
   await expect(page.locator('#topSaveStatus')).toHaveAttribute('data-save-state','saved',{timeout:30000});
