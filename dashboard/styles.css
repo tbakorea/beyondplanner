@@ -24553,19 +24553,28 @@ body.classic-mode.day-view-active #dayTitle {
 #headerSaveClock {
   display: inline-flex;
   position: relative;
-  flex: 0 0 34px;
+  flex: 0 0 64px;
   align-items: center;
   justify-content: center;
-  width: 34px;
+  width: 64px;
   height: 34px;
   margin-left: auto;
   box-sizing: border-box;
   color: #304e40;
+}
+/* A reserved track keeps the enlarged dial clear of weather and coaching controls. */
+#headerSaveClock .save-clock-visual {
+  display: grid;
+  pointer-events: none;
+  place-items: center;
+  position: absolute;
+  width: 34px;
+  height: 34px;
   background: linear-gradient(150deg, #fffefb, #f7f5ee);
   border: 1px solid rgb(37 62 50 / 20%);
   border-radius: 50%;
   box-shadow: 0 1px 3px rgb(30 48 39 / 4%), inset 0 1px 0 rgb(255 255 255 / 85%);
-  transition: color 240ms ease, background-color 240ms ease, border-color 240ms ease;
+  transition: transform 300ms cubic-bezier(.2,.9,.25,1.12);
 }
 #headerSaveClock .save-clock-face {
   display: block;
@@ -24576,11 +24585,12 @@ body.classic-mode.day-view-active #dayTitle {
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
+  transition: transform 300ms cubic-bezier(.2,.9,.25,1.12);
 }
 #headerSaveClock .save-clock-dial { opacity: .8; stroke-width: 1.4; }
 #headerSaveClock .save-clock-indices { opacity: .85; stroke-width: 1.35; }
 #headerSaveClock .save-clock-pivot { fill: currentColor; stroke: none; }
-#headerSaveClock .save-clock-hour { stroke-width: 2.1; }
+#headerSaveClock .save-clock-hour { stroke-width: 2.1; transform: rotate(57deg); }
 #headerSaveClock .save-clock-minute,
 #headerSaveClock .save-clock-hour {
   transform-box: view-box;
@@ -24596,30 +24606,52 @@ body.classic-mode.day-view-active #dayTitle {
 }
 #headerSaveClock .save-clock-check,
 #headerSaveClock .save-clock-alert { opacity: 0; stroke-width: 2.1; }
-#headerSaveClock[data-save-state="saving"] { color: #795a20; border-color: rgb(121 90 32 / 28%); }
-#headerSaveClock[data-save-state="saving"] .save-clock-minute { animation: save-minute-sweep 2.4s linear infinite; }
-#headerSaveClock[data-save-state="saving"] .save-clock-hour { animation: save-minute-sweep 28.8s linear infinite; }
-#headerSaveClock[data-save-state="waiting"] .save-clock-minute { animation: save-minute-sweep 8s linear infinite; }
-#headerSaveClock[data-save-state="saved"] { color: #244f39; border-color: rgb(36 79 57 / 24%); }
-#headerSaveClock[data-save-state="alert"] { color: #993c30; border-color: rgb(153 60 48 / 28%); }
-#headerSaveClock[data-save-state="saved"] .save-clock-check,
+#headerSaveClock[data-clock-phase="saving"] { color: #795a20; }
+#headerSaveClock[data-clock-phase="saving"] .save-clock-minute { animation: save-minute-sweep 2.4s linear infinite; }
+#headerSaveClock[data-clock-phase="saving"] .save-clock-hour { animation: save-hour-sweep 28.8s linear infinite; }
+#headerSaveClock:is([data-clock-phase="saving"], [data-clock-phase="checking"]) .save-clock-visual {
+  transform: scale(2);
+  background: radial-gradient(circle, #fffefa 0 57%, transparent 59%);
+  border-color: transparent;
+  box-shadow: none;
+}
+/* The actual dial and hands grow 2.5x; transparent SVG padding is not a hit target. */
+#headerSaveClock:is([data-clock-phase="saving"], [data-clock-phase="checking"]) .save-clock-face { transform: scale(1.25); }
+#headerSaveClock:is([data-clock-phase="saving"], [data-clock-phase="checking"], [data-clock-phase="returning"]) .save-clock-visual { will-change: transform; }
+#headerSaveClock:is([data-clock-phase="saving"], [data-clock-phase="checking"]) .save-clock-dial,
+#headerSaveClock:is([data-clock-phase="saving"], [data-clock-phase="checking"]) .save-clock-indices { stroke-width: .8; }
+#headerSaveClock:is([data-clock-phase="checking"], [data-clock-phase="returning"]) { color: #cf3632; }
+#headerSaveClock:is([data-clock-phase="checking"], [data-clock-phase="returning"]) .save-clock-dial { opacity: .15; }
+#headerSaveClock:is([data-clock-phase="checking"], [data-clock-phase="returning"]) .save-clock-indices,
+#headerSaveClock:is([data-clock-phase="checking"], [data-clock-phase="returning"]) .save-clock-pivot { opacity: 0; }
+#headerSaveClock[data-save-state="saved"][data-clock-phase="idle"] { color: #244f39; }
+#headerSaveClock[data-save-state="alert"] { color: #993c30; }
 #headerSaveClock[data-save-state="alert"] .save-clock-alert { opacity: 1; }
-#headerSaveClock:is([data-save-state="saved"], [data-save-state="alert"]) .save-clock-indices,
-#headerSaveClock:is([data-save-state="saved"], [data-save-state="alert"]) .save-clock-minute,
-#headerSaveClock:is([data-save-state="saved"], [data-save-state="alert"]) .save-clock-hour,
-#headerSaveClock:is([data-save-state="saved"], [data-save-state="alert"]) .save-clock-pivot {
+#headerSaveClock[data-save-state="alert"] .save-clock-indices,
+#headerSaveClock[data-save-state="alert"] .save-clock-minute,
+#headerSaveClock[data-save-state="alert"] .save-clock-hour,
+#headerSaveClock[data-save-state="alert"] .save-clock-pivot {
   opacity: 0;
 }
+#headerSaveClock[data-clock-static-check="true"]:is([data-clock-phase="checking"], [data-clock-phase="returning"]) .save-clock-check { opacity: 1; }
+#headerSaveClock[data-clock-static-check="true"]:is([data-clock-phase="checking"], [data-clock-phase="returning"]) .save-clock-hour,
+#headerSaveClock[data-clock-static-check="true"]:is([data-clock-phase="checking"], [data-clock-phase="returning"]) .save-clock-minute { opacity: 0; }
 @keyframes save-minute-sweep { to { transform: rotate(360deg); } }
+@keyframes save-hour-sweep { from { transform: rotate(57deg); } to { transform: rotate(417deg); } }
 .quick-strip > .top-status #topSaveStatus.save-status-pill { display: none !important; }
 @media (max-width: 640px) {
-  .app-header .brand-row { width: 100% !important; gap: 8px !important; padding-right: 0 !important; }
+  .app-header .brand-row { width: 100% !important; gap: 6px !important; padding-right: 0 !important; }
   .app-header .brand-row h1 { min-width: 0 !important; flex-shrink: 1 !important; }
+  #headerSaveClock { flex-basis: 56px; width: 56px; }
 }
 @media (prefers-reduced-motion: reduce) {
   #headerSaveClock .save-clock-minute,
   #headerSaveClock .save-clock-hour { animation: none !important; }
+  #headerSaveClock .save-clock-face,
+  #headerSaveClock .save-clock-visual,
   #headerSaveClock .save-clock-face * { transition: none !important; }
+  #headerSaveClock .save-clock-visual,
+  #headerSaveClock .save-clock-face { transform: none !important; }
 }
 
 /* Broader date arrows; the date's font rules remain unchanged. */
@@ -25045,7 +25077,7 @@ body.day-view-active #dailyDateSwipeZone.is-current-day {
 @media (pointer: coarse) and (min-width: 641px) and (max-width: 1024px) {
   body:is(.classic-mode, .ceo-mode) .app-header,
   body:is(.classic-mode, .ceo-mode).day-view-active .app-header {
-    grid-template-columns: minmax(300px, 0.9fr) minmax(0, 1.1fr) !important;
+    grid-template-columns: minmax(360px, 1fr) minmax(0, 1fr) !important;
   }
 
   body:is(.classic-mode, .ceo-mode) .brand-block {

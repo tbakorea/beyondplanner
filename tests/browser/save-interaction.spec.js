@@ -13,6 +13,90 @@ async function open(context,page,info){
 }
 test.beforeEach(async({request})=>{await request.post('/qa/reset');});
 
+test('saving clock grows, its real hands become a red check, then returns to a small clock',async({context,page,request},info)=>{
+  await open(context,page,info);
+  const clock=page.locator('#headerSaveClock'),face=clock.locator('.save-clock-face');
+  await expect(clock).toHaveAttribute('data-clock-phase','idle');
+  await expect(clock.locator('.save-clock-minute')).toHaveCSS('animation-name','none');
+  expect(await clock.evaluate(n=>n.getAnimations({subtree:true}).length)).toBe(0);
+  const small=await face.boundingBox();
+  const geometry=()=>page.evaluate(()=>Object.fromEntries(['.brand-row h1','#weatherChip','#coachBubble','#dailyDateSwipeZone'].map(selector=>{
+    const {x,y,width,height}=document.querySelector(selector).getBoundingClientRect();return [selector,{x,y,width,height}];
+  })));
+  const before=await geometry();
+  let release,posting=false;
+  const gate=new Promise(resolve=>{release=resolve;});
+  await context.route('**/api/state',async route=>{if(route.request().method()==='POST'){posting=true;await gate;}await route.continue();});
+  try {
+    await page.locator('#taskBoard .task-cycle').first().click();
+    await expect.poll(()=>posting).toBe(true);
+    await expect(clock).toHaveAttribute('data-clock-phase','saving');
+    await expect.poll(async()=>Math.round((await face.boundingBox()).width/small.width*10)).toBe(25);
+    expect(await geometry()).toEqual(before);
+    const clear=await clock.evaluate(node=>{
+      const svg=node.querySelector('svg'),dial=svg.querySelector('.save-clock-dial');
+      // Map the ink through the rendered SVG viewport, including ancestor CSS scales.
+      const box=dial.getBBox(),viewport=svg.getBoundingClientRect(),scale=viewport.width/svg.viewBox.baseVal.width,stroke=parseFloat(getComputedStyle(dial).strokeWidth)/2;
+      const p={x:viewport.x+(box.x-stroke)*scale,y:viewport.y+(box.y-stroke)*scale};
+      const q={x:viewport.x+(box.x+box.width+stroke)*scale,y:viewport.y+(box.y+box.height+stroke)*scale};
+      const neighbors=['#weatherChip','#coachBubble'].map(s=>document.querySelector(s).getBoundingClientRect());
+      return {inside:p.x>=0&&p.y>=0&&q.x<=innerWidth&&q.y<=innerHeight,clear:neighbors.every(r=>q.x<=r.left||p.x>=r.right||q.y<=r.top||p.y>=r.bottom),bounds:{left:p.x,top:p.y,right:q.x,bottom:q.y,width:innerWidth,height:innerHeight}};
+    });
+    expect(clear.inside,JSON.stringify(clear)).toBe(true);
+    expect(clear.clear,JSON.stringify(clear)).toBe(true);
+    await page.screenshot({path:info.outputPath('clock-expanded.png')});
+    await expect(clock).not.toHaveAttribute('data-save-state','saved');
+    release();
+    await page.waitForFunction(()=>document.querySelector('#headerSaveClock').dataset.clockPhase==='checking');
+    await expect(clock).toHaveCSS('color','rgb(207, 54, 50)');
+    await expect.poll(()=>clock.evaluate(node=>{
+      const point=(selector,length)=>{const path=node.querySelector(selector);return path.getPointAtLength(length?path.getTotalLength():0).matrixTransform(path.getScreenCTM());};
+      const pivot=point('.save-clock-hour path',false),left=point('.save-clock-hour path',true),right=point('.save-clock-minute path',true);
+      return left.x<pivot.x&&left.y<pivot.y&&right.x>pivot.x&&right.y<pivot.y;
+    })).toBe(true);
+    await page.screenshot({path:info.outputPath('clock-red-check.png')});
+    await expect(clock).toHaveAttribute('data-clock-phase','idle');
+    await expect.poll(async()=>Math.round((await face.boundingBox()).width)).toBe(Math.round(small.width));
+    await expect(clock.locator('.save-clock-hour')).toHaveCSS('opacity','1');
+    await expect(clock.locator('.save-clock-check')).toHaveCSS('opacity','0');
+    const snapshot=await(await request.get('/qa/snapshot')).json();
+    expect(Object.values(snapshot.state.days).some(day=>day.tasks.A[0]?.done)).toBe(true);
+  } finally {release();}
+});
+
+test('new edits cancel an old success animation and a rejected save never becomes a check',async({context,page,request},info)=>{
+  await open(context,page,info);
+  const clock=page.locator('#headerSaveClock');
+  await page.locator('#taskBoard .task-cycle').first().click();
+  await page.waitForFunction(()=>document.querySelector('#headerSaveClock').dataset.clockPhase==='checking');
+  let reject=true,release;
+  const gate=new Promise(resolve=>{release=resolve;});
+  await context.route('**/api/state',async route=>{
+    if(route.request().method()==='POST'){
+      if(reject)return route.fulfill({status:403,contentType:'application/json',body:JSON.stringify({error:'저장 권한 확인 필요'})});
+      await gate;
+    }
+    await route.continue();
+  });
+  try {
+    await page.locator('#taskBoard .task-cycle').nth(1).click();
+    await expect(clock).toHaveAttribute('data-save-state','alert');
+    await expect(clock).toHaveAttribute('data-clock-phase','alert');
+    await page.waitForTimeout(950);
+    await expect(clock).toHaveAttribute('data-clock-phase','alert');
+    await expect(clock.locator('.save-clock-check')).toHaveCSS('opacity','0');
+    reject=false;
+    await page.locator('#taskBoard .task-cycle').nth(2).click();
+    await expect(clock).toHaveAttribute('data-clock-phase','saving');
+    await page.waitForTimeout(950);
+    await expect(clock).toHaveAttribute('data-clock-phase','saving');
+    release();
+    await page.waitForFunction(()=>document.querySelector('#headerSaveClock').dataset.clockPhase==='checking');
+    await expect(clock).toHaveAttribute('data-clock-phase','idle');
+    await expect(page.locator('#dailyCompletion')).toHaveText('3/20');
+  } finally {release();}
+});
+
 test('automatic panel alignment is instant even when CSS requests smooth scrolling',async({context,page},info)=>{
   test.skip(!['iphone-compact','iphone-large','ipad'].includes(info.project.name),'Paged touch layouts');
   await open(context,page,info);
