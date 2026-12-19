@@ -517,7 +517,8 @@ const settingsLanguageLabels = {
 
 let selectedDate = todayInPlanner();
 let selectedFinanceMonth = monthKey(selectedDate);
-let selectedMemoKey = iso(selectedDate);
+let selectedMemoKey = "";
+let memoListScroll = 0;
 let memoSearchQuery = "";
 let activeMoneyDraftId = "";
 // Cache migration reads schedule settings, task constants, and merge helpers.
@@ -14131,7 +14132,7 @@ function getMemoEntries() {
         day,
         title,
         body,
-        preview: getMemoPreview(day),
+        preview: getMemoPreview(day, title),
         isProjectMemo: isProjectMemoText(`${title}\n${body}`),
       };
     })
@@ -14157,13 +14158,14 @@ function getMemoTitle(day = {}, key = "") {
   return `${formatDate(parseDateKey(key))} 메모`;
 }
 
-function getMemoPreview(day = {}) {
+function getMemoPreview(day = {}, title = "") {
   const text = [day.memo, day.record, day.wins, day.carry, day.lesson]
     .filter(Boolean)
     .join(" ")
     .replace(/\s+/g, " ")
     .trim();
-  return text || "아직 본문이 없습니다.";
+  const heading = title.replace(/\s+/g, " ").trim();
+  return (heading && text.startsWith(heading) ? text.slice(heading.length).trim() : text).slice(0, 160);
 }
 
 function getMemoMonthLabel(key = "") {
@@ -14206,7 +14208,6 @@ function bindMemoDetailFields(entryKey) {
       markPlannerTextEditing(duration);
       ensureDay(entryKey)[fieldName] = field.value;
       saveState({ fastSave: true });
-      refreshMemoListItem(entryKey);
     };
     field.onfocus = () => {
       if (!isDailyEditLocked(entryKey)) markPlannerTextEditing(10 * 60 * 1000);
@@ -14224,11 +14225,33 @@ function renderMemos() {
   const list = el("memoList");
   const detail = el("memoDetail");
   if (!list || !detail) return;
+  const shell = list.closest(".memo-app-shell");
+  const wasOpen = shell.classList.contains("is-detail-open");
+  if (selectedMemoKey && state.days[selectedMemoKey]) {
+    if (!wasOpen) memoListScroll = list.scrollTop;
+    shell.classList.add("is-detail-open");
+    if (isMemoDetailEditingForKey(selectedMemoKey)) return;
+    const key = selectedMemoKey;
+    const day = state.days[key];
+    const same = wasOpen && detail.dataset.key === key;
+    const offset = same ? detail.scrollTop : 0;
+    detail.dataset.key = key;
+    renderMemoDetail({ key, isProjectMemo: isProjectMemoText(
+      [day.memoTitle, day.memo, day.record, day.wins, day.carry, day.lesson].join("\n")
+    ) });
+    detail.scrollTop = offset;
+    if (!same) el("memoBackButton")?.focus({preventScroll:true});
+    return;
+  }
+  selectedMemoKey = "";
+  shell.classList.remove("is-detail-open");
+  if (wasOpen) detail.replaceChildren();
   const searchInput = el("memoSearchInput");
   if (searchInput && searchInput.value !== memoSearchQuery) searchInput.value = memoSearchQuery;
   if (searchInput) {
     searchInput.oninput = () => {
       memoSearchQuery = searchInput.value;
+      list.scrollTop = 0;
       renderMemos();
     };
   }
@@ -14241,12 +14264,18 @@ function renderMemos() {
   if (!entries.length) {
     list.innerHTML = `
       <div class="memo-empty">
-        <strong>메모가 없습니다.</strong>
-        <span>오늘 섹션의 메모 페이지에 기록하면 날짜별로 자동 정리됩니다.</span>
+        <strong>${terms.length ? "검색 결과가 없습니다." : "메모가 없습니다."}</strong>
+        <span>${terms.length ? "다른 단어로 검색해 보세요." : "오늘의 메모에 기록하면 날짜별로 모아볼 수 있습니다."}</span>
+        <button type="button" class="memo-back-button">${terms.length ? "검색 지우기" : "오늘 메모 작성"}</button>
       </div>
     `;
+    list.querySelector("button").onclick = () => {
+      if (!terms.length) return openMemoDay(iso(todayInPlanner()));
+      memoSearchQuery = "";
+      renderMemos();
+      searchInput.focus();
+    };
   } else {
-    if (!selectedMemoKey || !entries.some((entry) => entry.key === selectedMemoKey)) selectedMemoKey = entries[0].key;
     let currentMonth = "";
     list.innerHTML = entries.map((entry) => {
       const monthLabel = getMemoMonthLabel(entry.key);
@@ -14254,7 +14283,7 @@ function renderMemos() {
       currentMonth = monthLabel;
       return `
         ${monthHeader}
-        <button class="memo-list-item ${entry.key === selectedMemoKey ? "is-active" : ""}" type="button" data-memo-key="${escapeAttr(entry.key)}">
+        <button class="memo-list-item" type="button" data-memo-key="${escapeAttr(entry.key)}" aria-controls="memoDetail">
           <span>${escapeHtml(formatDate(parseDateKey(entry.key)))}</span>
           <strong><span class="memo-list-title-text">${escapeHtml(entry.title)}</span>${entry.isProjectMemo ? `<em class="memo-project-badge">프로젝트</em>` : ""}</strong>
           <small>${escapeHtml(entry.preview)}</small>
@@ -14268,13 +14297,11 @@ function renderMemos() {
       };
     });
   }
-  const selected = (entries.find((entry) => entry.key === selectedMemoKey) || getMemoEntries().find((entry) => entry.key === selectedMemoKey) || entries[0]);
-  if (isMemoDetailEditingForKey(selected?.key)) {
-    refreshMemoListItem(selected.key);
-    bindMemoDetailActions(selected.key);
-    return;
+  if (wasOpen) {
+    list.scrollTop = memoListScroll;
+    const previous = list.querySelector(`[data-memo-key="${detail.dataset.key}"]`);
+    (previous || searchInput)?.focus({preventScroll:true});
   }
-  renderMemoDetail(selected);
 }
 
 function renderMemoDetail(entry) {
@@ -14336,7 +14363,6 @@ function createProjectMemo() {
   day.memo = current ? `${current}\n\n${template}` : template;
   saveState({ fastSave: true });
   renderMemos();
-  document.querySelector(".memo-app-shell")?.classList.add("is-detail-open");
   window.requestAnimationFrame(() => {
     const textarea = document.querySelector(`#memoDetail textarea[data-memo-detail-field="memo"]`);
     textarea?.focus();
@@ -14345,24 +14371,12 @@ function createProjectMemo() {
   if (typeof showUndoNotice === "function") showUndoNotice("프로젝트 메모 양식을 추가했습니다.");
 }
 
-function refreshMemoListItem(key) {
-  const button = [...document.querySelectorAll("[data-memo-key]")].find((item) => item.dataset.memoKey === key);
-  if (!button) return;
-  const day = ensureDay(key);
-  const title = button.querySelector("strong");
-  const preview = button.querySelector("small");
-  if (title) {
-    const text = `${getMemoTitle(day, key)}\n${day.memo || ""}\n${day.record || ""}\n${day.wins || ""}\n${day.carry || ""}\n${day.lesson || ""}`;
-    title.innerHTML = `<span class="memo-list-title-text">${escapeHtml(getMemoTitle(day, key))}</span>${isProjectMemoText(text) ? `<em class="memo-project-badge">프로젝트</em>` : ""}`;
-  }
-  if (preview) preview.textContent = getMemoPreview(day);
-}
-
 function bindMemoDetailActions(key = selectedMemoKey) {
   const back = el("memoBackButton");
   if (back) {
     back.onclick = () => {
-      document.querySelector(".memo-app-shell")?.classList.remove("is-detail-open");
+      selectedMemoKey = "";
+      renderMemos();
     };
   }
   const open = el("memoOpenDayButton");
@@ -14376,7 +14390,6 @@ function bindMemoDetailActions(key = selectedMemoKey) {
     template.onclick = () => createProjectMemo();
     template.title = template.disabled ? "48시간이 지난 기록은 보존 모드입니다." : "현재 메모에 프로젝트 양식을 삽입합니다.";
   }
-  document.querySelector(".memo-app-shell")?.classList.toggle("is-detail-open", Boolean(key));
 }
 
 function openMemoDay(key = iso(selectedDate)) {
@@ -17265,6 +17278,7 @@ function escapeHtml(value = "") {
 }
 
 function showView(name, { render = true } = {}) {
+  if (name === "memos") selectedMemoKey = "";
   if (name === "sheets") name = "day";
   const previousView = document.querySelector(".view.active")?.id?.replace("view-", "") || "";
   document.body.dataset.activeView = name;
@@ -17640,8 +17654,8 @@ function renderSearch() {
     item.innerHTML = `<strong>${result.label}</strong><small>${escapeAttr(result.text).slice(0, 160)}</small><button type="button">열기</button>`;
     item.querySelector("button").onclick = () => {
       if (result.date) selectedDate = parseDate(result.date);
-      if (result.type === "memos" && result.date) selectedMemoKey = iso(parseDate(result.date));
       showView(result.type);
+      if (result.type === "memos" && result.date) selectedMemoKey = iso(parseDate(result.date));
       renderAll();
     };
     node.appendChild(item);
