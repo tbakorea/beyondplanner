@@ -4673,6 +4673,7 @@ function resetLockTimer() {
 }
 
 function lockPlanner(message = "플래너가 잠겼습니다.") {
+  el("memoShareDialog")?.close();
   el("assistant")?.close();
   isLocked = true;
   deactivatePrivacyBlind(false);
@@ -4699,6 +4700,7 @@ function unlockPlanner(message = "잠금 해제됨") {
 
 function activatePrivacyBlind(message = "플래너 내용이 블라인드 처리되었습니다.") {
   if (isLocked || isSmartphoneDevice()) return;
+  el("memoShareDialog")?.close();
   el("assistant")?.close();
   isPrivacyBlind = true;
   window.clearTimeout(lockTimer);
@@ -14372,6 +14374,11 @@ function createProjectMemo() {
 }
 
 function bindMemoDetailActions(key = selectedMemoKey) {
+  const share = el("memoShareButton");
+  if (share) {
+    share.disabled = !key;
+    share.onclick = () => openMemoShare(key);
+  }
   const back = el("memoBackButton");
   if (back) {
     back.onclick = () => {
@@ -14390,6 +14397,83 @@ function bindMemoDetailActions(key = selectedMemoKey) {
     template.onclick = () => createProjectMemo();
     template.title = template.disabled ? "48시간이 지난 기록은 보존 모드입니다." : "현재 메모에 프로젝트 양식을 삽입합니다.";
   }
+}
+
+function openMemoShare(key) {
+  const dialog = el("memoShareDialog");
+  const owner = getAuthSession()?.email;
+  if (!owner || !key || key !== selectedMemoKey || isLocked || isPrivacyBlind || dialog.open) return;
+  const text = el("memoShareText");
+  const status = el("memoShareStatus");
+  const extras = el("memoShareExtras");
+  const copy = el("memoShareCopy");
+  const send = el("memoShareSend");
+  // Share only the visible editor's text, never planner context or an account URL.
+  const value = name => el("memoDetail").querySelector(`[data-memo-detail-field="${name}"]`)?.value.trim() || "";
+  const heading = [value("memoTitle"), formatDate(parseDateKey(key))].filter(Boolean).join("\n");
+  text.value = [heading, value("memo")].filter(Boolean).join("\n\n");
+  const supported = typeof navigator.share === "function";
+  const hint = supported ? "공유창에서 카카오톡 또는 메시지와 받는 사람을 선택하세요."
+    : "이 브라우저는 공유창을 지원하지 않습니다. 내용을 복사해 카톡이나 문자에 붙여 넣으세요.";
+  const valid = () => dialog.open && !isLocked && !isPrivacyBlind && owner === getAuthSession()?.email && key === selectedMemoKey;
+  function update() {
+    const empty = !text.value.trim() || text.value.trim() === formatDate(parseDateKey(key));
+    send.disabled = empty || !supported;
+    copy.disabled = empty;
+    status.textContent = empty ? "보낼 내용을 입력하거나 아래 기록을 추가하세요." : hint;
+  }
+  text.oninput = update;
+  extras.replaceChildren();
+  for (const [name,label] of [["record","Daily Note"],["wins","완료/성과"],["carry","내일 할 일"],["lesson","개선할 점"]]) {
+    if (!value(name)) continue;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "+ " + label;
+    button.onclick = () => {
+      if (!valid()) return dialog.close();
+      text.value = [text.value.trim(), label + "\n" + value(name)].filter(Boolean).join("\n\n");
+      text.scrollTop = text.scrollHeight;
+      button.remove();
+      update();
+    };
+    extras.append(button);
+  }
+  copy.onclick = async () => {
+    if (!valid()) return dialog.close();
+    try {
+      await navigator.clipboard.writeText(text.value);
+      if (valid()) status.textContent = "복사했습니다. 카톡이나 문자에 붙여 넣으세요.";
+    } catch {
+      if (!valid()) return;
+      text.focus();
+      text.select();
+      status.textContent = "선택한 내용을 직접 복사하세요.";
+    }
+  };
+  send.onclick = async () => {
+    if (!valid()) return dialog.close();
+    try {
+      await navigator.share({text:text.value});
+      if (valid()) dialog.close();
+    } catch (error) {
+      if (valid()) status.textContent = error?.name === "AbortError" ? "공유를 취소했습니다."
+        : "공유창을 열지 못했습니다. 내용을 복사해 붙여 넣으세요.";
+    }
+  };
+  const close = () => dialog.close();
+  const onStorage = event => { if (!event.key || event.key === AUTH_SESSION_KEY) close(); };
+  el("memoShareClose").onclick = close;
+  window.addEventListener("pagehide", close);
+  window.addEventListener("storage", onStorage);
+  dialog.onclose = () => {
+    window.removeEventListener("pagehide", close);
+    window.removeEventListener("storage", onStorage);
+    text.value = "";
+    extras.replaceChildren();
+    copy.onclick = send.onclick = text.oninput = null;
+  };
+  update();
+  dialog.showModal();
 }
 
 function openMemoDay(key = iso(selectedDate)) {

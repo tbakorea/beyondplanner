@@ -21572,6 +21572,36 @@ body.classic-mode.day-view-active .day-memo-panel::before {
 #view-memos textarea[data-memo-detail-field="memo"]:placeholder-shown { height:100px; }
 #view-memos .memo-detail-sticky button { min-height:40px; }
 #view-memos .memo-back-button { color:white; background:#195841; }
+#view-memos #memoShareButton { display:inline-flex; align-items:center; gap:5px; }
+#view-memos #memoBackButton { background:#edf3ef; color:#195841; }
+#view-memos #memoOpenDayButton { background:white; color:#195841; }
+#memoShareDialog {
+  box-sizing:border-box; width:min(94vw,490px); max-width:94vw; max-height:90dvh;
+  margin:auto; padding:18px; overflow:auto; overscroll-behavior:contain;
+  border:0; border-radius:20px; color:#1d2621; background:white;
+}
+#memoShareDialog::backdrop { background:rgba(16,40,32,.40); }
+#memoShareDialog .memo-share-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; }
+#memoShareDialog h2 { margin:0; font-size:20px; }
+#memoShareDialog p { font-size:13px; color:#52635b; line-height:1.5; margin:10px 0; }
+#memoShareDialog textarea {
+  display:block; width:100%; height:clamp(110px,34dvh,320px); padding:14px; box-sizing:border-box;
+  border:1px solid #d5ded9; border-radius:12px; background:#f6f8f7; color:#1d2621;
+  font-family:inherit; font-weight:400; font-size:16px; line-height:1.55; resize:vertical;
+}
+#memoShareDialog button {
+  background:#eef3ef; color:#195841; border:0; border-radius:12px; min-height:44px;
+  padding:0 14px; font-size:14px; font-weight:650; cursor:pointer;
+}
+#memoShareDialog #memoShareExtras { justify-content:flex-start; margin-top:8px; }
+#memoShareDialog #memoShareExtras button { padding:0 9px; min-height:36px; font-size:12px; }
+#memoShareDialog #memoShareSend { flex:1; background:#195841; color:white; }
+#memoShareDialog button:disabled { opacity:.45; cursor:default; }
+@media (max-width:380px) {
+  #view-memos .memo-detail-actions { gap:4px; }
+  #view-memos .memo-detail-sticky button { padding-inline:6px; }
+  #view-memos #memoShareButton svg { display:none; }
+}
 @media(max-width:760px) {
   #view-memos .memo-app-shell { height:max(250px,calc(100dvh - var(--app-header-height) - 150px - env(safe-area-inset-bottom))); }
   #view-memos .memo-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; padding-inline:7px; }

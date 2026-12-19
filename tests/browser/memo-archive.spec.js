@@ -50,3 +50,53 @@ test('memo grid opens one editor and returns to the filtered scroll position', a
   await list.getByText('검색 지우기').click();
   await expect(cards).toHaveCount(48);
 });
+
+test('memo sharing previews only selected text and never sends on cancel or fallback', async ({page,request},info)=>{
+  await request.post('/qa/reset');
+  await page.addInitScript(()=>{
+    localStorage.setItem('beyondWorkAuthSession.v1',JSON.stringify({
+      email:'qa@example.test',provider:'supabase',accessToken:'fixture',tier:'ceo',expiresAt:4102444800
+    }));
+    window.copies=[];
+    window.shares=[];
+    Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>window.copies.push(text)}});
+    Object.defineProperty(navigator,'share',{configurable:true,value:async data=>{
+      if (!window.allowShare) throw new DOMException('cancel','AbortError');
+      window.shares.push(data);
+    }});
+  });
+  await page.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
+  await page.goto('/dashboard/index.html');
+  await expect(page.locator('#bootScreen')).toHaveCount(0);
+  await page.evaluate(()=>{
+    Object.assign(ensureDay(iso(todayInPlanner())),{
+      memoTitle:'현장 미팅',memo:'금요일 오후 두 시에 현장에서 만나요.',record:'자료 준비',wins:'개인 기록'
+    });
+    showView('memos');
+  });
+  await page.locator('#memoList [data-memo-key]').first().click();
+  const open=page.locator('#memoShareButton'), draft=page.locator('#memoShareText');
+  const send=page.locator('#memoShareSend');
+  await open.click();
+  await expect(draft).toHaveValue(/^현장 미팅\n.*\n\n금요일 오후 두 시에 현장에서 만나요\.$/);
+  await expect(send).toBeInViewport({ratio:0.99});
+  await page.screenshot({path:info.outputPath('memo-share.png')});
+  await page.getByRole('button',{name:'+ Daily Note'}).click();
+  await expect(draft).toHaveValue(/자료 준비$/);
+  await draft.fill('금요일 두 시에 만나요.');
+  await send.click();
+  await expect(page.locator('#memoShareStatus')).toContainText('취소');
+  expect(await page.evaluate(()=>[window.shares,window.copies])).toEqual([[],[]]);
+  await page.evaluate(()=>{window.allowShare=true;});
+  await send.click();
+  await expect(draft).toBeHidden();
+  expect(await page.evaluate(()=>window.shares)).toEqual([{text:'금요일 두 시에 만나요.'}]);
+  await page.evaluate(()=>Object.defineProperty(navigator,'share',{value:undefined}));
+  await open.click();
+  await expect(send).toBeDisabled();
+  await expect(draft).toHaveValue(/금요일 오후 두 시에 현장에서 만나요\.$/);
+  await page.locator('#memoShareCopy').click();
+  expect(await page.evaluate(()=>window.copies)).toEqual([await draft.inputValue()]);
+  await page.locator('#memoShareClose').click();
+  await expect(page.locator('#memoDetail [data-memo-detail-field="wins"]')).toHaveValue('개인 기록');
+});
