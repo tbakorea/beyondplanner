@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="./styles.css?v=20261219h" />
     <link rel="stylesheet" href="./styles/clean-surfaces.css?v=20261213a" media="screen" />
     <link rel="stylesheet" href="./styles/assistant.css?v=20261219d" media="screen" />
+    <link rel="stylesheet" href="./styles/more-menu.css?v=20261219a" media="screen" />
   </head>
   <body id="planner-app">
     <div class="boot-screen boot-brand-launch" id="bootScreen">
@@ -77,7 +78,9 @@
               <div class="top-more-panel">
                 <div class="top-more-heading">
                   <strong>전체 메뉴</strong>
-                  <small>필요한 기능만 간결하게 모았습니다.</small>
+                  <button type="button" id="closeMoreMenu" aria-label="메뉴 닫기">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                  </button>
                 </div>
                 <div class="top-menu-section top-menu-nav" aria-label="보조 섹션">
                   <button type="button" data-top-view="search">검색/질문</button>
@@ -1114,7 +1117,7 @@
         <button id="memoShareSend" type="button">카톡·문자 공유</button>
       </div>
     </dialog>
-    <script src="./app.js?v=20261219h" onerror="showStartupRetry()"></script>
+    <script src="./app.js?v=20261219i" onerror="showStartupRetry()"></script>
     <script src="./features/assistant.js?v=20261219d" defer></script>
   </body>
 </html>

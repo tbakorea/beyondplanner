@@ -6128,7 +6128,14 @@ function setupTopViews() {
   if (moreMenu && moreMenu.dataset.navigationBound !== "true") {
     moreMenu.dataset.navigationBound = "true";
     const summary = moreMenu.querySelector("summary");
+    const panel = moreMenu.querySelector(".top-more-panel");
+    const dismiss = () => {
+      moreMenu.open = false;
+      summary.focus({ preventScroll: true });
+    };
+    el("closeMoreMenu").addEventListener("click", dismiss);
     const syncExpandedState = () => {
+      if (moreMenu.open) panel.scrollTop = 0;
       summary?.setAttribute("aria-expanded", String(moreMenu.open));
       if (!moreMenu.open) moreMenu.querySelector("[data-menu-tools]")?.removeAttribute("open");
     };
@@ -6138,8 +6145,7 @@ function setupTopViews() {
     });
     document.addEventListener("keydown", (event) => {
       if (event.key !== "Escape" || !moreMenu.open) return;
-      moreMenu.removeAttribute("open");
-      summary?.focus();
+      dismiss();
     });
     syncExpandedState();
   }
@@ -7334,10 +7340,7 @@ function applyLanguagePreference() {
   setText(".top-more-heading strong", language === "ko" ? "전체 메뉴" : "All features");
   setText("[data-menu-tools] > summary", language === "ko" ? "관리 · 보안" : "Manage & security");
   setText("#settingsDataTools > summary", language === "ko" ? "자료 관리" : "Manage records");
-  setText(
-    ".top-more-heading small",
-    language === "ko" ? "필요한 기능만 간결하게 모았습니다." : "Everything else, kept intentionally simple.",
-  );
+  setAttr("#closeMoreMenu", "aria-label", language === "ko" ? "메뉴 닫기" : "Close menu");
   applySettingsLanguagePreference(language);
   normalizePrimaryNavigationLabels(language);
 }

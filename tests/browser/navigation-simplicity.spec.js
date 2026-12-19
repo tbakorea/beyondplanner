@@ -76,7 +76,19 @@ test('More and Settings reveal management controls without losing feature entry 
   await summary.click();
   await expect(page.locator('#accountNewPassword')).toBeHidden();
   await expect(page.locator('.top-menu-nav [data-top-view="memos"]')).toHaveCount(0);
-  await page.screenshot({path:info.outputPath('more-simple.png')});
+  await page.screenshot({path:info.outputPath('more-simple.png'),animations:'disabled'});
+  const shortcuts=await more.locator('.top-menu-nav button:visible:not([data-top-view="search"])').evaluateAll(
+    items=>items.map(item=>item.getBoundingClientRect().top)
+  );
+  expect(new Set(shortcuts).size).toBe(1);
+  await expect(more.locator('[data-top-view="notes"]')).toHaveAccessibleName('Money');
+  for(const button of await more.locator('.top-menu-nav button:visible').all()){
+    expect((await button.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  }
+  await more.locator('#closeMoreMenu').click();
+  await expect(summary).toBeFocused();
+  await expect(more).not.toHaveAttribute('open','');
+  await summary.click();
   await more.locator('[data-menu-tools] > summary').click();
   for(const id of ['saveNowButton','topPrintButton','topExportButton','topImportButton','lockNowButton','logoutButton']){
     await expect(page.locator('#'+id)).toBeVisible();
