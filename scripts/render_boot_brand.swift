@@ -12,18 +12,19 @@ let frameRate: Int32 = 60
 let duration = 3.2
 let outputDirectory = URL(fileURLWithPath: CommandLine.arguments.dropFirst().first ?? "dashboard/assets/boot", isDirectory: true)
 try FileManager.default.createDirectory(at: outputDirectory, withIntermediateDirectories: true)
-let movieURL = outputDirectory.appendingPathComponent("beyond-planner-intro-v7.mp4")
-let posterURL = outputDirectory.appendingPathComponent("beyond-planner-intro-v7.jpg")
+let movieURL = outputDirectory.appendingPathComponent("beyond-planner-intro-v8.mp4")
+let posterURL = outputDirectory.appendingPathComponent("beyond-planner-intro-v8.jpg")
 if FileManager.default.fileExists(atPath: movieURL.path) {
     try FileManager.default.removeItem(at: movieURL)
 }
 
-let forest = CGColor(red: 0.055, green: 0.13, blue: 0.105, alpha: 1)
-let gold = CGColor(red: 0.86, green: 0.73, blue: 0.46, alpha: 1)
-let handRed = CGColor(red: 0.96, green: 0.16, blue: 0.20, alpha: 1)
+// A black matte is composited over the CSS forest with screen blending.
+let forest = CGColor(gray: 0, alpha: 1)
+let gold = CGColor(red: 0.91, green: 0.73, blue: 0.43, alpha: 1)
+let handRed = CGColor(red: 1, green: 0.32, blue: 0.22, alpha: 1)
 let paper = CGColor(red: 0.97, green: 0.96, blue: 0.91, alpha: 1)
-let displayFont = CTFontCreateUIFontForLanguage(.emphasizedSystem, 136, nil)!
-let detailFont = CTFontCreateUIFontForLanguage(.system, 108, nil)!
+let displayFont = CTFontCreateWithName("HelveticaNeue-Medium" as CFString, 162, nil)
+let detailFont = CTFontCreateWithName("HelveticaNeue" as CFString, 47, nil)
 
 func textLine(_ text: String, font: CTFont, tracking: CGFloat = 0, color: CGColor = forest) -> CTLine {
     let attributes: [NSAttributedString.Key: Any] = [
@@ -48,7 +49,7 @@ func blend(_ from: CGColor, into to: CGColor, progress: Double) -> CGColor {
 
 func drawHand(in context: CGContext, center: CGPoint, angle: Double, length: CGFloat, color: CGColor) {
     context.setStrokeColor(color)
-    context.setLineWidth(26)
+    context.setLineWidth(18)
     context.setLineCap(.round)
     context.move(to: center)
     context.addLine(to: CGPoint(x: center.x + cos(angle) * length, y: center.y + sin(angle) * length))
@@ -59,45 +60,33 @@ func drawBrand(in context: CGContext, time: Double) {
     let canvas = CGRect(x: 0, y: 0, width: width, height: height)
     context.setFillColor(forest)
     context.fill(canvas)
-    let phase = time / duration
-    let colors = [CGColor(red: 0.12, green: 0.25, blue: 0.19, alpha: 1), forest] as CFArray
-    let gradient = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: colors, locations: [0, 1])!
-    context.drawRadialGradient(gradient, startCenter: CGPoint(x: 640, y: 380), startRadius: 0,
-                               endCenter: CGPoint(x: 640, y: 380), endRadius: 650, options: [.drawsAfterEndLocation])
+    let center = CGPoint(x: 640, y: 526)
+    let sweep = ease(0, 2.36, time)
+    let check = ease(2.15, 2.96, time)
+    context.setStrokeColor(paper)
+    context.setLineWidth(10)
+    context.setLineCap(.round)
+    context.addArc(center: center, radius: 112, startAngle: .pi * 0.42,
+                   endAngle: .pi * 2.07, clockwise: false)
+    context.strokePath()
 
-    context.saveGState()
-    // Both angles decrease in this y-up canvas: one calm clockwise sweep,
-    // followed by a small clockwise settle and the final red-check transition.
-    // The app still exits immediately when data is ready.
-    let camera = 1 + 0.018 * pow(sin(phase * .pi), 2)
-    context.translateBy(x: 640, y: 360)
-    context.scaleBy(x: camera, y: camera)
-    context.translateBy(x: -640, y: -360)
-    let progress = max(0, min(1, time / 2.45))
-    let sweep = progress - 0.075 * sin(progress * 2 * .pi)
-    let check = ease(2.45, 3.05, time)
-    let pivot = CGPoint(x: 640 - 30 * check, y: 505 - 60 * check)
-    let longAngle = .pi / 3 - sweep * 2 * .pi - check * .pi / 12
-    let shortAngle = -.pi / 4 - sweep * 11 * .pi / 12 - check * .pi / 12
-    drawHand(in: context, center: pivot, angle: shortAngle, length: 95,
+    // The minute hand clears the opening in the dial as it lands.
+    let pivot = CGPoint(x: 640 - 13 * check, y: 526 - 26 * check)
+    let minute = Double.pi * (0.23 - 2 * sweep + 0.02 * check)
+    let hour = Double.pi * (0.88 - sweep / 6 + 0.037 * check)
+    drawHand(in: context, center: pivot, angle: hour, length: 55,
              color: blend(paper, into: handRed, progress: check))
-    drawHand(in: context, center: pivot, angle: longAngle, length: 165,
+    drawHand(in: context, center: pivot, angle: minute, length: 84 + 85 * check,
              color: blend(gold, into: handRed, progress: check))
 
-    let title = textLine("BEYOND", font: displayFont, tracking: 5, color: paper)
-    let titleWidth = CTLineGetTypographicBounds(title, nil, nil, nil)
-    context.textPosition = CGPoint(x: (Double(width) - titleWidth) / 2 + 2.5, y: 215)
-    CTLineDraw(title, context)
-
-    // PLANNER is a legible part of the wordmark, not a tiny spaced caption.
-    let subtitleTracking: CGFloat = 7
-    let subtitle = textLine("PLANNER", font: detailFont, tracking: subtitleTracking, color: paper)
-    let subtitleWidth = CTLineGetTypographicBounds(subtitle, nil, nil, nil)
-    context.textPosition = CGPoint(x: (Double(width) - subtitleWidth) / 2 + subtitleTracking / 2, y: 92)
-    CTLineDraw(subtitle, context)
-    context.setAlpha(1)
-
-    context.restoreGState()
+    func centered(_ label: String, _ font: CTFont, _ tracking: CGFloat, _ baseline: CGFloat) {
+        let line = textLine(label, font: font, tracking: tracking, color: paper)
+        let bounds = CTLineGetBoundsWithOptions(line, .useGlyphPathBounds)
+        context.textPosition = CGPoint(x: 640 - bounds.midX, y: baseline)
+        CTLineDraw(line, context)
+    }
+    centered("Beyond", displayFont, -5, 222)
+    centered("PLANNER", detailFont, 23, 89)
 }
 
 let writer = try AVAssetWriter(outputURL: movieURL, fileType: .mp4)
@@ -112,7 +101,7 @@ let settings: [String: Any] = [
         AVVideoYCbCrMatrixKey: AVVideoYCbCrMatrix_ITU_R_709_2,
     ],
     AVVideoCompressionPropertiesKey: [
-        AVVideoAverageBitRateKey: 760_000,
+        AVVideoAverageBitRateKey: 1_600_000,
         AVVideoProfileLevelKey: AVVideoProfileLevelH264BaselineAutoLevel,
         AVVideoExpectedSourceFrameRateKey: frameRate,
         AVVideoMaxKeyFrameIntervalKey: frameRate,

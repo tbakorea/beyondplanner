@@ -25063,12 +25063,14 @@ body.day-view-active #dailyDateSwipeZone.is-current-day {
 .boot-screen.boot-brand-launch {
   z-index: 4000;
   padding: max(18px, env(safe-area-inset-top)) 18px max(18px, env(safe-area-inset-bottom)) !important;
-  background: #0e211b !important;
+  background: #102c26 !important;
+  isolation: isolate;
 }
 
 .boot-brand-stage {
   position: relative;
-  width: min(1120px, 100%);
+  width: min(100%, clamp(410px, 56vw, 620px), 110dvh);
+  margin-bottom: 5dvh;
 }
 
 .boot-brand-visual {
@@ -25077,7 +25079,8 @@ body.day-view-active #dailyDateSwipeZone.is-current-day {
   margin-inline: auto;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: #0e211b;
+  background: #000;
+  mix-blend-mode: screen;
 }
 
 .boot-brand-poster,
@@ -25088,12 +25091,11 @@ body.day-view-active #dailyDateSwipeZone.is-current-day {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  mask-image: radial-gradient(ellipse farthest-side at center, #000 85%, transparent 100%);
 }
 
 .boot-readiness {
   position: absolute;
-  top: calc(100% - 12px);
+  top: calc(100% + 16px);
   left: 50%;
   display: grid;
   justify-items: center;
@@ -25135,6 +25137,8 @@ body.day-view-active #dailyDateSwipeZone.is-current-day {
 
 @media (max-height: 480px) {
   .boot-brand-visual { width: min(100%, 82dvh); }
+  .boot-brand-launch.is-load-failed .boot-brand-stage { margin-bottom: 90px; }
+  .boot-brand-launch.is-load-failed .boot-brand-visual { width: min(100%, 60dvh); }
 }
 
 @media (prefers-reduced-motion: reduce) {
