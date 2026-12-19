@@ -69,7 +69,7 @@ body::before {
     linear-gradient(180deg, rgba(251, 248, 240, 0.98), rgba(247, 245, 239, 0.94)),
     var(--paper);
   color: var(--forest);
-  transition: opacity 260ms ease, visibility 260ms ease;
+  transition: opacity 100ms ease, visibility 100ms ease;
 }
 
 .boot-screen.is-hidden {
@@ -25435,4 +25435,115 @@ body:is(.classic-mode, .ceo-mode) #onboardingPanel .onboarding-actions button {
   body.ceo-mode #view-day #dailyCompletion {
     font-size: min(var(--daily-score-font, 24px), 24px) !important;
   }
+}
+
+/* Calendar navigation and seven-day agenda */
+#view-week .week-heading, .year-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+#view-week .week-heading .eyebrow { display: none; }
+#view-week #weekCalendarToggle {
+  justify-content: center;
+  min-height: 44px !important;
+  touch-action: pan-y;
+}
+#view-week #weekTitle, #yearLabel {
+  font-size: clamp(14px, 4vw, 19px) !important;
+  font-weight: 740;
+  letter-spacing: -.035em !important;
+  color: #1f3a31;
+  margin: 0;
+}
+#view-week .week-heading [data-section-ai] { margin-left: auto; }
+.year-controls { margin-bottom: 12px; }
+#yearLabel { min-width: 6ch; text-align: center; }
+#planner-app :is(#weekPrev, #weekNext, .year-controls button) {
+  flex: 0 0 auto;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 13px;
+  background: #edf4f0;
+  color: #195841;
+  box-shadow: none;
+  font: 500 27px/1 system-ui;
+  touch-action: manipulation;
+}
+#planner-app .year-controls #yearCurrent {
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 650;
+  padding-inline: 14px;
+}
+#weekDays .week-day {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 8px;
+  min-width: 0;
+  text-align: left;
+  color: #1d1d1f;
+  font-variant-numeric: tabular-nums;
+  box-shadow: none;
+}
+#weekDays time {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #536960;
+}
+#weekDays time strong { margin: 0; color: inherit; font-size: 19px; }
+#weekDays :is(.week-day:first-child, .has-holiday) time { color: #ad4b42; }
+#weekDays .week-day:last-child:not(.has-holiday) time { color: #406990; }
+#weekDays .week-day[aria-current] { background: #edf5f0 !important; }
+#weekDays .week-day[aria-current] time { color: #195841; font-weight: 750; }
+#weekDays .agenda-items { display: grid; min-width: 0; gap: 3px; }
+.agenda-line { display: flex; min-width: 0; align-items: baseline; gap: 7px; font: 500 14px/1.35 system-ui; }
+.agenda-line b { color: #195841; font-size: 12px; font-weight: 650; }
+.agenda-line span { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.agenda-count { font-size: 12px; color: #44675a; font-weight: 650; }
+.agenda-empty { color: #a2aba7; }
+@media (max-width: 900px) {
+  #view-week .week-title { padding: 0 !important; border: none !important; background: transparent !important; }
+  #view-week .week-heading { gap: 3px !important; }
+  #view-week .week-layout > article:first-child {
+    padding: 0 !important;
+    background: white !important;
+    border-radius: 16px !important;
+    overflow: hidden;
+  }
+  #weekDays { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+  #weekDays button.week-day {
+    display: grid;
+    grid-template-columns: 49px minmax(0, 1fr) auto;
+    align-items: center;
+    width: 100%;
+    min-height: 48px;
+    height: clamp(48px, calc((100dvh - 266px - env(safe-area-inset-bottom)) / 7), 84px);
+    border-radius: 0;
+    border: none;
+    border-bottom: 1px solid #e9eeeb;
+    background: white;
+    padding: 0 12px 0 6px;
+    gap: 10px;
+  }
+  #weekDays button:last-child { border-bottom: 0; }
+  #weekDays time { flex-direction: column; gap: 1px; line-height: 1.1; font-size: 12px; }
+  #weekDays time strong { font-size: 20px; }
+  #weekDays .week-day[aria-current] time {
+    background: #195841;
+    color: white;
+    padding: 4px;
+    border-radius: 12px;
+  }
+  #weekDays .agenda-items { gap: 2px; }
+  #weekDays .agenda-line { font-size: 15px; letter-spacing: -.02em; }
+  #weekDays .agenda-line b { min-width: 36px; }
+  #weekDays .agenda-count { background: #f1f5f3; padding: 4px 6px; border-radius: 9px; }
 }

@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#ffffff" />
     <title>Beyond Work</title>
-    <link rel="stylesheet" href="./styles.css?v=20261219h" />
+    <link rel="preload" href="./app.js?v=20261219j" as="script" />
+    <link rel="stylesheet" href="./styles.css?v=20261219j" />
     <link rel="stylesheet" href="./styles/clean-surfaces.css?v=20261213a" media="screen" />
     <link rel="stylesheet" href="./styles/assistant.css?v=20261219d" media="screen" />
     <link rel="stylesheet" href="./styles/more-menu.css?v=20261219a" media="screen" />
@@ -515,7 +516,12 @@
           </div>
           <div class="year-layout">
             <article class="panel span-12">
-              <h3>Year Calendar</h3>
+              <div class="year-controls">
+                <button id="yearPrev" type="button" aria-label="이전 연도">‹</button>
+                <strong id="yearLabel" aria-live="polite"></strong>
+                <button id="yearNext" type="button" aria-label="다음 연도">›</button>
+                <button id="yearCurrent" type="button">올해</button>
+              </div>
               <div class="year-grid" id="yearGrid"></div>
             </article>
             <article class="panel span-6">
@@ -573,10 +579,12 @@
           <div class="page-title week-title">
             <div class="week-heading">
               <p class="eyebrow">Weekly Schedule</p>
+              <button id="weekPrev" type="button" aria-label="이전 주">‹</button>
               <button class="week-date-button" id="weekCalendarToggle" type="button" aria-haspopup="dialog" aria-expanded="false" title="달력에서 주간 선택">
                 <span id="weekTitle">Week Plan</span>
                 <span class="daily-date-calendar-mark" aria-hidden="true">▦</span>
               </button>
+              <button id="weekNext" type="button" aria-label="다음 주">›</button>
               <button class="mini-action section-ai-button" type="button" data-section-ai="week">AI</button>
               <section class="daily-calendar-popover week-calendar-popover" id="weekCalendarPopover" role="dialog" aria-label="Choose Week Plan" hidden>
                 <div class="daily-calendar-toolbar">
@@ -593,7 +601,6 @@
           </div>
           <div class="week-layout">
             <article class="panel span-12">
-              <h3>Week View</h3>
               <div class="week-days" id="weekDays"></div>
             </article>
             <article class="panel span-12 weekly-diagnosis-panel" id="weeklyDiagnosisPanel" aria-label="주간 실행 진단"></article>
@@ -1117,7 +1124,7 @@
         <button id="memoShareSend" type="button">카톡·문자 공유</button>
       </div>
     </dialog>
-    <script src="./app.js?v=20261219i" onerror="showStartupRetry()"></script>
+    <script src="./app.js?v=20261219j" onerror="showStartupRetry()"></script>
     <script src="./features/assistant.js?v=20261219d" defer></script>
   </body>
 </html>

@@ -12,6 +12,56 @@ async function open(context,page,info){
 }
 test.beforeEach(async({request})=>{await request.post('/qa/reset');});
 
+test('Calendar navigation keeps seven days, rapid taps and year boundaries in sync',async({context,page},info)=>{
+  await open(context,page,info);
+  await page.evaluate(()=>{
+    selectedDate=new Date(2026,8,27);
+    for(let i=0;i<7;i++){
+      const day=ensureDay(iso(new Date(2026,8,27+i)));
+      day.appointments['10:00']=['가족 산책','주간 회의','현장 방문','도면 검토','협력사 미팅','프로젝트 리뷰','독서'][i];
+    }
+    ensureDay('2026-09-28').appointments['14:00']='오후 회의';
+    ensureDay('2026-09-28').appointments['15:00']='운동';
+  });
+  const weekTab=page.locator('[data-top-view=week]:visible,.tab[data-view=week]:visible').first();
+  await weekTab.click();
+  const days=page.locator('#weekDays .week-day');
+  await expect(days).toHaveCount(7);
+  await expect(days.locator('strong')).toHaveText(['27','28','29','30','1','2','3']);
+  await expect(days.nth(1).locator('.agenda-count')).toBeVisible();
+  await expect(days.first()).toContainText('가족 산책');
+  await page.screenshot({path:info.outputPath('week.png'),animations:'disabled'});
+  await page.locator('#weekDays').dispatchEvent('wheel',{deltaY:100});
+  await expect(days.first()).toHaveAttribute('data-date','2026-09-27');
+  if(page.viewportSize().width<640){
+    await expect(days.last()).toBeInViewport({ratio:1});
+    const last=await days.last().boundingBox();
+    expect(last.y+last.height).toBeLessThan((await weekTab.boundingBox()).y);
+  }
+  await page.locator('#weekNext').click();
+  await expect(days.first()).toHaveAttribute('data-date','2026-10-04');
+  await page.locator('#weekPrev').click();
+  await days.nth(2).click();
+  await expect(page.locator('#view-day')).toBeVisible();
+  await page.evaluate(()=>{for(let i=0;i<3;i++)document.getElementById('dailyNextDay').click()});
+  expect(await page.evaluate(()=>iso(selectedDate))).toBe('2026-10-02');
+  await page.locator('[data-top-view=month]:visible,.tab[data-view=month]:visible').first().click();
+  await page.evaluate(()=>{for(let i=0;i<3;i++)document.getElementById('monthNextButton').click()});
+  await expect(page.locator('#monthTitle')).toContainText('2027. 01.');
+  await page.locator('#monthCalendar').dispatchEvent('wheel',{deltaY:100});
+  await expect(page.locator('#monthTitle')).toContainText('2027. 01.');
+  await page.locator('.manage-menu-button').click();
+  await page.locator('.top-menu-nav [data-top-view=year]').click();
+  await page.locator('#yearNext').click();
+  await expect(page.locator('#yearLabel')).toContainText('2028');
+  await expect(page.locator('#yearGrid .mini-month').nth(1).locator('.mini-day-number')).toHaveCount(29);
+  await page.screenshot({path:info.outputPath('year.png'),animations:'disabled'});
+  await page.locator('#yearPrev').click();
+  await expect(page.locator('#yearLabel')).toContainText('2027');
+  await page.locator('#yearCurrent').click();
+  await expect(page.locator('#yearLabel')).toContainText(await page.evaluate(()=>String(todayInPlanner().getFullYear())));
+});
+
 test('an existing workday opens compact while planning, daily scoring and explicit choices survive reload',async({context,page,request},info)=>{
   await open(context,page,info);
   const guide=page.locator('#onboardingPanel');

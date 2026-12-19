@@ -576,7 +576,6 @@ let onboardingDefaultCollapsed = null;
 const installationId = getInstallationId();
 const dayPanelOrder = ["week", "main", "memo"];
 let currentDayPanel = "main";
-let dateSlideTimer = 0;
 let dailyHeaderFitFrame = 0;
 let classicViewportFitFrame = 0;
 let dailyCalendarMonth = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
@@ -4284,8 +4283,13 @@ function setupSelectors() {
   el("weekCalendarPrevYear").onclick = () => shiftWeekCalendarYear(-1);
   el("weekCalendarNextYear").onclick = () => shiftWeekCalendarYear(1);
   el("weekCalendarClose").onclick = () => closeWeekCalendar(true);
-  el("monthPrevButton").onclick = () => shiftMonthWithAnimation(-1);
-  el("monthNextButton").onclick = () => shiftMonthWithAnimation(1);
+  el("monthPrevButton").onclick = () => shiftMonth(-1);
+  el("monthNextButton").onclick = () => shiftMonth(1);
+  el("weekPrev").onclick = () => shiftWeek(-1);
+  el("weekNext").onclick = () => shiftWeek(1);
+  el("yearPrev").onclick = () => moveToYear(selectedDate.getFullYear() - 1);
+  el("yearNext").onclick = () => moveToYear(selectedDate.getFullYear() + 1);
+  el("yearCurrent").onclick = () => moveToYear(todayInPlanner().getFullYear());
   el("monthPickerToggle").onclick = () => toggleMonthPicker();
   el("dailyTodayButton").onclick = () => {
     closeDailyCalendar();
@@ -4484,14 +4488,12 @@ function setupSelectors() {
   setupTopViews();
   setupDailyDateSwipe();
   setupWeekDateSwipe();
-  setupWeekBodySwipe();
   setupMonthDateSwipe();
   setupCalendarMonthSwipe();
   setupDailyPageSwipe();
   setupDaySwipePager();
   setupMobileDayFocus();
   setupWheelDayNavigation();
-  setupMonthCalendarWheel();
   setupFinanceMonthSwipe();
   setupSheetPageSwipe();
   setupAutoLock();
@@ -4892,19 +4894,11 @@ function base64UrlToBuffer(value) {
   return bytes;
 }
 
-function shiftDay(delta, animate = true) {
+function shiftDay(delta) {
   closeDailyCalendar();
   const next = new Date(selectedDate);
   next.setDate(next.getDate() + delta);
-  currentDayPanel = "main";
-  daySwipeKey = "";
-  if (animate) {
-    animateDateTitle(delta, next);
-    return;
-  }
-  selectedDate = next;
-  if (!showCachedTodaySlice(next)) renderAll();
-  void hydrateTodaySlice(next);
+  displayDailyDate(next);
 }
 
 function toggleDailyCalendar() {
@@ -4973,7 +4967,7 @@ function selectDailyCalendarDate(date) {
     renderAll();
     return;
   }
-  animateDateTitle(delta, date);
+  displayDailyDate(date);
 }
 
 function openDailyPageForDate(date) {
@@ -5298,40 +5292,9 @@ function shiftWeek(delta) {
 }
 
 function shiftMonth(delta) {
-  const next = new Date(selectedDate);
-  next.setMonth(next.getMonth() + delta, 1);
-  selectedDate = next;
-  renderAll();
-}
-
-function shiftMonthWithAnimation(delta) {
-  const next = new Date(selectedDate);
-  next.setMonth(next.getMonth() + delta, 1);
   closeMonthPicker();
-  animateMonthTurn(delta, () => {
-    selectedDate = next;
-    renderAll();
-  });
-}
-
-function animateMonthTurn(delta, update) {
-  const title = el("monthTitle");
-  const calendar = el("monthCalendar");
-  const direction = delta > 0 ? "next" : "prev";
-  [title, calendar].forEach((node) => node?.classList.remove("slide-out-next", "slide-out-prev", "slide-in-next", "slide-in-prev"));
-  title?.classList.add(`slide-out-${direction}`);
-  calendar?.classList.add(`slide-out-${direction}`);
-  window.setTimeout(() => {
-    update();
-    const refreshedTitle = el("monthTitle");
-    const refreshedCalendar = el("monthCalendar");
-    refreshedTitle?.classList.add(`slide-in-${direction}`);
-    refreshedCalendar?.classList.add(`slide-in-${direction}`);
-    window.setTimeout(() => {
-      refreshedTitle?.classList.remove(`slide-in-${direction}`);
-      refreshedCalendar?.classList.remove(`slide-in-${direction}`);
-    }, 240);
-  }, 140);
+  selectedDate = new Date(selectedDate.getFullYear(), selectedDate.getMonth() + delta, 1);
+  renderAll();
 }
 
 function toggleMonthPicker() {
@@ -5381,12 +5344,16 @@ function renderMonthPicker() {
   });
 }
 
-function shiftMonthYear(delta) {
-  if (!Number.isFinite(delta) || !delta) return;
-  const next = new Date(selectedDate);
-  next.setFullYear(selectedDate.getFullYear() + delta);
-  selectedDate = next;
+function moveToYear(year) {
+  const month = selectedDate.getMonth();
+  const lastDay = new Date(year, month + 1, 0).getDate();
+  selectedDate = new Date(year, month, Math.min(selectedDate.getDate(), lastDay));
   renderAll();
+}
+
+function shiftMonthYear(delta) {
+  if (!Number.isInteger(delta) || !delta) return;
+  moveToYear(selectedDate.getFullYear() + delta);
   renderMonthPicker();
 }
 
@@ -5397,13 +5364,7 @@ function selectMonth(monthIndex) {
     closeMonthPicker(true);
     return;
   }
-  const next = new Date(selectedDate);
-  next.setMonth(monthIndex, 1);
-  closeMonthPicker();
-  animateMonthTurn(monthIndex > current ? 1 : -1, () => {
-    selectedDate = next;
-    renderAll();
-  });
+  shiftMonth(monthIndex - current);
 }
 
 function setupMonthDateSwipe() {
@@ -5424,7 +5385,7 @@ function setupMonthDateSwipe() {
       if (Math.abs(dx) < 54 || Math.abs(dx) < Math.abs(dy) * 1.18) return;
       event.preventDefault();
       monthCalendarSwipeSuppressClick = true;
-      shiftMonthWithAnimation(dx < 0 ? 1 : -1);
+      shiftMonth(dx < 0 ? 1 : -1);
       window.setTimeout(() => {
         monthCalendarSwipeSuppressClick = false;
       }, 260);
@@ -5432,40 +5393,6 @@ function setupMonthDateSwipe() {
   });
 }
 
-function setupMonthCalendarWheel() {
-  const node = el("monthCalendar");
-  if (!node) return;
-  let wheelLock = false;
-  let startX = 0;
-  let startY = 0;
-  node.addEventListener("pointerdown", (event) => {
-    startX = event.clientX;
-    startY = event.clientY;
-  }, { passive: true });
-  node.addEventListener("pointerup", (event) => {
-    if (!startY) return;
-    const dx = event.clientX - startX;
-    const dy = event.clientY - startY;
-    startX = 0;
-    startY = 0;
-    if (Math.abs(dy) < 54 || Math.abs(dy) < Math.abs(dx) * 1.2) return;
-    event.preventDefault();
-    monthCalendarSwipeSuppressClick = true;
-    shiftMonthWithAnimation(dy < 0 ? 1 : -1);
-    window.setTimeout(() => {
-      monthCalendarSwipeSuppressClick = false;
-    }, 260);
-  });
-  node.addEventListener("wheel", (event) => {
-    if (Math.abs(event.deltaY) < 42 || Math.abs(event.deltaY) < Math.abs(event.deltaX) * 1.2 || wheelLock) return;
-    event.preventDefault();
-    wheelLock = true;
-    shiftMonthWithAnimation(event.deltaY > 0 ? 1 : -1);
-    window.setTimeout(() => {
-      wheelLock = false;
-    }, 360);
-  }, { passive: false });
-}
 
 function getCalendarAnnotation(date) {
   const key = iso(date);
@@ -5934,41 +5861,12 @@ function setupDailyCalendarDismissal() {
   });
 }
 
-function animateDateTitle(delta, nextDate) {
-  const title = el("dayTitle");
-  window.clearTimeout(dateSlideTimer);
-  if (!title) {
-    selectedDate = nextDate;
-    if (!showCachedTodaySlice(nextDate)) renderActiveViewSections({ forceLists: true, dateShift: true });
-    void hydrateTodaySlice(nextDate);
-    return;
-  }
-  title.classList.remove("slide-out-next", "slide-out-prev", "slide-in-next", "slide-in-prev");
-  void title.offsetWidth;
-  title.classList.add(delta > 0 ? "slide-out-next" : "slide-out-prev");
-  dateSlideTimer = window.setTimeout(() => {
-    selectedDate = nextDate;
-    currentDayPanel = "main";
-    daySwipeKey = "";
-    if (!showCachedTodaySlice(nextDate)) renderActiveViewSections({ forceLists: true, dateShift: true });
-    void hydrateTodaySlice(nextDate);
-    animatePageTurn(delta);
-    const refreshedTitle = el("dayTitle");
-    refreshedTitle?.classList.remove("slide-out-next", "slide-out-prev", "slide-in-next", "slide-in-prev");
-    refreshedTitle?.classList.add(delta > 0 ? "slide-in-next" : "slide-in-prev");
-    dateSlideTimer = window.setTimeout(() => {
-      refreshedTitle?.classList.remove("slide-out-next", "slide-out-prev", "slide-in-next", "slide-in-prev");
-    }, 260);
-  }, 140);
-}
-
-function animatePageTurn(delta) {
-  const node = el("daySwipe");
-  if (!node) return;
-  node.classList.remove("is-turning-next", "is-turning-prev");
-  void node.offsetWidth;
-  node.classList.add(delta > 0 ? "is-turning-next" : "is-turning-prev");
-  window.setTimeout(() => node.classList.remove("is-turning-next", "is-turning-prev"), 320);
+function displayDailyDate(nextDate) {
+  selectedDate = nextDate;
+  currentDayPanel = "main";
+  daySwipeKey = "";
+  if (!showCachedTodaySlice(nextDate)) renderActiveViewSections({ forceLists: true, dateShift: true });
+  void hydrateTodaySlice(nextDate);
 }
 
 function fitTextByCssVariable(node, container, cssVariable, minSize, maxSize, padding = 0) {
@@ -6261,38 +6159,6 @@ function setupWeekDateSwipe() {
   });
 }
 
-function setupWeekBodySwipe() {
-  const node = el("weekDays");
-  if (!node) return;
-  let startX = 0;
-  let startY = 0;
-  let wheelLock = false;
-  node.addEventListener("pointerdown", (event) => {
-    if (event.target.closest("input, textarea, select, button, [contenteditable='true']")) return;
-    startX = event.clientX;
-    startY = event.clientY;
-  }, { passive: true });
-  node.addEventListener("pointerup", (event) => {
-    if (!startY) return;
-    const dx = event.clientX - startX;
-    const dy = event.clientY - startY;
-    startX = 0;
-    startY = 0;
-    if (Math.abs(dy) < 82 || Math.abs(dy) < Math.abs(dx) * 1.35) return;
-    event.preventDefault();
-    shiftWeek(dy < 0 ? 1 : -1);
-  });
-  node.addEventListener("wheel", (event) => {
-    if (!document.querySelector("#view-week.active") || wheelLock) return;
-    if (Math.abs(event.deltaY) < 56 || Math.abs(event.deltaY) < Math.abs(event.deltaX) * 1.25) return;
-    event.preventDefault();
-    wheelLock = true;
-    shiftWeek(event.deltaY > 0 ? 1 : -1);
-    window.setTimeout(() => {
-      wheelLock = false;
-    }, 420);
-  }, { passive: false });
-}
 
 function setupCalendarMonthSwipe() {
   const bind = (node, shift, suppressClick) => {
@@ -7643,8 +7509,12 @@ function renderYear() {
   const grid = el("yearGrid");
   grid.innerHTML = "";
   const activeYear = selectedDate.getFullYear();
-  const title = el("yearPageTitle");
-  if (title) title.textContent = `${activeYear} Year Plan`;
+  const ko = getAppLanguage() === "ko";
+  el("yearPageTitle").textContent = ko ? "연간 계획" : "Year Plan";
+  el("yearLabel").textContent = ko ? activeYear + "년" : activeYear;
+  el("yearCurrent").textContent = ko ? "올해" : "This year";
+  el("yearPrev").setAttribute("aria-label", ko ? "이전 연도" : "Previous year");
+  el("yearNext").setAttribute("aria-label", ko ? "다음 연도" : "Next year");
   for (let month = 0; month < 12; month += 1) {
     const box = document.createElement("section");
     box.className = "mini-month";
@@ -7946,7 +7816,14 @@ function renderWeek() {
   weekEnd.setDate(weekStart.getDate() + 6);
   const weekRange = `${formatShortDate(weekStart)} ~ ${formatShortDate(weekEnd)}`;
   const isKorean = getAppLanguage() === "ko";
-  el("weekTitle").textContent = `${isKorean ? "주간 계획" : "Week Plan"} (${weekRange})`;
+  const sameYear = weekStart.getFullYear() === weekEnd.getFullYear();
+  const monthLabel = (date, year) => isKorean
+    ? (year ? date.getFullYear() + "년 " : "") + (date.getMonth() + 1) + "월"
+    : date.toLocaleDateString("en-US", { month: "short", ...(year && { year: "numeric" }) });
+  const endLabel = weekStart.getMonth() === weekEnd.getMonth() ? "" : " – " + monthLabel(weekEnd, !sameYear);
+  el("weekTitle").textContent = monthLabel(weekStart, true) + endLabel;
+  el("weekPrev").setAttribute("aria-label", isKorean ? "이전 주" : "Previous week");
+  el("weekNext").setAttribute("aria-label", isKorean ? "다음 주" : "Next week");
   el("weekCalendarToggle").setAttribute("aria-label", isKorean ? `주간 계획 ${weekRange}, 달력에서 주 선택` : `Week Plan ${weekRange}, choose a week from calendar`);
 
   const days = el("weekDays");
@@ -7955,21 +7832,36 @@ function renderWeek() {
     const date = new Date(weekStart);
     date.setDate(weekStart.getDate() + i);
     const key = iso(date);
-    ensureDay(key);
-    const tasks = getDayTasks(key).filter((task) => task.text);
+    const day = ensureDay(key);
+    const tasks = getDayTasks(key).filter(task => task.text?.trim());
     const annotation = getCalendarAnnotation(date);
-    const card = document.createElement("div");
-    card.className = `week-day ${annotation.hasHoliday ? "has-holiday" : ""} ${annotation.lunarLabel ? "has-lunar" : ""}`.trim();
+    const appointments = Object.entries(day.appointments)
+      .filter(([, text]) => String(text || "").trim())
+      .sort(([a], [b]) => slotToMinutes(a) - slotToMinutes(b));
+    const entries = [
+      ...appointments.map(([time, text]) => [time, text]),
+      ...annotation.events.map(event => [isKorean ? "종일" : "Day", event.label]),
+      ...tasks.map(task => [task.priority, task.text]),
+    ];
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "week-day";
+    card.dataset.date = key;
+    card.classList.toggle("has-holiday", annotation.hasHoliday);
+    if (key === iso(todayInPlanner())) card.setAttribute("aria-current", "date");
+    const lines = entries.slice(0, 2).map(([label, text]) =>
+      `<span class="agenda-line"><b>${escapeHtml(label)}</b><span>${escapeHtml(text)}</span></span>`
+    ).join("");
     card.innerHTML = `
-      <strong>${formatDate(date)}</strong>
-      <div class="week-day-marks">${renderCalendarAnnotationMarkup(annotation.events, annotation.lunarLabel)}</div>
-      <small>${tasks.length ? tasks.slice(0, 3).map((task) => `${task.priority}. ${task.text}`).join("<br>") : isKorean ? "일간 페이지에 업무를 입력하세요." : "Add tasks on the daily page."}</small>
+      <time datetime="${key}" aria-label="${formatDate(date)}">
+        <span>${isKorean ? "일월화수목금토"[i] : getWeekdayLabel(i)}</span><strong>${date.getDate()}</strong>
+      </time>
+      <span class="agenda-items">${lines || '<span class="agenda-empty">—</span>'}</span>
+      ${entries.length > 2 ? `<span class="agenda-count">+${entries.length - 2}</span>` : ""}
     `;
-    card.onclick = () => {
-      selectedDate = date;
-      showView("day");
-      renderAll();
-    };
+    card.title = [formatDate(date), annotation.lunarLabel && "음 " + annotation.lunarLabel,
+      ...entries.map(([label, text]) => label + " " + text)].filter(Boolean).join("\n");
+    card.onclick = () => openDailyPageForDate(date);
     days.appendChild(card);
   }
   if (!el("weekCalendarPopover").hidden) renderWeekCalendar();
@@ -18134,7 +18026,7 @@ function hideBootScreen() {
   boot.classList.add("is-hidden");
   document.querySelector(".app-header")?.removeAttribute("inert");
   document.querySelector(".app-shell")?.removeAttribute("inert");
-  window.setTimeout(() => boot.remove(), 360);
+  window.setTimeout(() => boot.remove(), 120);
 }
 
 function showBootLoadFailure() {
