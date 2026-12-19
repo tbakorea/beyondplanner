@@ -1,6 +1,7 @@
 // The assistant stages proposals only. All writes use the planner's existing save queue.
 (() => {
   "use strict";
+  if (typeof el !== "function") return;
   const dialog = el("assistant");
   const ui = name => el("assist" + name);
   const content = ui("Content"), input = ui("Input");
@@ -366,7 +367,7 @@
     if (!ready() || revision !== version()) return reset("기록이 변경되었거나 동기화 중입니다. 다시 제안받으세요.");
     if (!validate()) return;
     const selected = rows.filter(r => r.check.checked);
-    captureUndo("김비서 일괄 적용");
+    captureUndo("AI Assistant 일괄 적용");
     try {
       selected.forEach(r => write(r.item));
     } catch {
@@ -381,7 +382,7 @@
     const savedSeq = plannerMutationSeq, owner = actor, base = state;
     pendingUndoAction.assistantGuard = () => owner === getAuthSession()?.email && canPersistDerivedState() &&
       !isLocked && !isPrivacyBlind && savedSeq === plannerMutationSeq && state === base;
-    showUndoNotice("김비서 · "+selected.length+"건 반영");
+    showUndoNotice("AI Assistant · "+selected.length+"건 반영");
   };
 
   function contextFor(query,live = false) {

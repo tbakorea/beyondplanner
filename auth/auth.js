@@ -9,7 +9,9 @@ const signupForm = document.getElementById("signupForm");
 const message = document.getElementById("authMessage");
 const authPage = document.body.dataset.authPage || "tabs";
 
-migrateLegacyTiers();
+try { migrateLegacyTiers(); } catch {
+  // A full browser cache should not block the login form or an existing session.
+}
 if (getSession()) redirectToDashboard();
 prefillLoginEmail();
 wireAuthLinks();
@@ -24,8 +26,8 @@ if (loginForm) loginForm.onsubmit = async (event) => {
   const password = document.getElementById("loginPassword").value;
   try {
     const result = await requestAuth("login", { email, password });
-    cacheRemoteUser(result.user);
     saveSession(result.user.email, result.user, result.session);
+    try { cacheRemoteUser(result.user); } catch { /* Optional display cache. */ }
     redirectToDashboard();
   } catch (error) {
     return showMessage(error.message || "로그인할 수 없습니다.");

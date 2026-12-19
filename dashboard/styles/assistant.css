@@ -1,9 +1,12 @@
 #planner-app :is(#aiTaskSuggest,#aiScheduleSuggest,#aiMemoSuggest,#aiCompassSuggest) {display:none!important}
 #planner-app #assistantOpen {
   appearance:none; border:0; background:#e3eee8; color:#185841; border-radius:20px;
-  line-height:1.25; font-family:inherit; font-size:12px; font-weight:650;
-  min-width:48px; padding:5px 7px; white-space:nowrap; cursor:pointer
+  display:inline-flex; align-items:center; justify-content:center; gap:2px; flex:none; box-sizing:border-box;
+  width:auto; min-width:48px; height:32px; padding:0 8px; cursor:pointer; touch-action:manipulation;
+  font-family:inherit; font-size:13px; font-weight:700; line-height:1; letter-spacing:0
 }
+#planner-app #assistantOpen:focus-visible {outline:2px solid #185841;outline-offset:2px}
+#planner-app #assistantOpen:active {background:#cde3d6}
 #assistant {
   --ink:#1d211f; --pine:#17573f; --mist:#f5f5f7;
   inset:0; margin:auto; width:min(540px,96vw); max-width:96vw; height:min(820px,94dvh);

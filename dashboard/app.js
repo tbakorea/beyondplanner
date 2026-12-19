@@ -741,7 +741,12 @@ function requirePlannerAuth() {
 function getAuthSession() {
   try {
     const session = JSON.parse(localStorage.getItem(AUTH_SESSION_KEY) || "null");
-    const users = JSON.parse(localStorage.getItem(AUTH_USERS_KEY) || "{}");
+    let users = {};
+    try {
+      users = JSON.parse(localStorage.getItem(AUTH_USERS_KEY) || "{}") || {};
+    } catch {
+      // A damaged display cache must not invalidate the separate login session.
+    }
     const user = session?.email ? users[session.email] : null;
     if (!session?.email) return null;
     if (session.provider !== "supabase" || !session.accessToken) return null;
@@ -777,10 +782,10 @@ function networkErrorMessage(error, fallback = "서버 응답 지연") {
   return error?.message || fallback;
 }
 
-async function ensureFreshAuthSession() {
+async function ensureFreshAuthSession(forceRefresh = false) {
   const session = getAuthSession();
   if (!session?.accessToken) return null;
-  if (!isAuthSessionExpired(session)) return session;
+  if (!forceRefresh && !isAuthSessionExpired(session)) return session;
   if (!session.refreshToken) {
     localStorage.removeItem(AUTH_SESSION_KEY);
     return null;
@@ -799,7 +804,7 @@ async function ensureFreshAuthSession() {
     }
     if (!response.ok || !payload.session?.accessToken) {
       const error = new Error(payload.error || "로그인 세션을 갱신할 수 없습니다.");
-      error.transient = response.status >= 500 || payload.retryable === true;
+      error.transient = ![400,401,403].includes(response.status) || payload.retryable === true;
       throw error;
     }
     const user = payload.user || {};
@@ -823,7 +828,7 @@ async function ensureFreshAuthSession() {
     // A temporary Auth outage must never erase the last usable account session
     // or its account-scoped display cache. PostgREST decides whether the access
     // token is still valid when planner data is requested.
-    if (error?.name === "AbortError" || error?.transient) return session;
+    if (error?.transient !== false) return session;
     localStorage.removeItem(AUTH_SESSION_KEY);
     return null;
   }
@@ -1005,7 +1010,9 @@ function getInstallationId() {
   let id = localStorage.getItem(INSTALLATION_KEY);
   if (!id) {
     id = `installation-${Date.now()}-${Math.random().toString(16).slice(2)}`;
-    localStorage.setItem(INSTALLATION_KEY, id);
+    try { localStorage.setItem(INSTALLATION_KEY, id); } catch {
+      // A device identifier is optional for reading the authenticated planner.
+    }
   }
   return id;
 }
@@ -2209,7 +2216,16 @@ async function hydrateServerState(options = {}) {
     // A browser preview and its separate metadata can be out of sync after
     // quota failures. Never use that timestamp to skip the canonical boot read.
     const forceFull = true;
-    const response = await fetchWithTimeout(plannerStateFetchUrl({ forceFull }), { cache: "no-store", headers: authStateHeaders() }, STATE_FETCH_TIMEOUT_MS);
+    const readState = () => fetchWithTimeout(plannerStateFetchUrl({ forceFull }), { cache: "no-store", headers: authStateHeaders() }, STATE_FETCH_TIMEOUT_MS);
+    let response = await readState();
+    if (response.status === 401 && !initialServerHydrationFinished && getAuthSession()?.accessToken === session.accessToken) {
+      const renewed = await ensureFreshAuthSession(true);
+      if (!renewed) {
+        logoutPlanner();
+        return;
+      }
+      if (renewed.email === session.email && renewed.accessToken !== session.accessToken) response = await readState();
+    }
     if (!response.ok) throw new Error(await extractSaveError(response));
     const payload = await response.json();
     if (payload.updatedAt && lastServerUpdatedAt && isTimestampNewer(lastServerUpdatedAt, payload.updatedAt)) return;
