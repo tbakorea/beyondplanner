@@ -711,6 +711,12 @@ function hideUndoNotice() {
 
 function restoreUndoAction() {
   if (!pendingUndoAction) return;
+  if (pendingUndoAction.assistantGuard && !pendingUndoAction.assistantGuard()) {
+    pendingUndoAction = null;
+    hideUndoNotice();
+    window.alert("다른 변경 사항을 보호하기 위해 일괄 실행 취소를 중단했습니다.");
+    return;
+  }
   const snapshot = pendingUndoAction;
   pendingUndoAction = null;
   state = migrateState(snapshot.state);
@@ -4650,6 +4656,7 @@ function resetLockTimer() {
 }
 
 function lockPlanner(message = "플래너가 잠겼습니다.") {
+  el("assistant")?.close();
   isLocked = true;
   deactivatePrivacyBlind(false);
   window.clearTimeout(lockTimer);
@@ -4675,6 +4682,7 @@ function unlockPlanner(message = "잠금 해제됨") {
 
 function activatePrivacyBlind(message = "플래너 내용이 블라인드 처리되었습니다.") {
   if (isLocked || isSmartphoneDevice()) return;
+  el("assistant")?.close();
   isPrivacyBlind = true;
   window.clearTimeout(lockTimer);
   window.clearTimeout(privacyTimer);

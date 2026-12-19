@@ -1,0 +1,56 @@
+#planner-app :is(#aiTaskSuggest,#aiScheduleSuggest,#aiMemoSuggest,#aiCompassSuggest) {display:none!important}
+#planner-app #assistantOpen {
+  appearance:none; border:0; background:#e3eee8; color:#185841; border-radius:20px;
+  line-height:1.25; font-family:inherit; font-size:12px; font-weight:650;
+  min-width:48px; padding:5px 7px; white-space:nowrap; cursor:pointer
+}
+#assistant {
+  --ink:#1d211f; --pine:#17573f; --mist:#f5f5f7;
+  inset:0; margin:auto; width:min(540px,96vw); max-width:96vw; height:min(820px,94dvh);
+  max-height:94dvh; padding:0; border:none; border-radius:22px;
+  color:var(--ink); background:#fff; box-shadow:0 20px 70px #0d292423;
+  font: 14px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+  overflow:hidden; text-align:left; overflow-wrap:anywhere
+}
+#assistant[open] {display:flex;flex-direction:column}
+#assistant::backdrop {background:#122c2755;backdrop-filter:blur(4px)}
+#assistant :is(header,footer,main,nav) {position:static; margin:0; width:auto; height:auto; background:white; border:0; box-shadow:none}
+#assistant header,#assistant nav,#assistant .assistTools {display:flex;align-items:center;justify-content:space-between;gap:5px}
+#assistant header {padding:18px 22px 10px}
+#assistant h2 {margin:0;font-size:23px;line-height:1.3;letter-spacing:-.04em;color:var(--ink)}
+#assistant small,#assistant summary,#assistant details p {color:#59665f;font-size:12px}
+#assistant main {display:block;min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;padding:0 22px 18px}
+#assistant p {white-space:pre-line;margin:8px 0}
+#assistant #assistBrief {font-size:15px;font-weight:600; color:var(--pine);margin:0 0 14px}
+#assistant textarea,#assistant input:not([type=checkbox]) {box-sizing:border-box;display:block;width:100%;min-width:0;background:var(--mist);color:var(--ink);font:inherit;font-size:16px;border:0;border-radius:13px;line-height:1.5;padding:12px;resize:vertical}
+#assistant input[type=checkbox] {appearance:auto;flex:none;width:18px;height:18px;accent-color:var(--pine)}
+#assistant :focus-visible {outline:2px solid var(--pine);outline-offset:-2px}
+#assistant button {display:block;cursor:pointer;font:inherit;font-size:13px;font-weight:600;white-space:normal;letter-spacing:-.035em;border:none;border-radius:12px;color:var(--ink);background:var(--mist);min-height:42px;height:auto;width:auto;padding:7px 12px;box-shadow:none}
+#assistant [hidden] {display:none!important}
+#assistant button:hover {background:#e4eee9}
+#assistant button:disabled {opacity:.55}
+#assistant button.primary {background:var(--pine);color:white}
+#assistant .assistTools {margin:7px 0;flex-wrap:wrap}
+#assistant .assistTools button,#assistant nav button {flex:1;padding:6px 3px;min-width:0}
+#assistant details {margin:8px 0 14px}
+#assistant summary {padding:6px 0;cursor:pointer}
+#assistant details button {display:inline-block}
+#assistant label {display:flex;gap:8px;align-items:center;font:inherit;padding:6px 0}
+#assistant #assistActions button {background:#edf4f0;color:var(--pine)}
+#assistant h3 {font-size:16px;margin:18px 0 6px}
+#assistant .entry {display:block;border-bottom:1px solid #e7eae8;padding:10px 0;width:100%;text-align:left;background:white;border-radius:0;white-space:pre-line}
+#assistant .entry small {display:block;margin:3px 0}
+#assistant .entry button {min-height:36px}
+#assistant .entry input:not([type=checkbox]) {padding:7px}
+#assistant #assistStatus:not(:empty) {padding:12px;border-radius:12px;background:#f1f5f2}
+#assistant footer {padding:9px 16px max(12px,env(safe-area-inset-bottom));border-top:1px solid #eee}
+#assistant #assistApply {width:100%;margin-bottom:8px}
+#assistant nav button {background:white}
+#assistant nav button[aria-current=true] {color:var(--pine);background:#eaf2ed}
+@media(max-width:540px) {
+  #assistant {width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}
+  #assistant main {padding:0 14px 14px}
+  #assistant header {padding: max(12px,env(safe-area-inset-top)) 14px 8px}
+  #assistant button {font-size:12px}
+}
+@media print {#assistant,#assistantOpen {display:none!important}}
