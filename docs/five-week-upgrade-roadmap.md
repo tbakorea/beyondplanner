@@ -51,7 +51,7 @@ the next planned Sunday and accurately record a missed run.
 | 1 | 2026-11-29 | Measure performance and remove proven redundant work | Released — see run log |
 | 2 | 2026-12-06 | Simplify Today, navigation and settings | Released — see run log |
 | 3 | 2026-12-13 | Split JavaScript/CSS and lighten feature loading | Released — see run log |
-| 4 | 2026-12-20 | Optimize input, row updates and repeated calculations | Candidate validation — not released |
+| 4 | 2026-12-20 | Optimize input, row updates and repeated calculations | Released — see run log |
 | 5 | 2026-12-27 | Cross-device acceptance, regressions and final polish | Planned |
 
 For every run, add a dated entry below recording scope, the starting commit,
@@ -149,7 +149,7 @@ releases before work so a retry cannot repeat an already completed step.
 
 ## Run log
 
-- 2026-12-20 09:04 KST, step 4 candidate: Started from `f8d3e90` on
+- 2026-12-20 09:04–09:54 KST, step 4: Started from `f8d3e90` on
   `origin/main` in `upgrade/step-4-20261220`, preserving the main worktree's
   unfinished decision-screen edits and review documents. The latest user
   release has the v8 opening and December 19 navigation; these are preserved.
@@ -161,13 +161,26 @@ releases before work so a retry cannot repeat an already completed step.
   Week/Month grid, with one carryover count per sidebar pass. An unchanged-source
   Enter case adds 49 hidden Month and 7 hidden Week nodes; the candidate adds
   none while preserving composition, task ID, schedule text and HTTP saves.
-  Local focused coverage passed 93 cases (three profile skips) across both
-  iPhone sizes, iPad, Chrome, desktop WebKit and compact CEO; all 20 JS suites
-  and 23 Python tests passed. The shared measurement runner retains existing
-  startup/checkbox/Week guards and adds Enter timing/hidden-node evidence.
-  Full paired timing and remote nine-project CI are still required. **This
-  entry is not a released stage.** See [scope](performance/step4-scope-20261220.md).
-  Stage 5 remains December 27 and is not performed early.
+  While validating, concurrent annual-year selection and sticky-header changes
+  reached main at `a476e5d`; they were merged intact, then required checks and
+  the complete measurement protocol were repeated against that new baseline.
+  Final local affected-path coverage passed 117 cases (three intentional profile
+  skips) across both iPhone sizes, iPad, Chrome, desktop WebKit and compact CEO;
+  all 20 JS suites and 23 Python tests passed. Final baseline/repeat/candidate
+  retain 600 samples, with both comparisons passing all 200 guards. First-usable
+  median deltas are -1.0 to +2.2ms; hidden node additions are 56 in every old
+  sample and zero in every candidate sample. No opening slowdown is demonstrated
+  and no unsupported speed percentage is claimed. The accepted v8 media and
+  actual save clock are preserved. Final `2279e91` passed regression CI and all
+  nine browser projects (322 passed, 22 profile skips) before a normal main push.
+  Preview `8696416950` succeeded but redirected to Vercel login. Production
+  `8696595978` succeeded; at `2026-12-20T00:54:04Z` public GETs matched all eleven
+  declared asset hashes and config reported `supabase-db`. No account records
+  were accessed or changed. See [scope](performance/step4-scope-20261220.md)
+  and [full results](performance/step4-results-20261220.md). The following
+  evidence commit changes documentation only; validated runtime/test/workflow
+  bytes are unchanged. No unresolved release blocker remains from this run.
+  Stage 5 remains December 27; the automation stays active for that final run.
 
 - 2026-12-13 14:11 KST, separate user opening refinement: retained the English
   BEYOND PLANNER name and replaced the tiny PLANNER caption with a balanced v7
