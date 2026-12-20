@@ -57,6 +57,20 @@ test('Calendar navigation keeps seven days, rapid taps and year boundaries in sy
   await expect(picker).toHaveValue('2028');
   await expect(page.locator('#yearGrid .mini-month').nth(1).locator('.mini-day-number')).toHaveCount(29);
   await page.screenshot({path:info.outputPath('year.png'),animations:'disabled'});
+  const january=page.locator('#yearGrid .mini-month').first();
+  const initialTop=(await january.boundingBox()).y;
+  await page.locator('#yearGrid .mini-month').last().evaluate(node=>node.scrollIntoView({block:'center',behavior:'instant'}));
+  await page.screenshot({path:info.outputPath('year-scrolled.png'),animations:'disabled'});
+  expect((await january.boundingBox()).y).toBeLessThan(initialTop-100);
+  const header=await page.locator('.app-header').boundingBox();
+  const title=await page.locator('#yearPageTitle').boundingBox();
+  expect(header.y).toBeGreaterThanOrEqual(0);
+  expect(title.y).toBeGreaterThanOrEqual(header.y+header.height-1);
+  for(const selector of ['#yearPrev','#yearLabel','#yearNext','#yearCurrent']){
+    const control=page.locator(selector);
+    await expect(control).toBeInViewport({ratio:1});
+    expect((await control.boundingBox()).y).toBeGreaterThanOrEqual(title.y+title.height);
+  }
   await page.locator('#yearPrev').click();
   await expect(picker).toHaveValue('2027');
   await picker.selectOption('2037');
