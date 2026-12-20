@@ -53,13 +53,21 @@ test('Calendar navigation keeps seven days, rapid taps and year boundaries in sy
   await page.locator('.manage-menu-button').click();
   await page.locator('.top-menu-nav [data-top-view=year]').click();
   await page.locator('#yearNext').click();
-  await expect(page.locator('#yearLabel')).toContainText('2028');
+  const picker=page.locator('#yearLabel');
+  await expect(picker).toHaveValue('2028');
   await expect(page.locator('#yearGrid .mini-month').nth(1).locator('.mini-day-number')).toHaveCount(29);
   await page.screenshot({path:info.outputPath('year.png'),animations:'disabled'});
   await page.locator('#yearPrev').click();
-  await expect(page.locator('#yearLabel')).toContainText('2027');
+  await expect(picker).toHaveValue('2027');
+  await picker.selectOption('2037');
+  await expect(picker).toHaveValue('2037');
+  await expect(page.locator('#yearGrid .mini-month').nth(1).locator('.mini-day-number')).toHaveCount(28);
+  await picker.selectOption('2040');
+  await expect(page.locator('#yearGrid .mini-month').nth(1).locator('.mini-day-number')).toHaveCount(29);
+  await page.locator('#yearPrev').click();
+  await expect(picker).toHaveValue('2039');
   await page.locator('#yearCurrent').click();
-  await expect(page.locator('#yearLabel')).toContainText(await page.evaluate(()=>String(todayInPlanner().getFullYear())));
+  await expect(picker).toHaveValue(await page.evaluate(()=>String(todayInPlanner().getFullYear())));
 });
 
 test('an existing workday opens compact while planning, daily scoring and explicit choices survive reload',async({context,page,request},info)=>{

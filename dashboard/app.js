@@ -4289,6 +4289,7 @@ function setupSelectors() {
   el("weekNext").onclick = () => shiftWeek(1);
   el("yearPrev").onclick = () => moveToYear(selectedDate.getFullYear() - 1);
   el("yearNext").onclick = () => moveToYear(selectedDate.getFullYear() + 1);
+  el("yearLabel").onchange = event => moveToYear(Number(event.target.value));
   el("yearCurrent").onclick = () => moveToYear(todayInPlanner().getFullYear());
   el("monthPickerToggle").onclick = () => toggleMonthPicker();
   el("dailyTodayButton").onclick = () => {
@@ -7511,7 +7512,16 @@ function renderYear() {
   const activeYear = selectedDate.getFullYear();
   const ko = getAppLanguage() === "ko";
   el("yearPageTitle").textContent = ko ? "연간 계획" : "Year Plan";
-  el("yearLabel").textContent = ko ? activeYear + "년" : activeYear;
+  const picker = el("yearLabel");
+  const rangeKey = activeYear + getAppLanguage();
+  if (picker.dataset.rangeKey !== rangeKey) {
+    picker.dataset.rangeKey = rangeKey;
+    picker.setAttribute("aria-label", ko ? "연도 선택" : "Select year");
+    picker.replaceChildren(...Array.from({ length: 21 }, (_, index) => {
+      const year = activeYear - 10 + index;
+      return new Option(ko ? year + "년" : String(year), String(year), false, year === activeYear);
+    }));
+  }
   el("yearCurrent").textContent = ko ? "올해" : "This year";
   el("yearPrev").setAttribute("aria-label", ko ? "이전 연도" : "Previous year");
   el("yearNext").setAttribute("aria-label", ko ? "다음 연도" : "Next year");

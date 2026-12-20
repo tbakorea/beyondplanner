@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#ffffff" />
     <title>Beyond Work</title>
-    <link rel="preload" href="./app.js?v=20261219j" as="script" />
-    <link rel="stylesheet" href="./styles.css?v=20261219j" />
+    <link rel="preload" href="./app.js?v=20261220a" as="script" />
+    <link rel="stylesheet" href="./styles.css?v=20261220a" />
     <link rel="stylesheet" href="./styles/clean-surfaces.css?v=20261213a" media="screen" />
     <link rel="stylesheet" href="./styles/assistant.css?v=20261219d" media="screen" />
     <link rel="stylesheet" href="./styles/more-menu.css?v=20261219a" media="screen" />
@@ -518,7 +518,9 @@
             <article class="panel span-12">
               <div class="year-controls">
                 <button id="yearPrev" type="button" aria-label="이전 연도">‹</button>
-                <strong id="yearLabel" aria-live="polite"></strong>
+                <span class="year-picker">
+                  <select id="yearLabel" aria-label="연도 선택"></select>
+                </span>
                 <button id="yearNext" type="button" aria-label="다음 연도">›</button>
                 <button id="yearCurrent" type="button">올해</button>
               </div>
@@ -1124,7 +1126,7 @@
         <button id="memoShareSend" type="button">카톡·문자 공유</button>
       </div>
     </dialog>
-    <script src="./app.js?v=20261219j" onerror="showStartupRetry()"></script>
+    <script src="./app.js?v=20261220a" onerror="showStartupRetry()"></script>
     <script src="./features/assistant.js?v=20261219d" defer></script>
   </body>
 </html>
