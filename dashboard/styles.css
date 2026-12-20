@@ -25458,8 +25458,49 @@ body:is(.classic-mode, .ceo-mode) #onboardingPanel .onboarding-actions button {
   margin: 0;
 }
 #view-week .week-heading [data-section-ai] { margin-left: auto; }
-.year-controls { margin-bottom: 12px; }
-#yearLabel { min-width: 6ch; text-align: center; }
+@media screen {
+  /* Clip horizontal overflow without making a second scroll container. */
+  #planner-app[data-active-view="year"],
+  #planner-app[data-active-view="year"] .app-shell {
+    overflow: clip visible !important;
+  }
+  #view-year .year-header {
+    position: sticky;
+    top: var(--sticky-panel-top);
+    z-index: 12;
+    background: white;
+  }
+  #view-year .year-controls {
+    padding: 6px;
+    background: #f5f5f7;
+    border-bottom: 1px solid #e3e8e5;
+  }
+}
+.year-picker { position: relative; }
+.year-picker::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: calc(50% - 6px);
+  width: 7px;
+  height: 7px;
+  border: solid #195841;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+#planner-app .year-picker #yearLabel {
+  appearance: none;
+  width: 104px;
+  height: 44px;
+  padding: 0 26px 0 8px;
+  font-size: 17px !important;
+  text-align: center;
+  border: 1px solid #dce7e1;
+  border-radius: 13px;
+  background: white;
+  cursor: pointer;
+}
 #planner-app :is(#weekPrev, #weekNext, .year-controls button) {
   flex: 0 0 auto;
   min-width: 44px;

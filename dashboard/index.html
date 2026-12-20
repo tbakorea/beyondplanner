@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#ffffff" />
     <title>Beyond Work</title>
     <link rel="preload" href="./app.js?v=20261220s4" as="script" />
-    <link rel="stylesheet" href="./styles.css?v=20261219j" />
+    <link rel="stylesheet" href="./styles.css?v=20261220b" />
     <link rel="stylesheet" href="./styles/clean-surfaces.css?v=20261213a" media="screen" />
     <link rel="stylesheet" href="./styles/assistant.css?v=20261219d" media="screen" />
     <link rel="stylesheet" href="./styles/more-menu.css?v=20261219a" media="screen" />
@@ -505,23 +505,27 @@
         </section>
 
         <section class="view" id="view-year">
-          <div class="page-title">
-            <div class="page-title-copy">
-              <p class="eyebrow">Year At A Glance</p>
-              <h2 id="yearPageTitle">Year Plan</h2>
+          <div class="year-header">
+            <div class="page-title">
+              <div class="page-title-copy">
+                <p class="eyebrow">Year At A Glance</p>
+                <h2 id="yearPageTitle">Year Plan</h2>
+              </div>
+              <div class="page-title-actions">
+                <button class="mini-action section-ai-button" type="button" data-section-ai="year">AI</button>
+              </div>
             </div>
-            <div class="page-title-actions">
-              <button class="mini-action section-ai-button" type="button" data-section-ai="year">AI</button>
+            <div class="year-controls">
+              <button id="yearPrev" type="button" aria-label="이전 연도">‹</button>
+              <span class="year-picker">
+                <select id="yearLabel" aria-label="연도 선택"></select>
+              </span>
+              <button id="yearNext" type="button" aria-label="다음 연도">›</button>
+              <button id="yearCurrent" type="button">올해</button>
             </div>
           </div>
           <div class="year-layout">
             <article class="panel span-12">
-              <div class="year-controls">
-                <button id="yearPrev" type="button" aria-label="이전 연도">‹</button>
-                <strong id="yearLabel" aria-live="polite"></strong>
-                <button id="yearNext" type="button" aria-label="다음 연도">›</button>
-                <button id="yearCurrent" type="button">올해</button>
-              </div>
               <div class="year-grid" id="yearGrid"></div>
             </article>
             <article class="panel span-6">
