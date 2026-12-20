@@ -51,7 +51,7 @@ the next planned Sunday and accurately record a missed run.
 | 1 | 2026-11-29 | Measure performance and remove proven redundant work | Released — see run log |
 | 2 | 2026-12-06 | Simplify Today, navigation and settings | Released — see run log |
 | 3 | 2026-12-13 | Split JavaScript/CSS and lighten feature loading | Released — see run log |
-| 4 | 2026-12-20 | Optimize input, row updates and repeated calculations | Planned |
+| 4 | 2026-12-20 | Optimize input, row updates and repeated calculations | Candidate validation — not released |
 | 5 | 2026-12-27 | Cross-device acceptance, regressions and final polish | Planned |
 
 For every run, add a dated entry below recording scope, the starting commit,
@@ -148,6 +148,26 @@ schedule problem if needed and stop/delete an expired automation. Check recorded
 releases before work so a retry cannot repeat an already completed step.
 
 ## Run log
+
+- 2026-12-20 09:04 KST, step 4 candidate: Started from `f8d3e90` on
+  `origin/main` in `upgrade/step-4-20261220`, preserving the main worktree's
+  unfinished decision-screen edits and review documents. The latest user
+  release has the v8 opening and December 19 navigation; these are preserved.
+  Its production `8688378170` succeeded, but three browser projects failed
+  the existing interrupted-script retry case. Local old-source reproduction
+  confirms failed WebKit preloads surviving a plain reload; refreshing that
+  exact static file only on Retry repairs recovery without adding an ordinary
+  startup request. Daily Enter/blur refreshes now rebuild only the visible
+  Week/Month grid, with one carryover count per sidebar pass. An unchanged-source
+  Enter case adds 49 hidden Month and 7 hidden Week nodes; the candidate adds
+  none while preserving composition, task ID, schedule text and HTTP saves.
+  Local focused coverage passed 93 cases (three profile skips) across both
+  iPhone sizes, iPad, Chrome, desktop WebKit and compact CEO; all 20 JS suites
+  and 23 Python tests passed. The shared measurement runner retains existing
+  startup/checkbox/Week guards and adds Enter timing/hidden-node evidence.
+  Full paired timing and remote nine-project CI are still required. **This
+  entry is not a released stage.** See [scope](performance/step4-scope-20261220.md).
+  Stage 5 remains December 27 and is not performed early.
 
 - 2026-12-13 14:11 KST, separate user opening refinement: retained the English
   BEYOND PLANNER name and replaced the tiny PLANNER caption with a balanced v7

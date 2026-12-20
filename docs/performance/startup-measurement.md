@@ -63,6 +63,8 @@ compare each against a baseline containing those same profiles.
 | `afterDbUsableMs` | First usable Today frame minus canonical response end, including parse/prepare/render work |
 | `checkboxPaintMs` | Captured pointer-down to two animation frames after the completed row is reflected |
 | `saveAckMs` | Checkbox pointer-down through the real fixture save acknowledgement shown in the header |
+| `enterPaintMs` | Enter key-down on an edited daily task through two animation frames, including synchronous dependent refresh work |
+| `enterHiddenNodes` | Direct child nodes added to hidden Month/Week grids during that Enter feedback interval |
 | `weekPaintMs` | Captured Week navigation pointer-down through two animation frames after the Week view is active |
 | `longTaskMs` | Startup Long Tasks API durations when supported; `null` on unsupported engines |
 | `requestCount` | Requests initiated no later than the first usable frame, including pending media |
@@ -83,10 +85,14 @@ monolithic releases remain measurable with the same runner.
 1. Establish the baseline before changing production behavior. Run an identical
    product twice first to check measurement stability.
 2. For each profile, fixture and cache mode compare `firstUsableMs`,
-   `afterDbUsableMs`, `checkboxPaintMs`, and `weekPaintMs` separately.
+   `afterDbUsableMs`, `checkboxPaintMs`, `enterPaintMs`, and `weekPaintMs` separately.
    The median must not exceed baseline + **max(10%, 50ms)**; p75 must not exceed
    baseline + **max(15%, 80ms)**. These are noise/regression budgets, not promised
    speed improvements. The runner exits unsuccessfully on a breached gate.
+   From step 4, the same runner edits the acknowledged task and presses Enter
+   before Week navigation, checks the HTTP store again, and retains its Enter
+   timing/hidden DOM work. Both old and new products use this instrumentation;
+   the five-metric comparison has 200 gates across the twenty profile groups.
 3. Comparisons require identical fixture hashes, OS/architecture, browser
    versions, channel and viewport, with no reduction in sample count. A browser,
    host or OS update requires a paired baseline on the previous product commit

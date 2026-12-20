@@ -2106,8 +2106,11 @@ function saveDailyTaskControlAction(reason) {
 
 function refreshDailyTaskRelatedViews() {
   renderSidebar();
-  renderMonthCalendar();
-  renderWeek();
+  // Hidden grids are rendered from current state when opened. Rebuilding them
+  // on Enter/blur also repeats their task and calendar analysis while typing.
+  const activeView = getActiveViewName();
+  if (activeView === "month") renderMonthCalendar();
+  if (activeView === "week") renderWeek();
 }
 
 function scheduleDailyTaskRelatedRefresh(delay = 180) {
@@ -6813,6 +6816,7 @@ function renderSidebar() {
   const yearEnd = new Date(`${activeYear}-12-31T00:00:00`);
   const totalDays = daysBetween(yearStart, yearEnd) + 1;
   const elapsed = Math.max(0, Math.min(totalDays, daysBetween(yearStart, selectedDate) + 1));
+  const carryoverCount = getCarryoverTasks(selectedDate).length;
   setText("#selectedDatePanelLabel", isKorean ? "선택 날짜" : "Selected");
   setText("#yearProgressPanelLabel", isKorean ? "연간 진행" : "Year Progress");
   setText("#carryoverPanelLabel", isKorean ? "열린 이월" : "Open Carryover");
@@ -6825,7 +6829,7 @@ function renderSidebar() {
   el("selectedWeekLabel").textContent = weekRange;
   el("yearProgress").textContent = `${Math.round((elapsed / totalDays) * 100)}%`;
   el("yearProgressText").textContent = `${elapsed} / ${totalDays}`;
-  el("carryoverCount").textContent = getCarryoverTasks(selectedDate).length;
+  el("carryoverCount").textContent = carryoverCount;
   const results = searchQuery ? collectSearchResults(searchQuery) : [];
   el("searchCount").textContent = results.length;
   el("searchHint").textContent = searchQuery ? `${searchQuery}` : (isKorean ? "검색어를 입력하세요" : "Enter a search term");
@@ -6833,7 +6837,7 @@ function renderSidebar() {
   if (el("headerSearch").value !== searchQuery) el("headerSearch").value = searchQuery;
   if (el("searchPageInput").value !== searchQuery) el("searchPageInput").value = searchQuery;
   el("topYearProgress").textContent = `${isKorean ? "연간" : "Year"} ${Math.round((elapsed / totalDays) * 100)}%`;
-  el("topCarryover").textContent = `${common.topCarryover} ${getCarryoverTasks(selectedDate).length}`;
+  el("topCarryover").textContent = `${common.topCarryover} ${carryoverCount}`;
   el("topSearchCount").textContent = `${common.topSearchCount} ${results.length}`;
   renderPlannerSaveStatus();
   const auth = getAuthSession();

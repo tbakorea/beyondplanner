@@ -41,3 +41,30 @@ for (const issue of ['quota', 'broken-user-cache', 'auth-rejected', 'script-inte
     expect(refreshes).toBe(issue === 'auth-rejected' ? 1 : 0);
   });
 }
+
+test('an interrupted preload stays retryable while offline and opens the assistant after reconnecting',async({page,request})=>{
+  await request.post('/qa/reset');
+  await page.addInitScript(()=>localStorage.setItem('beyondWorkAuthSession.v1',JSON.stringify({email:'retry-qa@example.test',provider:'supabase',accessToken:'fixture',expiresAt:4102444800,tier:'ceo'})));
+  let online=false,saves=0;
+  await page.route('**/*',route=>{
+    const url=new URL(route.request().url());
+    if(url.hostname!=='127.0.0.1')return route.abort();
+    if(url.pathname==='/dashboard/app.js'&&!online)return route.abort();
+    if(url.pathname==='/api/state'&&route.request().method()==='POST')saves++;
+    return route.continue();
+  });
+  await page.goto('/dashboard/index.html');
+  const retry=page.locator('#bootRetryButton');
+  await expect(retry).toBeVisible();
+  await retry.click();
+  await expect(retry).toBeEnabled();
+  await expect(page.locator('#bootMessage')).toContainText('다시 불러오지 못했습니다');
+  expect(saves).toBe(0);
+  await expect(page.locator('#taskBoard .task-text-input')).toHaveCount(0);
+  online=true;
+  await retry.click();
+  await expect(page.locator('#taskBoard .task-text-input').first()).toHaveValue('QA 업무 01');
+  await expect(page.locator('#bootScreen')).toHaveCount(0);
+  await page.locator('#assistantOpen').click();
+  await expect(page.locator('#assistant')).toBeVisible();
+});

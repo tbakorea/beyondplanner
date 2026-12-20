@@ -74,7 +74,15 @@ function probe({session,epoch}) {
     const target=event.target.closest?.('#taskBoard .task-cycle,[data-top-view="week"],[data-view="week"]');
     if(target) {activeAction=target.matches('.task-cycle')?'checkbox':'week';p[activeAction+'StartMs']=performance.now();}
   },true);
-  const observer=new MutationObserver(()=>{
+  document.addEventListener('keydown',event=>{
+    if(event.key!=='Enter'||event.isComposing||!event.target.matches?.('#taskBoard .task-text-input'))return;
+    p.enterStartMs=performance.now();p.enterHiddenNodes=0;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{p.enterPaintMs=performance.now()-p.enterStartMs;}));
+  },true);
+  const observer=new MutationObserver(records=>{
+    if(p.enterStartMs&&!p.enterPaintMs)for(const record of records){
+      if(record.type==='childList'&&['monthCalendar','weekDays'].includes(record.target.id))p.enterHiddenNodes+=record.addedNodes.length;
+    }
     const boot=document.getElementById('bootScreen');
     if(!p.bootHiddenMs && boot?.classList.contains('is-hidden'))p.bootHiddenMs=performance.now();
     if(p.bootHiddenMs && !boot && !p.bootRemovedMs)p.bootRemovedMs=performance.now();
@@ -96,7 +104,7 @@ function probe({session,epoch}) {
 }
 const quantile=(values,q)=>{const sorted=values.slice().sort((a,b)=>a-b);return sorted[Math.ceil(q*sorted.length)-1];};
 function summarize(rows) {
-  return Object.fromEntries(['firstUsableMs','bootHiddenMs','dbRequestStartMs','dbResponseEndMs','dbTransferMs','afterDbUsableMs','checkboxPaintMs','saveAckMs','weekPaintMs','longTaskMs','requestCount','encodedBytes','transferredBytes']
+  return Object.fromEntries(['firstUsableMs','bootHiddenMs','dbRequestStartMs','dbResponseEndMs','dbTransferMs','afterDbUsableMs','checkboxPaintMs','saveAckMs','enterPaintMs','enterHiddenNodes','weekPaintMs','longTaskMs','requestCount','encodedBytes','transferredBytes']
     .map(key=>{const values=rows.map(row=>row[key]).filter(Number.isFinite);return[key,values.length?{median:quantile(values,.5),p75:quantile(values,.75),max:Math.max(...values)}:null];}));
 }
 async function json(endpoint,body) {
@@ -159,10 +167,17 @@ async function main() {
           await page.waitForFunction(()=>window.__startupProbe.checkboxPaintMs && window.__startupProbe.saveAckMs,null,{timeout:15000});
           const saved=await json('/qa/snapshot');
           assert(saved.state.days[day].tasks.A[0].done,'Checkbox must be acknowledged in the fixture store');
+          const input=page.locator('#taskBoard .task-text-input').first();
+          await input.fill('QA 측정 입력');
+          await input.press('Enter');
+          await page.waitForFunction(()=>window.__startupProbe.enterPaintMs,null,{timeout:15000});
+          await expect(page.locator('#headerSaveClock')).toHaveAttribute('data-save-state','saved');
+          const edited=await json('/qa/snapshot');
+          assert(edited.state.days[day].tasks.A.some(t=>t.text==='QA 측정 입력'&&t.done),'Enter edit must retain its acknowledged completion');
           const week=page.locator('[data-top-view="week"]:visible,[data-view="week"]:visible').first();
           await week.click();
           await page.waitForFunction(()=>window.__startupProbe.weekPaintMs,null,{timeout:15000});
-          const interaction=await page.evaluate(()=>{const p=window.__startupProbe;return{checkboxPaintMs:p.checkboxPaintMs,saveAckMs:p.saveAckMs,weekPaintMs:p.weekPaintMs};});
+          const interaction=await page.evaluate(()=>{const p=window.__startupProbe;return{checkboxPaintMs:p.checkboxPaintMs,saveAckMs:p.saveAckMs,enterPaintMs:p.enterPaintMs,enterHiddenNodes:p.enterHiddenNodes,weekPaintMs:p.weekPaintMs};});
           assert.deepEqual(errors,[],'App must not throw during measurement');
           groups[cache].push({...startup,...interaction});
         } finally {await context.close();}
@@ -186,7 +201,7 @@ async function main() {
     for(const group of report.groups) {
       const previous=baseline.groups.find(row=>row.profile===group.profile&&row.fixture===group.fixture&&row.cache===group.cache);
       assert(previous,'Baseline group missing');
-      for(const metric of ['firstUsableMs','afterDbUsableMs','checkboxPaintMs','weekPaintMs'])for(const percentile of ['median','p75']) {
+      for(const metric of ['firstUsableMs','afterDbUsableMs','checkboxPaintMs','enterPaintMs','weekPaintMs'])for(const percentile of ['median','p75']) {
         const before=previous.summary[metric][percentile],after=group.summary[metric][percentile];
         const limit=before+Math.max(percentile==='median'?50:80,before*(percentile==='median'?.1:.15));
         report.comparisons.push({profile:group.profile,fixture:group.fixture,cache:group.cache,metric,percentile,before,after,limit,passed:after<=limit});
