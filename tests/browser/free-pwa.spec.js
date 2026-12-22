@@ -73,6 +73,10 @@ test('Free installation guidance is reachable, dismissible and does not promise 
   await page.locator('#freeInstallDialog .free-dialog-close').click();
   await expect(page.locator('#freeInstallDialog')).toBeHidden();
   await expect(page.locator('#freeSponsor')).toBeHidden();
+  if(await page.locator('.top-more-menu').evaluate(n=>n.open))await page.locator('#closeMoreMenu').click();
+  await page.evaluate(()=>{showView('foundation');setSettingsTab('user');renderAll();});
+  await expect(page.locator('#settingsUserPanel .settings-step-heading p')).toHaveText('나의 목표와 계획에 필요한 정보를 입력합니다.');
+  await expect(page.locator('#topAccountStatus')).toHaveText('기기 저장형 무료판 · 가입 없음');
 });
 
 test('Free recovers an immediate restart before IndexedDB acknowledges a composed edit',async({page})=>{
