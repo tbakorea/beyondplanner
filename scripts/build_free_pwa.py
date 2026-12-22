@@ -25,6 +25,8 @@ def build():
     reset_start = app.index('if (new URLSearchParams(window.location.search).get("reset")')
     reset_end = app.index('const monthNames', reset_start)
     app = app[:reset_start] + app[reset_end:]
+    # More ready-to-type rows in Free; these remain display-only until edited.
+    app = once(app, 'const DAILY_DISPLAY_EMPTY_TASK_MIN = 5;', 'const DAILY_DISPLAY_EMPTY_TASK_MIN = 10;')
     app = once(app, 'function renderSidebar() {', 'function renderCoreSidebar() {')
     app = once(app, 'function renderFoundation() {', 'function renderCoreFoundation() {')
     app = once(app, 'function renderOnboarding(day) {', 'function renderCoreOnboarding(day) {')

@@ -25,6 +25,33 @@ test.beforeEach(async({request,context},info)=>{
     if(!prefs.beyondWorkMode){prefs.beyondWorkMode=mode;localStorage.setItem(key,JSON.stringify(prefs));}
   },info.project.metadata.plannerMode);
 });
+test('Free Today provides ten usable blank rows without persisting empty display slots',async({page},info)=>{
+  await open(page);
+  const fields=page.locator('#taskBoard .task-text-input'),card=page.locator('#freeLearningCard');
+  await expect(fields).toHaveCount(10);await expect(page.locator('#dailyCompletion')).toHaveText('0/0');
+  const stored=await page.evaluate(()=>Object.values(FreeDeviceStore.backup().state.days[iso(selectedDate)].tasks).flat());
+  expect(stored.length).toBeLessThanOrEqual(5);expect(stored.some(t=>t.__displayOnly||t.text?.trim())).toBe(false);
+  if(page.viewportSize().width<=640&&page.viewportSize().height>=800)await expect(fields.nth(9)).toBeInViewport({ratio:.99});
+  const compact=await card.boundingBox();expect(compact.height).toBeLessThanOrEqual(110);
+  await expect(card.locator('> p')).toBeHidden();await expect(card.locator('.free-learning-steps')).toBeHidden();
+  await page.screenshot({path:info.outputPath('free-ten-default-rows.png'),animations:'disabled'});
+  await card.locator('[data-learn-action=features]').click();await expect(card.locator('> p')).toBeVisible();
+  await expect(card.locator('.free-learning-steps')).toBeVisible();await expect(card.locator('#freeLearningFeatures')).toBeVisible();
+  await card.locator('[data-learn-action=features]').click();await expect(card.locator('#freeLearningFeatures')).toBeHidden();
+  await fields.nth(9).scrollIntoViewIfNeeded();await fields.nth(9).fill('열 번째 칸에서 입력한 업무');
+  // Confirm the newly materialized display row through its own priority
+  // control, before checking the reordered list and completion summary.
+  await page.locator('#taskBoard .priority-select').nth(9).selectOption('A');await saved(page);
+  await expect(page.locator('#dailyCompletion')).toHaveText('0/1');
+  await page.reload();await expect(page.locator('#bootScreen')).toHaveCount(0);
+  await expect(fields.first()).toHaveValue('열 번째 칸에서 입력한 업무');
+  await page.locator('#taskBoard .task-cycle').first().click();await saved(page);await expect(page.locator('#dailyCompletion')).toHaveText('1/1');
+  await card.locator('[data-learn-action=dismiss]').click();await expect(card).toBeHidden();
+  await page.reload();await expect(page.locator('#bootScreen')).toHaveCount(0);
+  await expect(fields.first()).toHaveValue('열 번째 칸에서 입력한 업무');await expect(page.locator('#dailyCompletion')).toHaveText('1/1');
+  expect(await page.evaluate(()=>Object.values(ensureDay().tasks).flat().filter(t=>t.text?.trim()).length)).toBe(1);
+  await page.screenshot({path:info.outputPath('free-ten-priority-rows.png'),animations:'disabled'});
+});
 test('Free Today keeps the guide, date and compact first task inside the visible workspace',async({page},info)=>{
   const errors=[],api=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(new URL(r.url()).pathname.startsWith('/api/'))api.push(r.url());});
   await open(page);await bounds(page);

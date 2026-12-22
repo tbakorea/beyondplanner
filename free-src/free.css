@@ -95,6 +95,14 @@
 #planner-app .free-learning-tip { position: relative; margin: 7px 10px; padding: 8px 10px; border-left: 2px solid #aec5b5; border-radius: 0 8px 8px 0; background: #edf3ef; color: #425e4d; font-size: 11px; line-height: 1.6; font-weight: 400; }
 #planner-app [data-free-example="true"]::placeholder { color: #738678; font-style: normal; opacity: 1; }
 .free-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Keep the default guide small enough to leave ten priority rows available.
+   Exploring features reveals the original explanation and progress steps. */
+#planner-app #freeLearningCard:has([data-learn-action="features"][aria-expanded="false"]) { margin-top: 4px; padding: 8px 12px 10px; }
+#planner-app #freeLearningCard:has([data-learn-action="features"][aria-expanded="false"]) .free-learning-heading { min-height: 0; height: 0; padding: 0; }
+#planner-app #freeLearningCard:has([data-learn-action="features"][aria-expanded="false"]) .free-learning-heading > small,
+#planner-app #freeLearningCard:has([data-learn-action="features"][aria-expanded="false"]) > p,
+#planner-app #freeLearningCard:has([data-learn-action="features"][aria-expanded="false"]) .free-learning-steps { display: none; }
+#planner-app #freeLearningCard:has([data-learn-action="features"][aria-expanded="false"]) > h3 { margin: 0 32px 6px 0; font-size: 14px; line-height: 1.4; }
 @media (max-width: 600px) {
   #planner-app .free-learning-card { padding: 10px 12px 12px; border-radius: 16px; }
   #planner-app .free-learning-card > h3 { font-size: 18px; }
