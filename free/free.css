@@ -31,3 +31,57 @@
 .free-dialog-close { float: right; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #f0f4f1; color: #28513d; font-size: 24px; }
 .free-recovery-actions:not([hidden]) { position: fixed; bottom: 8vh; inset-inline: 16px; z-index: 10000; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .free-recovery-actions button { min-height: 44px; padding: 10px 18px; border: 1px solid #b8cdbd; border-radius: 12px; background: white; color: #214d39; }
+
+/* The first-five-days guide replaces introductory copy, retaining daily score. */
+#planner-app:has(#freeLearningCard:not([hidden])) #view-day.active {
+  display: grid !important; grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: auto auto auto auto minmax(240px, 1fr) !important;
+  gap: 6px !important; min-height: 0 !important; overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+}
+#planner-app:has(#freeLearningCard:not([hidden])) #dailyHeader { grid-row: 1 !important; }
+#planner-app:has(#freeLearningCard:not([hidden])) #dailyPulseZone { grid-row: 2 !important; }
+#planner-app #freeLearningCard { grid-row: 3 !important; grid-column: 1 / -1 !important; }
+#planner-app:has(#freeLearningCard:not([hidden])) #onboardingPanel {
+  grid-row: 4 !important; position: relative !important; inset: auto !important;
+  width: auto !important; z-index: auto !important; margin: 0 !important;
+}
+#planner-app:has(#freeLearningCard:not([hidden])) #daySwipe { grid-row: 5 !important; min-height: 240px !important; }
+#planner-app[data-free-learning] #onboardingPanel:not(.is-collapsed) > div:first-child > :is(p,h3,.onboarding-step-list),
+#planner-app[data-free-learning] #onboardingPanel .onboarding-actions { display: none !important; }
+#planner-app[data-free-learning] #onboardingPanel { margin-top: 6px; }
+#planner-app .free-learning-card {
+  --learning-ink: #244c3b;
+  position: relative; box-sizing: border-box; margin: 8px 0 0; padding: 12px 16px 14px;
+  border: 1px solid #dce6df; border-radius: 18px; background: #f3f7f4; color: var(--learning-ink);
+}
+#planner-app .free-learning-heading { display: flex; align-items: center; justify-content: space-between; min-height: 24px; padding-right: 32px; }
+#planner-app .free-learning-heading > small { color: #647b6e; font-size: 10px; font-weight: 700; letter-spacing: .09em; }
+#planner-app .free-learning-close { position: absolute; top: 2px; right: 2px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #587363; font-size: 22px; }
+#planner-app .free-learning-card > h3 { margin: 2px 0 5px; color: var(--learning-ink); font-size: 19px; line-height: 1.4; letter-spacing: -.035em; }
+#planner-app .free-learning-card > p { margin: 0; max-width: 72ch; color: #516c5d; font-size: 12px; line-height: 1.6; }
+#planner-app .free-learning-steps { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 10px 0; padding: 0; list-style: none; }
+#planner-app .free-learning-steps > li { display: flex; align-items: center; gap: 5px; color: #718476; font-size: 11px; }
+#planner-app .free-learning-steps > li > span:first-child { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #e4ede6; font-size: 10px; }
+#planner-app .free-learning-steps > li[aria-current] { color: #244c3b; font-weight: 700; }
+#planner-app .free-learning-steps > li.is-done > span:first-child { background: #244c3b; color: white; }
+#planner-app .free-learning-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+#planner-app .free-learning-actions > button { min-height: 44px; padding: 9px 13px; border: 1px solid #cfddd2; border-radius: 12px; background: transparent; color: #315541; font-size: 12px; font-weight: 600; }
+#planner-app .free-learning-actions > button:first-child { border-color: #244c3b; background: #244c3b; color: white; }
+#planner-app .free-learning-feature { margin-top: 12px; padding-top: 12px; border-top: 1px solid #d7e3da; }
+#planner-app .free-learning-feature > strong { font-size: 13px; color: #244c3b; }
+#planner-app .free-learning-feature > p { margin: 5px 0; color: #56705e; font-size: 12px; line-height: 1.7; }
+#planner-app .free-learning-feature > div { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; }
+#planner-app .free-learning-feature > div > button { min-height: 44px; padding: 6px 0; border: 0; background: transparent; color: #244c3b; font-size: 12px; font-weight: 700; text-align: left; }
+#planner-app .free-learning-feature nav { display: flex; align-items: center; gap: 2px; }
+#planner-app .free-learning-feature nav button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: #e5eee7; color: #315541; font-size: 22px; }
+#planner-app .free-learning-feature nav span { min-width: 30px; color: #64816d; font-size: 11px; text-align: center; }
+#planner-app .free-learning-card button:focus-visible { outline: 2px solid #244c3b; outline-offset: 3px; }
+#planner-app .free-learning-tip { position: relative; margin: 7px 10px; padding: 8px 10px; border-left: 2px solid #aec5b5; border-radius: 0 8px 8px 0; background: #edf3ef; color: #425e4d; font-size: 11px; line-height: 1.6; font-weight: 400; }
+#planner-app [data-free-example="true"]::placeholder { color: #738678; font-style: normal; opacity: 1; }
+.free-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 600px) {
+  #planner-app .free-learning-card { padding: 10px 12px 12px; border-radius: 16px; }
+  #planner-app .free-learning-card > h3 { font-size: 18px; }
+  #planner-app .free-learning-steps { margin: 8px 0; gap: 8px 14px; }
+}

@@ -65,6 +65,7 @@ function saveState(options = {}) {
     saveStateMeta({dirty: false, lastSavedAt: window.FreeDeviceStore.current?.at});
     saveStatus.saving = false; saveStatus.message = '이 기기에 저장됨';
     renderPlannerSaveStatus();
+    window.freeLearning?.schedule();
   }, error => { saveStatus.saving = false; saveStatus.message = error.message; renderPlannerSaveStatus(); });
   return request;
 }
@@ -97,6 +98,14 @@ function renderPlannerSaveStatus() {
 function renderSidebar() {
   renderCoreSidebar(); renderPlannerSaveStatus();
   setText('#topAccountStatus', getAppLanguage() === 'ko' ? '기기 저장형 무료판 · 가입 없음' : 'Free on this device · No account');
+  window.freeLearning?.schedule();
+}
+function renderOnboarding(day) {
+  renderCoreOnboarding(day);
+  if (document.body.hasAttribute('data-free-learning')) {
+    setText('#onboardingPanel .onboarding-restore span', getAppLanguage() === 'ko' ? '오늘 평가' : 'Daily score');
+  }
+  window.freeLearning?.schedule();
 }
 function renderFoundation() {
   renderCoreFoundation();
@@ -162,8 +171,10 @@ async function setup() {
   el('topSearchSubmit').onclick = () => { searchQuery = el('headerSearch').value.trim(); showView('search'); renderAll(); };
   el('headerSearch').onkeydown = event => { if (event.key === 'Enter') { event.preventDefault(); el('topSearchSubmit').click(); } };
   el('searchPageInput').onkeydown = event => { if (event.key === 'Enter') { event.preventDefault(); localSearch(); } };
-  if (!store.current) await saveState();
+  const firstUse = !store.current;
+  if (firstUse) await saveState();
   startBootBrandMotion(); renderPlannerSaveStatus(); hideBootScreen();
+  window.setTimeout(() => window.freeLearning?.init({firstUse}), 0);
   void navigator.storage?.persisted?.().then(value => { el('freeStorageProtection').textContent = value ? '저장 공간 보호가 적용되어 있습니다. 파일 백업도 보관하세요.' : '파일 백업으로 기기 기록을 보관하세요.'; }).catch(() => {});
   scheduleIdleTask(() => setupWeather({persist: false}), 1800);
 }
