@@ -119,10 +119,10 @@ test('a newcomer completes priority, time and reflection through real inputs and
   await expect(card).toContainText('중요한 일에 시간을');
   await card.locator('[data-learn-action=start]').click();
   const time=page.locator('#appointmentList input').first();await expect(time).toBeFocused();await time.fill('집중 업무 시간');
-  await time.blur();await saved(page);
+  await card.locator('h3').click();await saved(page);
   await expect(card).toContainText('오늘의 한 줄');await card.locator('[data-learn-action=start]').click();
   const review=page.locator('[data-day-field=wins]');await expect(review).toBeFocused();await review.fill('중요한 업무를 마무리했어요');
-  await review.blur();await saved(page);
+  await card.locator('h3').click();await saved(page);
   await expect(card).toContainText('오늘의 흐름이 완성');
   await card.locator('[data-learn-action=start]').click();await expect(card).toBeHidden();
   const stateText=await page.evaluate(()=>JSON.stringify(FreeDeviceStore.backup()));
