@@ -27,6 +27,10 @@
   backdrop-filter: none !important;
 }
 #planner-app .brand-row h1 { font-weight: 750 !important; }
+/* Keep the introduction readable beside long translations and narrow CEO
+   content: the explanatory cards follow the heading rather than squeeze it. */
+#planner-app .settings-profile-summary { grid-template-columns: minmax(0, 1fr); }
+#planner-app .settings-profile-summary-grid { min-width: 0; }
 #planner-app:is(.classic-mode, .ceo-mode) :is(
   .panel, .mini-panel, .tool-panel, .summary-card, .coach-card,
   .coach-guide-card, .coach-action-card, .project-focus-card,

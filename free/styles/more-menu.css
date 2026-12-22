@@ -104,6 +104,11 @@
     border-color: #c5d7cb !important;
   }
 }
+@media (pointer: coarse) and (min-width: 641px) and (max-width: 1366px) {
+  /* The focused CEO canvas may be narrow; its shared navigation still needs
+     the full tablet width, including longer translated labels. */
+  #planner-app.ceo-mode .app-header { width: 100% !important; max-width: 100vw !important; }
+}
 
 /* More uses the existing header anchor on large screens and sits above the phone tabs. */
 #planner-app .top-more-menu[open] > .top-more-panel {

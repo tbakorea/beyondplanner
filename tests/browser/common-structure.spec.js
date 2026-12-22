@@ -14,7 +14,13 @@ async function open(context,page,edition,info){
   await page.goto(edition==='free'?'/free/':'/dashboard/index.html');
   await expect(page.locator('#bootScreen')).toHaveCount(0);
   await expect(page.locator('#headerSaveClock')).toHaveAttribute('data-save-state','saved');
-  if(edition==='free')await page.evaluate(()=>{freeLearning.open();document.querySelector('#freeLearningCard [data-learn-action=dismiss]').click();});
+  if(edition==='free'){
+    // Dismiss the real first-use card. Calling open() directly queues a second
+    // page render and does not represent this menu journey's initial state.
+    await expect(page.locator('#freeLearningCard')).toBeVisible();
+    await page.locator('#freeLearningCard [data-learn-action=dismiss]').click();
+    await expect(page.locator('#freeLearningCard')).toBeHidden();
+  }
 }
 async function more(page){
   const node=page.locator('.top-more-menu');if(!await node.evaluate(n=>n.open))await node.locator(':scope > summary').click();
@@ -65,7 +71,7 @@ for(const edition of ['paid','free']){
 
   test(`${edition}: backups and security are separate, all controls remain reachable and labels survive English`,async({context,page},info)=>{
     await open(context,page,edition,info);
-    const field=page.locator('#taskBoard .task-text-input').first();await field.fill('목적별 메뉴에서도 안전한 기록');await field.press('Enter');await saved(page);
+    const field=page.locator('#taskBoard .task-text-input').first();await field.fill('목적별 메뉴에서도 안전한 기록');await expect(field).toHaveValue('목적별 메뉴에서도 안전한 기록');await field.press('Enter');await saved(page);
     await more(page);await expect(page.locator('#accountNewPassword')).toBeHidden();await expect(page.locator('#topExportButton')).toBeHidden();
     for(const id of ['topMenuTools','topSecurityTools',...(edition==='free'?['freeDeviceTools']:[])]){
       const summary=page.locator('#'+id+' > summary');
@@ -94,7 +100,13 @@ for(const edition of ['paid','free']){
       await page.locator('#accountPasswordDetails > summary').click();await expect(page.locator('#accountNewPassword')).toHaveValue('fixture-only-value');
     }
     await page.locator('#closeMoreMenu').click();await more(page);await page.locator('.top-menu-nav [data-top-view=foundation]').click();
-    await page.locator('#languageSelect').selectOption('en');await saved(page);await more(page);
+    await page.locator('#languageSelect').selectOption('en');await saved(page);
+    if(edition==='paid'){
+      const heading=page.locator('.settings-profile-summary h3');await expect(heading).toBeVisible();
+      const box=await heading.boundingBox();expect(box.width).toBeGreaterThan(240);expect(box.height).toBeLessThan(100);
+    }
+    for(const control of await page.locator('.quick-strip > button:visible, .quick-strip .manage-menu-button:visible').all())await expect(control).toBeInViewport({ratio:.99});
+    await more(page);
     await expect(page.locator('#topMenuTools > summary')).toHaveText('Records & backup');
     await expect(page.locator('#topSecurityTools > summary')).toHaveText(edition==='free'?'Privacy & lock':'Security & account');
     await expect(page.locator('[data-menu-action=repeat]')).toHaveText('Repeats');await expect(page.locator('.top-menu-nav [data-top-view=foundation]')).toHaveAccessibleName('My profile');
