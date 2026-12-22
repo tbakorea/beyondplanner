@@ -1,5 +1,5 @@
 {
-  "version": "63213308119450dffdf9",
+  "version": "d3e101d376f0c6d8ab93",
   "paidAssetsUnchanged": true,
   "files": {
     "styles.css": "1d2a39b22275fc9d70e9af08713c623f30652041d55b0d1b7c57486fc88b43da",
@@ -11,13 +11,13 @@
     "app.js": "e11bb03831ad22bcc946c8691e41fec9ec0f598d790780d60d4f6f076f967de0",
     "device-store.js": "12af4b7a831789a91b6efb8f86dd4d50d0527bdcecfa30287d7ed7fea5ab07bb",
     "bootstrap.js": "59f35ca7620795b9f55723dfa0daa710c1edb46b4de5426c83bfbc4ccaf1cf02",
-    "free.css": "31668d90a0148909f1c6eb2b56c4594019ba0afdc51e287f28d576b7260a8f5a",
+    "free.css": "a0d1b2f77516f2e86176761e1d4c52e5cc105c71712ee53aa73434faf1dc98db",
     "icon.svg": "dc848c169513e2348feb29b374b37bc3875a8e4f12ec30b61e30532c7fa9bf89",
     "icon-180.png": "e51ff8e66ab72f9ca28647f505bb349717f0e4e49feb0f60b84b64c6d01d6b77",
     "icon-192.png": "784bb15f7ac18b0b7f78a8ed819d0e4c2a312443e1dcb64ebfef72fcb076446f",
     "icon-512.png": "1fbd7d714abbf4bf3f09527a8aadf3d99b22556b0e73baeff0ffd18c2df731a9",
-    "index.html": "21ba9b268878a9df7cb102cf4c3bc4d9edc8b994e13b27ad9a920ef6b1da39f4",
+    "index.html": "77dedee446b2cac86a5a5a8e64ad992d6f3aa60d84a84182ab55ffe3cb0c7fa0",
     "manifest.webmanifest": "59a3dde80d6912460b667c056708f1b3afee503e6c4758051006a6d8ec19502e",
-    "sw.js": "7731994fcaaf089b8ed4857a03811f3cbaaec01f8b9a62fc3f858158ba010ad1"
+    "sw.js": "86649aa5a9b9c08933194d3b3ec93812573d2438e57f503b9cc8396177d9af87"
   }
 }

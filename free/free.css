@@ -35,14 +35,26 @@
 .free-recovery-actions:not([hidden]) { position: fixed; bottom: 8vh; inset-inline: 16px; z-index: 10000; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .free-recovery-actions button { min-height: 44px; padding: 10px 18px; border: 1px solid #b8cdbd; border-radius: 12px; background: white; color: #214d39; }
 
+/* Bound the grid track as well as its child. An auto-sized workspace lets the
+   guide and the full schedule determine the page height behind the phone tabs. */
+@media screen {
+  #planner-app.day-view-active .app-shell { grid-template-rows: minmax(0, 1fr) !important; }
+  #planner-app.day-view-active .workspace { min-height: 0 !important; height: 100% !important; }
+  #planner-app #taskBoard, #planner-app #taskBoard .task-list { align-content: start !important; }
+  #planner-app #taskBoard .task-list { grid-auto-rows: max-content; padding-bottom: 16px !important; }
+}
+
 /* The first-five-days guide replaces introductory copy, retaining daily score. */
 #planner-app:has(#freeLearningCard:not([hidden])) #view-day.active {
   display: grid !important; grid-template-columns: minmax(0, 1fr) !important;
   grid-template-rows: auto auto auto auto minmax(240px, 1fr) !important;
   gap: 6px !important; min-height: 0 !important; overflow-y: auto !important;
-  overscroll-behavior-y: contain;
+  overscroll-behavior-y: contain; scroll-padding-top: max(58px, var(--daily-title-height));
 }
-#planner-app:has(#freeLearningCard:not([hidden])) #dailyHeader { grid-row: 1 !important; }
+#planner-app:has(#freeLearningCard:not([hidden])) #dailyHeader {
+  grid-row: 1 !important; position: sticky !important; top: 0 !important;
+  z-index: 8 !important; background: #fff !important;
+}
 #planner-app:has(#freeLearningCard:not([hidden])) #dailyPulseZone { grid-row: 2 !important; }
 #planner-app #freeLearningCard { grid-row: 3 !important; grid-column: 1 / -1 !important; }
 #planner-app:has(#freeLearningCard:not([hidden])) #onboardingPanel {
