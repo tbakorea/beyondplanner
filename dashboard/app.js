@@ -6022,8 +6022,10 @@ function setupTopViews() {
   document.querySelectorAll("[data-top-view]").forEach((button) => {
     button.onclick = () => {
       showView(button.dataset.topView);
+      if (button.dataset.settingsDestination) setSettingsTab(button.dataset.settingsDestination);
       button.closest("details")?.removeAttribute("open");
       renderAll();
+      if (button.dataset.settingsDestination === "app") el("settingsAppTab")?.focus({ preventScroll: true });
     };
   });
   const moreMenu = document.querySelector(".top-more-menu");
@@ -6042,6 +6044,24 @@ function setupTopViews() {
       if (!moreMenu.open) moreMenu.querySelector("[data-menu-tools]")?.removeAttribute("open");
     };
     moreMenu.addEventListener("toggle", syncExpandedState);
+    const shortcuts = () => [...panel.querySelectorAll(".top-menu-nav button")]
+      .filter(button => !button.disabled && button.getClientRects().length);
+    summary.addEventListener("keydown", (event) => {
+      if (!["ArrowDown", "ArrowUp"].includes(event.key)) return;
+      event.preventDefault();
+      moreMenu.open = true;
+      const items = shortcuts();
+      (event.key === "ArrowDown" ? items[0] : items.at(-1))?.focus({ preventScroll: true });
+    });
+    panel.addEventListener("keydown", (event) => {
+      if (!event.target.matches(".top-menu-nav button") || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+      event.preventDefault();
+      const items = shortcuts();
+      const index = items.indexOf(event.target);
+      const next = event.key === "Home" ? 0 : event.key === "End" ? items.length - 1
+        : (index + (event.key === "ArrowRight" ? 1 : -1) + items.length) % items.length;
+      items[next]?.focus({ preventScroll: true });
+    });
     document.addEventListener("pointerdown", (event) => {
       if (moreMenu.open && !moreMenu.contains(event.target)) moreMenu.removeAttribute("open");
     });
@@ -6872,12 +6892,6 @@ function renderPlannerSaveStatus() {
     saveStatusNode.title = fullStatusText || "저장 상태";
     saveStatusNode.setAttribute("aria-label", `저장 상태: ${fullStatusText || "확인 중"}`);
     saveStatusNode.classList.toggle("is-warning", saveStatusNode.dataset.saveState === "alert" || saveStatusNode.dataset.saveState === "waiting");
-    const manageSummary = document.querySelector(".top-more-menu summary.manage-menu-button");
-    if (manageSummary) {
-      manageSummary.removeAttribute("data-save-state");
-      manageSummary.title = `관리 메뉴 · 저장 상태: ${fullStatusText || "확인 중"}`;
-      manageSummary.setAttribute("aria-label", `관리 메뉴, 저장 상태: ${fullStatusText || "확인 중"}`);
-    }
   }
 }
 
@@ -7207,17 +7221,24 @@ function applyLanguagePreference() {
   setAttr("#headerSearch", "placeholder", common.searchPlaceholder);
   setAttr("#plannerSearch", "placeholder", common.searchPlaceholder);
   setAttr("#searchPageInput", "placeholder", language === "ko" ? "검색어 또는 질문을 입력하세요. 예: 소풍간 날이 언제이지?" : "Type a search term or question. Example: When was the picnic?");
-  setText(".manage-menu-label", language === "ko" ? "더보기" : "More");
-  setText(".top-more-heading strong", language === "ko" ? "전체 메뉴" : "All features");
-  setText("[data-menu-tools] > summary", language === "ko" ? "관리 · 보안" : "Manage & security");
   setText("#settingsDataTools > summary", language === "ko" ? "자료 관리" : "Manage records");
-  setAttr("#closeMoreMenu", "aria-label", language === "ko" ? "메뉴 닫기" : "Close menu");
   applySettingsLanguagePreference(language);
   normalizePrimaryNavigationLabels(language);
 }
 
 function normalizePrimaryNavigationLabels(language = getAppLanguage()) {
   const labels = languageLabels[language] || languageLabels.en;
+  const moreMenu = document.querySelector(".top-more-menu");
+  if (moreMenu && moreMenu.dataset.language !== language) {
+    moreMenu.dataset.language = language;
+    const menuLabel = language === "ko" ? "전체 메뉴" : "All features";
+    setText(".manage-menu-label", language === "ko" ? "더보기" : "More");
+    setAttr(".manage-menu-button", "aria-label", menuLabel);
+    setAttr(".manage-menu-button", "title", menuLabel);
+    setText(".top-more-heading strong", menuLabel);
+    setText("[data-menu-tools] > summary", language === "ko" ? "관리 · 보안" : "Manage & security");
+    setAttr("#closeMoreMenu", "aria-label", language === "ko" ? "메뉴 닫기" : "Close menu");
+  }
   const topLabels = {
     day: labels.day,
     week: labels.week,
@@ -7240,7 +7261,8 @@ function normalizePrimaryNavigationLabels(language = getAppLanguage()) {
   document.querySelectorAll("[data-top-view='foundation'], [data-view='foundation']").forEach((item) => {
     if (item.matches("button[data-top-view='foundation']") && !item.classList.contains("utility-icon")) item.textContent = settingsLabel;
     item.setAttribute("aria-label", settingsLabel);
-    item.title = settingsLabel;
+    item.title = item.dataset.settingsDestination === "app"
+      ? (language === "ko" ? "화면 및 동작 설정" : "Display and behavior settings") : settingsLabel;
   });
 }
 
