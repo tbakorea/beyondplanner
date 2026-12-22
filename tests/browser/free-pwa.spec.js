@@ -11,6 +11,12 @@ async function deviceTools(page){
   const tools=page.locator('#freeDeviceTools');
   if(!await tools.evaluate(n=>n.open))await tools.locator(':scope > summary').click();
 }
+async function recordTools(page){
+  const menu=page.locator('.top-more-menu');
+  if(!await menu.evaluate(n=>n.open))await menu.locator(':scope > summary').click();
+  const tools=page.locator('#topMenuTools');
+  if(!await tools.evaluate(n=>n.open))await tools.locator(':scope > summary').click();
+}
 test.beforeEach(async({request,context},info)=>{
   if(info.project.metadata.plannerMode)await context.addInitScript(mode=>{
     const key='beyondFree.preferences.v1',prefs=JSON.parse(localStorage.getItem(key)||'{}');
@@ -103,7 +109,7 @@ test('Free aborts a failed local transaction without false saved status and expo
   });
   const input=page.locator('#taskBoard .task-text-input').first();await input.fill('저장 실패에도 보존');await input.press('Enter');
   await expect(page.locator('#headerSaveClock')).toHaveAttribute('data-save-state','alert');
-  await deviceTools(page);
+  await recordTools(page);
   const downloadPromise=page.waitForEvent('download');await page.locator('#freeBackupButton').click();const download=await downloadPromise;
   const stream=await download.createReadStream();let bytes='';for await(const chunk of stream)bytes+=chunk;
   expect(JSON.parse(bytes).state.days).toBeTruthy();expect(bytes).toContain('저장 실패에도 보존');
@@ -149,7 +155,7 @@ test('Free reopens offline, edits records and restores an exported backup withou
   await expect(page.locator('#taskBoard .task-text-input').first()).toHaveValue('오프라인 업무');
   await page.locator('#taskBoard .task-text-input').first().fill('오프라인 수정');
   await page.locator('#taskBoard .task-text-input').first().press('Enter');await saved(page);
-  await deviceTools(page);
+  await recordTools(page);
   const downloadPromise=page.waitForEvent('download');await page.locator('#freeBackupButton').click();
   const stream=await(await downloadPromise).createReadStream();let bytes='';for await(const chunk of stream)bytes+=chunk;
   expect(bytes).toContain('오프라인 수정');

@@ -161,10 +161,14 @@ test('More and Settings reveal management controls without losing feature entry 
   await expect(summary).toBeFocused();
   await expect(more).not.toHaveAttribute('open','');
   await summary.click();
-  await more.locator('[data-menu-tools] > summary').click();
-  for(const id of ['saveNowButton','topPrintButton','topExportButton','topImportButton','lockNowButton','logoutButton']){
+  await more.locator('#topMenuTools > summary').click();
+  for(const id of ['saveNowButton','topPrintButton','topExportButton','topImportButton','topTaskRecoveryButton']){
     await expect(page.locator('#'+id)).toBeVisible();
   }
+  await expect(page.locator('#lockNowButton')).toBeHidden();
+  await more.locator('#topSecurityTools > summary').click();
+  for(const id of ['lockNowButton','logoutButton'])await expect(page.locator('#'+id)).toBeVisible();
+  await expect(page.locator('#accountNewPassword')).toBeHidden();
   // The existing phone interface uses Lock; its privacy-mode controls remain
   // available on the other device layouts rather than being enabled on phones.
   if(!['iphone-compact','iphone-large'].includes(info.project.name))await expect(page.locator('#privacyNowButton')).toBeVisible();
@@ -173,13 +177,17 @@ test('More and Settings reveal management controls without losing feature entry 
   const menuBox=await page.locator('.top-more-panel').boundingBox();
   expect(menuBox.y).toBeGreaterThanOrEqual(0);
   expect(menuBox.y+menuBox.height).toBeLessThanOrEqual(page.viewportSize().height+1);
+  await more.locator('#accountPasswordDetails > summary').click();
   await page.locator('#accountNewPassword').fill('fixture-only-password');
   await page.keyboard.press('Escape');
   await expect(more).not.toHaveAttribute('open','');
   await expect(summary).toBeFocused();
   await summary.click();
   await expect(page.locator('#accountNewPassword')).toBeHidden();
-  await more.locator('[data-menu-tools] > summary').click();
+  await expect(more.locator('#topMenuTools')).not.toHaveAttribute('open','');
+  await more.locator('#topSecurityTools > summary').click();
+  await expect(page.locator('#accountNewPassword')).toBeHidden();
+  await more.locator('#accountPasswordDetails > summary').click();
   await expect(page.locator('#accountNewPassword')).toHaveValue('fixture-only-password');
   for(const view of ['notes','year','search','foundation']){
     if((await more.getAttribute('open'))===null)await summary.click();

@@ -62,7 +62,8 @@ def build():
     head = (SOURCE/'head.html').read_text().replace('__BUILD__', version)
     html = once(html, '  </head>', head + '\n  </head>')
     html = once(html, '    </main>', '    </main>\n'+(SOURCE/'dialogs.html').read_text())
-    html = once(html, '                <details class="menu-utilities"', (SOURCE/'menu.html').read_text()+'\n                <details class="menu-utilities"')
+    html = once(html, '                <details class="menu-utilities" id="topSecurityTools"', (SOURCE/'menu.html').read_text()+'\n                <details class="menu-utilities" id="topSecurityTools"')
+    html = once(html, '                      <span id="editionBackupSlot"></span>', (SOURCE/'record-tools.html').read_text().rstrip())
     html = once(html, '  </body>', f'    <script src="./device-store.js?rev={version}"></script>\n    <script src="./bootstrap.js?rev={version}"></script>\n  </body>')
     files['index.html'] = html.encode()
     manifest = {'id': '/free/', 'name': 'BEYOND Planner Free', 'short_name': 'Beyond Free',

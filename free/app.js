@@ -6026,6 +6026,15 @@ function setupTopViews() {
     moreMenu.dataset.navigationBound = "true";
     const summary = moreMenu.querySelector("summary");
     const panel = moreMenu.querySelector(".top-more-panel");
+    panel.querySelectorAll("[data-menu-action]").forEach((button) => {
+      button.onclick = () => {
+        moreMenu.open = false;
+        const action = button.dataset.menuAction;
+        if (action === "repeat") openRepeatManager("list");
+        if (action === "projects") showView("projects");
+        if (action === "history") openTaskRecoveryHistory();
+      };
+    });
     const dismiss = () => {
       moreMenu.open = false;
       summary.focus({ preventScroll: true });
@@ -6045,7 +6054,7 @@ function setupTopViews() {
     const syncExpandedState = () => {
       if (moreMenu.open) { panel.scrollTop = 0; positionPanel(); }
       summary?.setAttribute("aria-expanded", String(moreMenu.open));
-      if (!moreMenu.open) moreMenu.querySelector("[data-menu-tools]")?.removeAttribute("open");
+      if (!moreMenu.open) moreMenu.querySelectorAll("[data-menu-tools], [data-menu-reset]").forEach(group => group.removeAttribute("open"));
     };
     moreMenu.addEventListener("toggle", syncExpandedState);
     window.addEventListener("resize", positionPanel);
@@ -6829,6 +6838,7 @@ function setupTabs() {
   document.querySelectorAll(".tab").forEach((button) => {
     button.onclick = () => {
       showView(button.dataset.view);
+      if (button.dataset.settingsDestination) setSettingsTab(button.dataset.settingsDestination);
     };
   });
 }
@@ -7241,7 +7251,11 @@ function normalizeCoreNavigationLabels(language = getAppLanguage()) {
     setAttr(".manage-menu-button", "aria-label", menuLabel);
     setAttr(".manage-menu-button", "title", menuLabel);
     setText(".top-more-heading strong", menuLabel);
-    setText("[data-menu-tools] > summary", language === "ko" ? "관리 · 보안" : "Manage & security");
+    setText("#topMenuTools > summary", language === "ko" ? "자료 · 백업" : "Records & backup");
+    setText("#topSecurityTools > summary", language === "ko" ? "보안 · 계정" : "Security & account");
+    setText("#accountPasswordDetails > summary", language === "ko" ? "비밀번호 변경" : "Change password");
+    setText("[data-menu-action='repeat'] > span", language === "ko" ? "반복업무" : "Repeats");
+    setText("[data-menu-action='projects'] > span", language === "ko" ? "프로젝트" : "Projects");
     setAttr("#closeMoreMenu", "aria-label", language === "ko" ? "메뉴 닫기" : "Close menu");
   }
   const topLabels = {
@@ -7262,13 +7276,17 @@ function normalizeCoreNavigationLabels(language = getAppLanguage()) {
       item.title = label;
     });
   });
-  const settingsLabel = labels.foundation || (language === "ko" ? "설정" : "Settings");
   document.querySelectorAll("[data-top-view='foundation'], [data-view='foundation']").forEach((item) => {
+    const settingsLabel = item.dataset.settingsDestination === "app"
+      ? (language === "ko" ? "앱 설정" : "App settings") : (language === "ko" ? "내 정보" : "My profile");
     if (item.matches("button[data-top-view='foundation']") && !item.classList.contains("utility-icon")) item.textContent = settingsLabel;
     item.setAttribute("aria-label", settingsLabel);
     item.title = item.dataset.settingsDestination === "app"
       ? (language === "ko" ? "화면 및 동작 설정" : "Display and behavior settings") : settingsLabel;
   });
+  ["exportButton", "topExportButton", "settingsExportButton"].forEach(id => setNodeText(el(id), language === "ko" ? "Excel 백업" : "Excel backup"));
+  ["importButton", "topImportButton", "settingsImportButton"].forEach(id => setNodeText(el(id), language === "ko" ? "백업 가져오기" : "Restore backup"));
+  setText("#topTaskRecoveryButton", language === "ko" ? "변경 이력 · 되찾기" : "History & recovery");
 }
 
 function applySettingsLanguagePreference(language = getAppLanguage()) {
@@ -18227,6 +18245,7 @@ function renderPlannerSaveStatus() {
   const connection = el('plannerConnectionStatus');
   if (connection) { connection.hidden = name === 'saved'; connection.dataset.saveState = name; connection.textContent = message; }
   const note = el('freeDeviceSaveStatus'); if (note) note.textContent = message;
+  setText('#saveNowButton', ko ? (store.error ? '저장 다시 시도' : '저장 확인') : (store.error ? 'Retry save' : 'Check save'));
 }
 function renderSidebar() {
   renderCoreSidebar(); renderPlannerSaveStatus();
@@ -18266,6 +18285,8 @@ function normalizePrimaryNavigationLabels(language = getAppLanguage()) {
   setAttr('#headerSearch', 'placeholder', ko ? '이 기기의 기록 검색' : 'Search this device');
   setAttr('#searchPageInput', 'placeholder', ko ? '검색어를 입력하세요' : 'Enter a search term');
   setText('.brand-block h1', 'Beyond Free');
+  setText('#topSecurityTools > summary', ko ? '보안 · 잠금' : 'Privacy & lock');
+  setText('#freeBackupButton', ko ? 'JSON 백업' : 'JSON backup');
 }
 function initializePlannerCachedState() {
   const saved = loadCachedPlannerState();
@@ -18294,7 +18315,6 @@ async function setup() {
     await new Promise(resolve => setTimeout(resolve, 0));
     await saveState(); await store.flush();
   };
-  el('freeRetrySave').onclick = () => { void saveState(); };
   el('weatherChip').onclick = () => { showView('foundation'); setSettingsTab('app'); renderAll(); };
   const localSearch = () => {
     searchQuery = (el('searchPageInput')?.value || el('headerSearch')?.value || '').trim();
@@ -18326,7 +18346,7 @@ window.freeLearning = (() => {
     [copy('반복되는 일은 한 번만', 'Set recurring work once'), copy('매주·매월 반복되는 일은 반복업무로 등록하세요. 해당 날짜의 우선업무에 나타납니다.', 'Set a weekly or monthly repeat. It appears in priorities on the relevant dates.'), 'repeat', copy('반복업무 살펴보기', 'Explore repeats')],
     [copy('이번 주의 초점을 오늘의 실행으로', 'Bring your week into today'), copy('주간 초점에서 큰 방향을 정하고, 오늘의 우선업무로 실행할 일을 좁혀보세요.', 'Set a direction in Weekly Focus, then choose today’s concrete priorities.'), 'week', copy('주간 초점 열기', 'Open Weekly Focus')],
     [copy('Money도 실행 계획과 함께', 'Keep Money in the plan'), copy('지출과 입금 일정을 Money에 정리하고, 필요한 항목을 오늘의 업무와 연결하세요.', 'Organize payments and income in Money and connect relevant items to your daily work.'), 'money', copy('Money 살펴보기', 'Explore Money')],
-    [copy('가입 없이, 인터넷 없이도', 'No account. Ready offline.'), copy('기록은 이 기기에 저장합니다. 오프라인 준비를 마치고 파일 백업도 보관하세요. 다른 기기와 자동으로 연동되지 않습니다.', 'Records stay on this device. Finish offline setup and keep a file backup. Other devices do not sync automatically.'), 'device', copy('설치·백업 안내 열기', 'Open install & backup')],
+    [copy('가입 없이, 인터넷 없이도', 'No account. Ready offline.'), copy('기록은 이 기기에 저장합니다. 오프라인 준비 후 자료·백업 메뉴에서 파일도 보관하세요. 다른 기기와 자동으로 연동되지 않습니다.', 'Records stay on this device. Finish offline setup and keep a file from Records & backup. Other devices do not sync automatically.'), 'device', copy('기기 저장·설치 열기', 'Open device & install')],
   ];
   function read() {
     try {

@@ -94,6 +94,7 @@ function renderPlannerSaveStatus() {
   const connection = el('plannerConnectionStatus');
   if (connection) { connection.hidden = name === 'saved'; connection.dataset.saveState = name; connection.textContent = message; }
   const note = el('freeDeviceSaveStatus'); if (note) note.textContent = message;
+  setText('#saveNowButton', ko ? (store.error ? '저장 다시 시도' : '저장 확인') : (store.error ? 'Retry save' : 'Check save'));
 }
 function renderSidebar() {
   renderCoreSidebar(); renderPlannerSaveStatus();
@@ -133,6 +134,8 @@ function normalizePrimaryNavigationLabels(language = getAppLanguage()) {
   setAttr('#headerSearch', 'placeholder', ko ? '이 기기의 기록 검색' : 'Search this device');
   setAttr('#searchPageInput', 'placeholder', ko ? '검색어를 입력하세요' : 'Enter a search term');
   setText('.brand-block h1', 'Beyond Free');
+  setText('#topSecurityTools > summary', ko ? '보안 · 잠금' : 'Privacy & lock');
+  setText('#freeBackupButton', ko ? 'JSON 백업' : 'JSON backup');
 }
 function initializePlannerCachedState() {
   const saved = loadCachedPlannerState();
@@ -161,7 +164,6 @@ async function setup() {
     await new Promise(resolve => setTimeout(resolve, 0));
     await saveState(); await store.flush();
   };
-  el('freeRetrySave').onclick = () => { void saveState(); };
   el('weatherChip').onclick = () => { showView('foundation'); setSettingsTab('app'); renderAll(); };
   const localSearch = () => {
     searchQuery = (el('searchPageInput')?.value || el('headerSearch')?.value || '').trim();

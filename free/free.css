@@ -14,6 +14,9 @@
   padding: 10px 0; border-top: 1px solid #e5ebe7;
 }
 #planner-app .free-device-menu > summary { display: flex; flex-direction: column; align-items: start; gap: 4px; min-height: 44px; padding: 10px 12px; border: 0; border-radius: 12px; background: #f1f6f2; font-size: 14px; color: #214d39; }
+#planner-app #freeDeviceTools > summary { position: relative; display: flex !important; width: 100% !important; min-width: 0 !important; max-width: none !important; height: auto !important; max-height: none !important; min-height: 50px !important; padding: 10px 36px 10px 12px !important; box-sizing: border-box; }
+#planner-app #freeDeviceTools > summary::after { content: ''; position: absolute; right: 17px; top: 21px; width: 7px; height: 7px; border: solid #577067; border-width: 0 1.7px 1.7px 0; transform: rotate(45deg); }
+#planner-app #freeDeviceTools[open] > summary::after { transform: rotate(225deg); }
 #planner-app .free-device-actions { display: grid; gap: 8px; padding: 12px 0 0; }
 #planner-app .free-device-menu small { display: block; padding: 0; background: none; border: 0; line-height: 1.5; color: #607366; font-size: 12px; }
 #planner-app .free-device-menu button {

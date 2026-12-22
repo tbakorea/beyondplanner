@@ -6033,6 +6033,15 @@ function setupTopViews() {
     moreMenu.dataset.navigationBound = "true";
     const summary = moreMenu.querySelector("summary");
     const panel = moreMenu.querySelector(".top-more-panel");
+    panel.querySelectorAll("[data-menu-action]").forEach((button) => {
+      button.onclick = () => {
+        moreMenu.open = false;
+        const action = button.dataset.menuAction;
+        if (action === "repeat") openRepeatManager("list");
+        if (action === "projects") showView("projects");
+        if (action === "history") openTaskRecoveryHistory();
+      };
+    });
     const dismiss = () => {
       moreMenu.open = false;
       summary.focus({ preventScroll: true });
@@ -6052,7 +6061,7 @@ function setupTopViews() {
     const syncExpandedState = () => {
       if (moreMenu.open) { panel.scrollTop = 0; positionPanel(); }
       summary?.setAttribute("aria-expanded", String(moreMenu.open));
-      if (!moreMenu.open) moreMenu.querySelector("[data-menu-tools]")?.removeAttribute("open");
+      if (!moreMenu.open) moreMenu.querySelectorAll("[data-menu-tools], [data-menu-reset]").forEach(group => group.removeAttribute("open"));
     };
     moreMenu.addEventListener("toggle", syncExpandedState);
     window.addEventListener("resize", positionPanel);
@@ -6836,6 +6845,7 @@ function setupTabs() {
   document.querySelectorAll(".tab").forEach((button) => {
     button.onclick = () => {
       showView(button.dataset.view);
+      if (button.dataset.settingsDestination) setSettingsTab(button.dataset.settingsDestination);
     };
   });
 }
@@ -7248,7 +7258,11 @@ function normalizePrimaryNavigationLabels(language = getAppLanguage()) {
     setAttr(".manage-menu-button", "aria-label", menuLabel);
     setAttr(".manage-menu-button", "title", menuLabel);
     setText(".top-more-heading strong", menuLabel);
-    setText("[data-menu-tools] > summary", language === "ko" ? "관리 · 보안" : "Manage & security");
+    setText("#topMenuTools > summary", language === "ko" ? "자료 · 백업" : "Records & backup");
+    setText("#topSecurityTools > summary", language === "ko" ? "보안 · 계정" : "Security & account");
+    setText("#accountPasswordDetails > summary", language === "ko" ? "비밀번호 변경" : "Change password");
+    setText("[data-menu-action='repeat'] > span", language === "ko" ? "반복업무" : "Repeats");
+    setText("[data-menu-action='projects'] > span", language === "ko" ? "프로젝트" : "Projects");
     setAttr("#closeMoreMenu", "aria-label", language === "ko" ? "메뉴 닫기" : "Close menu");
   }
   const topLabels = {
@@ -7269,13 +7283,17 @@ function normalizePrimaryNavigationLabels(language = getAppLanguage()) {
       item.title = label;
     });
   });
-  const settingsLabel = labels.foundation || (language === "ko" ? "설정" : "Settings");
   document.querySelectorAll("[data-top-view='foundation'], [data-view='foundation']").forEach((item) => {
+    const settingsLabel = item.dataset.settingsDestination === "app"
+      ? (language === "ko" ? "앱 설정" : "App settings") : (language === "ko" ? "내 정보" : "My profile");
     if (item.matches("button[data-top-view='foundation']") && !item.classList.contains("utility-icon")) item.textContent = settingsLabel;
     item.setAttribute("aria-label", settingsLabel);
     item.title = item.dataset.settingsDestination === "app"
       ? (language === "ko" ? "화면 및 동작 설정" : "Display and behavior settings") : settingsLabel;
   });
+  ["exportButton", "topExportButton", "settingsExportButton"].forEach(id => setNodeText(el(id), language === "ko" ? "Excel 백업" : "Excel backup"));
+  ["importButton", "topImportButton", "settingsImportButton"].forEach(id => setNodeText(el(id), language === "ko" ? "백업 가져오기" : "Restore backup"));
+  setText("#topTaskRecoveryButton", language === "ko" ? "변경 이력 · 되찾기" : "History & recovery");
 }
 
 function applySettingsLanguagePreference(language = getAppLanguage()) {
