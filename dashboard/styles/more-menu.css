@@ -39,6 +39,23 @@
   line-height: 1.2 !important;
 }
 @media (min-width: 641px) {
+  #planner-app .header-tools { overflow: visible !important; }
+  #planner-app .quick-strip {
+    height: 48px !important;
+    min-height: 48px !important;
+    max-height: none !important;
+    padding: 1px !important;
+    overflow: visible !important;
+  }
+  #planner-app .quick-strip > .top-status .top-more-menu {
+    position: relative !important;
+    height: 44px !important;
+    padding: 0 !important;
+  }
+  #planner-app .top-more-menu[open] > .top-more-panel {
+    position: absolute !important;
+    inset: calc(100% + 8px) calc(0px - var(--menu-inline-shift, 0px)) auto auto !important;
+  }
   #planner-app .quick-strip > .settings-nav-button.header-control,
   #planner-app .quick-strip > .top-status .top-more-menu > .header-control {
     display: inline-flex !important;
@@ -74,6 +91,11 @@
     background: #e8f1eb !important;
     color: #19513b !important;
   }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  /* Secondary destinations stay in More; keep every primary control on screen. */
+  #planner-app .quick-strip > .top-search-wrap,
+  #planner-app .quick-strip > button[data-top-view="notes"] { display: none !important; }
 }
 @media (hover: hover) and (min-width: 641px) {
   #planner-app .quick-strip > .settings-nav-button.header-control:hover,

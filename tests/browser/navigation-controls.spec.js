@@ -59,6 +59,7 @@ test('menu keyboard navigation and dismiss remain clear during an unacknowledged
     await expect(menu).toHaveAttribute('title','전체 메뉴');
     const box=await menu.boundingBox();
     expect(box.width).toBeGreaterThanOrEqual(44);expect(box.height).toBeGreaterThanOrEqual(44);
+    await expect(menu).toBeInViewport({ratio:1});
     const label=await menu.locator('.manage-menu-label').boundingBox();
     expect(label.width).toBeGreaterThan(20);expect(label.height).toBeGreaterThan(9);
     expect(label.y+label.height).toBeLessThanOrEqual(box.y+box.height+1);
@@ -72,10 +73,16 @@ test('menu keyboard navigation and dismiss remain clear during an unacknowledged
     await page.keyboard.press('Escape');
     await expect(menu).toBeFocused();await expect(menu).toHaveAttribute('aria-expanded','false');
     await menu.click();
+    await expect(menu).toHaveAttribute('aria-expanded','true');
     const panel=await page.locator('.top-more-panel').boundingBox();
     expect(panel.x).toBeGreaterThanOrEqual(0);expect(panel.y).toBeGreaterThanOrEqual(0);
     expect(panel.x+panel.width).toBeLessThanOrEqual(page.viewportSize().width+1);
     expect(panel.y+panel.height).toBeLessThanOrEqual(page.viewportSize().height+1);
+    if(page.viewportSize().width>640)await expect.poll(async()=>{
+      const position=await page.locator('.top-more-panel').boundingBox();
+      const anchor=await menu.boundingBox();
+      return Math.abs(position.y-anchor.y-anchor.height-8);
+    }).toBeLessThanOrEqual(1);
     await page.screenshot({path:info.outputPath('header-menu.png'),animations:'disabled'});
     await page.locator('#closeMoreMenu').click();
     await expect(menu).toBeFocused();

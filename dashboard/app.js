@@ -6038,12 +6038,24 @@ function setupTopViews() {
       summary.focus({ preventScroll: true });
     };
     el("closeMoreMenu").addEventListener("click", dismiss);
+    const positionPanel = () => {
+      if (!moreMenu.open) return;
+      if (!window.matchMedia("(min-width: 641px)").matches) {
+        panel.style.removeProperty("--menu-inline-shift");
+        return;
+      }
+      const width = panel.getBoundingClientRect().width;
+      const left = summary.getBoundingClientRect().right - width;
+      const visibleLeft = Math.max(12, Math.min(left, window.innerWidth - width - 12));
+      panel.style.setProperty("--menu-inline-shift", `${visibleLeft - left}px`);
+    };
     const syncExpandedState = () => {
-      if (moreMenu.open) panel.scrollTop = 0;
+      if (moreMenu.open) { panel.scrollTop = 0; positionPanel(); }
       summary?.setAttribute("aria-expanded", String(moreMenu.open));
       if (!moreMenu.open) moreMenu.querySelector("[data-menu-tools]")?.removeAttribute("open");
     };
     moreMenu.addEventListener("toggle", syncExpandedState);
+    window.addEventListener("resize", positionPanel);
     const shortcuts = () => [...panel.querySelectorAll(".top-menu-nav button")]
       .filter(button => !button.disabled && button.getClientRects().length);
     summary.addEventListener("keydown", (event) => {
