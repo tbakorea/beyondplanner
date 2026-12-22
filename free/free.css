@@ -1,0 +1,33 @@
+/* Free edition UI: all selectors are scoped to the generated document. */
+#planner-app [hidden] { display: none !important; }
+#planner-app #coachBubble, #planner-app [data-section-ai],
+#planner-app [data-view="coach"], #planner-app #view-coach,
+#planner-app :is(#aiTaskSuggest,#aiCompassSuggest,#aiScheduleSuggest,#aiMemoSuggest),
+#planner-app :is(#logoutButton,#settingsLogoutButton,#quickLogoutButton),
+#planner-app .password-change-panel, #planner-app .approval-admin-option,
+#planner-app .app-setting-section:has(.backup-email-controls),
+#planner-app .settings-profile-summary, #planner-app .profile-benefit-note,
+#planner-app .profile-interview-map, #planner-app label:has([data-profile-field="coachingStyle"]),
+#planner-app .sheet-ai-actions, #planner-app .ai-answer-panel,
+#planner-app label:has([data-menu-visibility="coach"]) { display: none !important; }
+#planner-app .free-device-menu {
+  padding: 10px 0; border-top: 1px solid #e5ebe7;
+}
+#planner-app .free-device-menu > summary { display: flex; flex-direction: column; align-items: start; gap: 4px; min-height: 44px; padding: 10px 12px; border: 0; border-radius: 12px; background: #f1f6f2; font-size: 14px; color: #214d39; }
+#planner-app .free-device-actions { display: grid; gap: 8px; padding: 12px 0 0; }
+#planner-app .free-device-menu small { display: block; padding: 0; background: none; border: 0; line-height: 1.5; color: #607366; font-size: 12px; }
+#planner-app .free-device-menu button {
+  width: 100%; min-height: 44px; border: 1px solid #dae5dd; border-radius: 12px;
+  background: #f1f6f2; color: #254d3b; padding: 8px 12px; font-size: 13px;
+}
+#planner-app .free-device-menu [hidden], #planner-app #freeSponsor[hidden] { display: none !important; }
+#planner-app .free-sponsor { margin: 8px 0; padding: 12px; border: 1px solid #e3e8e4; border-radius: 13px; background: #f8faf8; }
+#planner-app .free-sponsor > small { color: #6a786e; font-size: 10px; }
+#planner-app .free-sponsor a { display: flex; flex-direction: column; gap: 4px; min-height: 44px; color: #274c39; text-decoration: none; }
+#planner-app .free-sponsor a span { border: 0; padding: 0; background: none; color: #607366; line-height: 1.45; }
+.free-install-dialog { box-sizing: border-box; width: min(440px,calc(100vw - 24px)); max-height: 85dvh; overflow-y: auto; padding: 22px; border: 1px solid #dce6df; border-radius: 22px; color: #214333; background: #fff; }
+.free-install-dialog::backdrop { background: #172f284d; }
+.free-install-dialog p { line-height: 1.7; font-size: 14px; }
+.free-dialog-close { float: right; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #f0f4f1; color: #28513d; font-size: 24px; }
+.free-recovery-actions:not([hidden]) { position: fixed; bottom: 8vh; inset-inline: 16px; z-index: 10000; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.free-recovery-actions button { min-height: 44px; padding: 10px 18px; border: 1px solid #b8cdbd; border-radius: 12px; background: white; color: #214d39; }

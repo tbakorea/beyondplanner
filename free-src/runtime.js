@@ -1,0 +1,166 @@
+/* Edition adapter compiled into the same classic-script scope as the planner.
+   The dashboard source is never modified. No fabricated account or token. */
+function requirePlannerAuth() {}
+function getAuthSession() { return null; }
+async function ensureFreshAuthSession() { return null; }
+function isApprovalAdminEmail() { return false; }
+function isApprovalAdminSession() { return false; }
+function logoutPlanner() {}
+function resumePendingPlannerSave() { return false; }
+function loadCachedPlannerState() {
+  const saved = window.FreeDeviceStore.current?.state;
+  return saved ? migrateState(clonePlannerValue(saved)) : null;
+}
+function persistDisplayCache() {}
+function queueDisplayCachePersist() {}
+function plannerStorageKey() { return 'free-planner'; }
+function plannerStateMetaKey() { return 'free-planner-meta'; }
+function plannerStateBaseKey() { return 'free-planner-base'; }
+function plannerDisplayCacheKey() { return 'free-planner-display'; }
+function readPlannerBaseState() { return clonePlannerValue(window.FreeDeviceStore.current?.state || window.freeInitialBase || loadEmptyState()); }
+function writePlannerBaseState() {}
+function getStateMeta() { return window.freeStateMeta || {}; }
+function saveStateMeta(meta) { window.freeStateMeta = {...getStateMeta(), ...meta}; }
+function canPersistDerivedState() { return accountSaveReady && window.FreeDeviceStore.ready; }
+async function hydrateServerConfig() {}
+async function hydrateServerState() { return false; }
+async function hydrateTodaySlice() { return false; }
+async function pullServerStateIfNewer() {}
+async function refreshServerStateAfterResume() {}
+async function refreshServerStateInBackground() {}
+function queuePassiveServerPull() {}
+function queueResumeServerValidation() {}
+function checkScheduledBackupEmail() {}
+async function sendPlannerBackupEmail() {}
+function loadApprovalUsers() {}
+function updateCoachBubble() {}
+function openSectionCoach() {}
+function renderCoach() {}
+async function runAiSearch() {}
+async function askAi() {}
+async function requestAiSearchAnswer() { aiSearch = {query: '', answer: '', loading: false, error: ''}; }
+function freeNetworkFetch(resource, options = {}) {
+  const url = new URL(typeof resource === 'string' ? resource : resource.url, document.baseURI);
+  if (url.origin !== 'https://api.open-meteo.com' || url.pathname !== '/v1/forecast' || (options.method || 'GET') !== 'GET') {
+    return Promise.reject(new Error('기기 저장판에서는 계정·AI 서버에 연결하지 않습니다.'));
+  }
+  return window.fetch(url.href, {...options, credentials: 'omit'});
+}
+function saveState(options = {}) {
+  if (!accountSaveReady) return;
+  pendingDailyTaskControlSave = null;
+  captureTaskRecoveryHistory();
+  markLocalStateUpdated({pendingSnapshotValid: true});
+  saveStatus.ready = true; saveStatus.saving = true; saveStatus.message = '기기 저장 중';
+  renderPlannerSaveStatus();
+  let snapshot;
+  try { snapshot = options.raw ? clonePlannerValue(state) : preparePlannerStateForPersistence(clonePlannerValue(state)); }
+  catch (error) {
+    window.FreeDeviceStore.fail(error); saveStatus.saving = false; renderPlannerSaveStatus();
+    const failed = Promise.reject(error); failed.catch(() => {}); return failed;
+  }
+  const request = window.FreeDeviceStore.save(snapshot);
+  request.then(() => {
+    if (window.FreeDeviceStore.pending) return;
+    saveStateMeta({dirty: false, lastSavedAt: window.FreeDeviceStore.current?.at});
+    saveStatus.saving = false; saveStatus.message = '이 기기에 저장됨';
+    renderPlannerSaveStatus();
+  }, error => { saveStatus.saving = false; saveStatus.message = error.message; renderPlannerSaveStatus(); });
+  return request;
+}
+function saveDailyTaskControlAction() {
+  markDailyTaskMutation(2200);
+  const pending = saveState();
+  renderDayAfterTaskMutation({deferRender: true});
+  return pending;
+}
+function saveCriticalPlannerAction() {
+  markDailyTaskMutation(2200); markPlannerInputEditing(900); markDailyFieldEditing(900);
+  invalidateCarryoverTaskCache(); refreshDailyStatusViews(); return saveState();
+}
+function scheduleAccountSave() { if (accountSaveReady) void saveState(); }
+function flushPlannerSave() { return saveState(); }
+function persistStateToServer() { return saveState(); }
+function renderPlannerSaveStatus() {
+  const store = window.FreeDeviceStore;
+  const name = store.error ? 'alert' : store.pending || saveStatus.saving ? 'saving' : 'saved';
+  const ko = getAppLanguage() === 'ko';
+  const message = store.error?.message || (name === 'saved' ? (ko ? '이 기기에 저장됨' : 'Saved on this device') : (ko ? '기기 저장 중' : 'Saving on this device'));
+  const clock = el('headerSaveClock');
+  if (clock) { clock.dataset.saveState = name; clock.title = message; clock.setAttribute('aria-label', message); }
+  const pill = el('topSaveStatus');
+  if (pill) { pill.dataset.saveState = name; pill.textContent = compactSaveStatusLabel(name); pill.title = message; }
+  const connection = el('plannerConnectionStatus');
+  if (connection) { connection.hidden = name === 'saved'; connection.dataset.saveState = name; connection.textContent = message; }
+  const note = el('freeDeviceSaveStatus'); if (note) note.textContent = message;
+}
+function renderSidebar() { renderCoreSidebar(); renderPlannerSaveStatus(); }
+function renderFoundation() {
+  renderCoreFoundation();
+  const sections = [...document.querySelectorAll('.settings-group-card')];
+  for (const section of sections) {
+    const heading = section.querySelector('header strong');
+    if (heading?.textContent.match(/운영과 데이터|Operations/i)) {
+      const detail = section.querySelector('header small');
+      if (detail) detail.textContent = getAppLanguage() === 'ko' ? '프로젝트와 기기 기록을 관리합니다.' : 'Manage projects and device records.';
+    }
+  }
+  document.querySelectorAll('.app-setting-section').forEach(section => {
+    const title = section.querySelector('strong');
+    if (title?.textContent.match(/검색.*AI|Search.*AI/i)) section.hidden = true;
+  });
+  setText('#weatherSettingStatus', getAppLanguage() === 'ko' ? '날씨는 온라인에서 확인하며 기록은 이 기기에 저장합니다.' : 'Weather needs a connection; records stay on this device.');
+}
+function normalizePrimaryNavigationLabels(language = getAppLanguage()) {
+  normalizeCoreNavigationLabels(language);
+  const ko = language === 'ko';
+  document.querySelectorAll('[data-top-view="search"], [data-view="search"]').forEach(node => { node.textContent = ko ? '검색' : 'Search'; node.setAttribute('aria-label', node.textContent); });
+  setText('#topSearchToggle', ko ? '검색' : 'Search');
+  setText('#view-search h2', ko ? '기록 검색' : 'Search records');
+  setText('#view-search .eyebrow', ko ? '이 기기의 기록' : 'On this device');
+  setAttr('#headerSearch', 'placeholder', ko ? '이 기기의 기록 검색' : 'Search this device');
+  setAttr('#searchPageInput', 'placeholder', ko ? '검색어를 입력하세요' : 'Enter a search term');
+  setText('.brand-block h1', 'Beyond Free');
+}
+function initializePlannerCachedState() {
+  const saved = loadCachedPlannerState();
+  if (saved) { state = saved; selectedSheetId = state.customSheets.activeId; }
+  window.freeInitialBase = clonePlannerValue(state);
+}
+function showBootLoadFailure() { window.freeBootFailure(new Error('기기 기록을 열지 못했습니다. 원본은 보존됩니다.')); }
+async function setup() {
+  setupGlobalInputEditingGuard(); setupSelectors(); setupTabs();
+  accountSaveReady = true; initialServerHydrationFinished = true;
+  saveStatus = {ready: true, environment: 'device', saving: false, message: '이 기기에 저장됨'};
+  selectedDate = todayInPlanner(); selectedFinanceMonth = monthKey(selectedDate);
+  currentDayPanel = 'main'; daySwipeKey = '';
+  renderHydratedTodayFrame();
+  const store = window.FreeDeviceStore;
+  window.addEventListener('free-storage-error', () => { saveStatus.saving = false; renderPlannerSaveStatus(); });
+  el('freeInstallButton').onclick = window.freeInstall;
+  el('freeProtectStorage').onclick = window.freeProtectStorage;
+  el('freeBackupButton').onclick = async () => {
+    document.activeElement?.blur(); await new Promise(resolve => setTimeout(resolve, 0));
+    try { await saveState(); } catch { /* Export the retained pending copy even when storage is full. */ }
+    window.freeDownloadBackup();
+  };
+  window.freeSaveBeforeUpdate = async () => {
+    document.activeElement?.blur();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    await saveState(); await store.flush();
+  };
+  el('freeRetrySave').onclick = () => { void saveState(); };
+  el('weatherChip').onclick = () => { showView('foundation'); setSettingsTab('app'); renderAll(); };
+  const localSearch = () => {
+    searchQuery = (el('searchPageInput')?.value || el('headerSearch')?.value || '').trim();
+    aiSearch = {query: '', answer: '', loading: false, error: ''}; renderAll();
+  };
+  el('searchPageSubmit').onclick = localSearch;
+  el('topSearchSubmit').onclick = () => { searchQuery = el('headerSearch').value.trim(); showView('search'); renderAll(); };
+  el('headerSearch').onkeydown = event => { if (event.key === 'Enter') { event.preventDefault(); el('topSearchSubmit').click(); } };
+  el('searchPageInput').onkeydown = event => { if (event.key === 'Enter') { event.preventDefault(); localSearch(); } };
+  if (!store.current) await saveState();
+  startBootBrandMotion(); renderPlannerSaveStatus(); hideBootScreen();
+  void navigator.storage?.persisted?.().then(value => { el('freeStorageProtection').textContent = value ? '저장 공간 보호가 적용되어 있습니다. 파일 백업도 보관하세요.' : '파일 백업으로 기기 기록을 보관하세요.'; }).catch(() => {});
+  scheduleIdleTask(() => setupWeather({persist: false}), 1800);
+}

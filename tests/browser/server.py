@@ -7,6 +7,9 @@ lock = threading.Lock()
 revision = 1
 state = {}
 delay = 0
+free_ads = {"enabled": True, "campaigns": []}
+free_worker = ""
+free_offline = False
 
 def reset():
     global state, revision, delay
@@ -36,6 +39,13 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store"); self.end_headers(); self.wfile.write(data)
     def do_GET(self):
         path=self.path.split("?")[0]
+        if path.startswith('/free/') and free_offline: return self.reply({"offlineFixture":True},503)
+        if path == "/free/ads.json": return self.reply(free_ads)
+        if path == "/free/sw.js" and free_worker:
+            data=(STATIC_ROOT/"free/sw.js").read_bytes()+("\n// Fixture update: "+free_worker).encode()
+            self.send_response(200); self.send_header("Content-Type", "text/javascript")
+            self.send_header("Cache-Control", "no-store"); self.end_headers(); self.wfile.write(data)
+            return
         if path == "/api/state":
             with lock: payload={"exists":True,"state":copy.deepcopy(state),"updatedAt":stamp(),"storage":"supabase-db"}
             return self.reply(payload)
@@ -47,13 +57,19 @@ class Handler(SimpleHTTPRequestHandler):
         if path.startswith("/api/"): return self.reply({})
         return super().do_GET()
     def do_POST(self):
-        global state, revision, delay
+        global state, revision, delay, free_ads, free_worker, free_offline
         body=json.loads(self.rfile.read(int(self.headers.get("Content-Length",0))) or b"{}")
         if self.path == "/qa/reset":
             with lock: reset()
             return self.reply({"ok":True})
         if self.path == "/qa/delay":
             delay=float(body.get("seconds",0)); return self.reply({"ok":True})
+        if self.path == "/qa/free-ads":
+            free_ads=body; return self.reply({"ok":True})
+        if self.path == "/qa/free-worker":
+            free_worker=str(body.get("version", "")); return self.reply({"ok":True})
+        if self.path == "/qa/free-offline":
+            free_offline=bool(body.get("offline")); return self.reply({"ok":True})
         if self.path != "/api/state": return self.reply({},404)
         time.sleep(delay)
         with lock:

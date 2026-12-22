@@ -15,6 +15,8 @@ jobs:
           python-version: '3.12'
       - run: node --check dashboard/app.js
       - run: node --check dashboard/features/workbook.js
+      - run: python scripts/build_free_pwa.py --check
+      - run: node --check free/app.js && node --check free/device-store.js && node --check free/bootstrap.js && node --check free/sw.js
       - run: node tests/source_loader_regression.js
       - run: node tests/weather_display_regression.js
       - run: node tests/weekly_carryover_regression.js

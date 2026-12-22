@@ -1,0 +1,1126 @@
+<!doctype html>
+<html lang="ko" data-free-build="6648232ddbf5f0bb592c">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Beyond Free · 기기 저장 플래너</title>
+    <link rel="stylesheet" href="./styles.css?rev=6648232ddbf5f0bb592c" />
+    <link rel="stylesheet" href="./styles/clean-surfaces.css?rev=6648232ddbf5f0bb592c" media="screen" />
+    <link rel="stylesheet" href="./styles/more-menu.css?rev=6648232ddbf5f0bb592c" media="screen" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.open-meteo.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'" />
+    <link rel="manifest" href="./manifest.webmanifest?rev=6648232ddbf5f0bb592c" />
+    <link rel="apple-touch-icon" href="./icon-180.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="stylesheet" href="./free.css?rev=6648232ddbf5f0bb592c" />
+
+  </head>
+  <body id="planner-app">
+    <div class="boot-screen boot-brand-launch" id="bootScreen">
+      <div class="boot-brand-stage">
+        <div class="boot-brand-visual" role="img" aria-label="Beyond Planner">
+          <img class="boot-brand-poster" src="./assets/boot/beyond-planner-intro-v8.jpg" width="1280" height="720" alt="" fetchpriority="high" />
+          <video class="boot-brand-film" id="bootBrandVideo" src="./assets/boot/beyond-planner-intro-v8.mp4" width="1280" height="720" muted playsinline preload="none" poster="./assets/boot/beyond-planner-intro-v8.jpg" aria-hidden="true"></video>
+        </div>
+        <div class="boot-readiness" aria-label="앱 준비 상태">
+          <span class="boot-status-message" id="bootMessage" role="status">오늘 일정을 불러오는 중</span>
+          <button type="button" id="bootRetryButton" class="boot-retry" hidden>다시 시도</button>
+        </div>
+      </div>
+    </div>
+    <header class="app-header" inert>
+      <div class="brand-block" aria-label="Beyond Free 기기 저장 플래너">
+        <div class="brand-row">
+          <h1>Beyond Work</h1>
+          <button class="weather-chip" id="weatherChip" type="button" hidden title="오늘 날씨" aria-label="오늘 날씨"></button>
+          <span id="headerSaveClock" class="header-save-clock" data-save-state="waiting" role="img" aria-label="저장 상태: 확인 중" title="저장 상태 확인 중">
+            <svg class="save-clock-face" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <circle class="save-clock-dial" cx="14" cy="14" r="10.25" />
+              <path class="save-clock-indices" d="M14 5.8v1.5M22.2 14h-1.5M14 22.2v-1.5M5.8 14h1.5" />
+              <g class="save-clock-hour"><path d="M14 14l4.1-2.65" /></g>
+              <g class="save-clock-minute"><path d="M14 15.2V7.8" /></g>
+              <circle class="save-clock-pivot" cx="14" cy="14" r="1.25" />
+              <path class="save-clock-check" d="m9.6 14.1 3 3 5.8-6.2" />
+              <path class="save-clock-alert" d="M14 9v6m0 3h.01" />
+            </svg>
+          </span>
+          <button class="coach-bubble" id="coachBubble" type="button" title="AI 코칭" aria-label="AI 코칭"></button>
+        </div>
+        <button id="modeToggle" type="button">CEO mode</button>
+      </div>
+      <div class="header-tools">
+        <nav class="quick-strip" aria-label="빠른 이동">
+          <div class="top-search-wrap">
+            <button class="top-search-toggle" id="topSearchToggle" type="button">검색</button>
+            <div class="top-search" id="topSearchPopover" hidden>
+              <span>빠른 검색</span>
+              <input id="headerSearch" type="search" placeholder="검색 또는 질문" />
+              <button id="topSearchSubmit" type="button">실행</button>
+              <button class="icon-close top-search-close" id="topSearchClose" type="button" aria-label="검색 닫기">×</button>
+            </div>
+          </div>
+          <button class="settings-nav-button utility-icon header-control" type="button" data-top-view="foundation" data-settings-destination="app" aria-label="설정" title="화면 및 동작 설정">
+            <svg class="header-control-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h4m6 0h6M4 17h6m6 0h4"/><circle cx="11" cy="7" r="3"/><circle cx="13" cy="17" r="3"/></svg>
+            <span class="settings-label" aria-hidden="true">설정</span>
+          </button>
+          <button type="button" data-top-view="day">Today</button>
+          <button type="button" data-top-view="memos">Memo</button>
+          <button type="button" data-top-view="week">Week</button>
+          <button type="button" data-top-view="month">Month</button>
+          <button type="button" data-top-view="projects" hidden>Projects</button>
+          <button type="button" data-top-view="notes">Money</button>
+          <div class="top-status" aria-label="플래너 상태">
+            <span id="topYearProgress">Year 0%</span>
+            <span id="topCarryover">이월 0</span>
+            <span id="topSearchCount">검색 0</span>
+            <span id="topSaveStatus" class="save-status-pill" title="저장 확인 중" aria-label="저장 상태">확인</span>
+            <span id="topAccountStatus">-</span>
+            <details class="top-more-menu">
+              <summary class="manage-menu-button header-control" aria-label="전체 메뉴" title="전체 메뉴" aria-controls="plannerMorePanel" aria-expanded="false">
+                <svg class="header-control-symbol menu-grid-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6" height="6" rx="1.6"/><rect x="14" y="4" width="6" height="6" rx="1.6"/><rect x="4" y="14" width="6" height="6" rx="1.6"/><rect x="14" y="14" width="6" height="6" rx="1.6"/></svg>
+                <span class="manage-menu-label">더보기</span>
+              </summary>
+              <div class="top-more-panel" id="plannerMorePanel" role="region" aria-labelledby="plannerMoreTitle">
+                <div class="top-more-heading">
+                  <strong id="plannerMoreTitle">전체 메뉴</strong>
+                  <button type="button" id="closeMoreMenu" aria-label="메뉴 닫기">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                  </button>
+                </div>
+                <div class="top-menu-section top-menu-nav" aria-label="보조 섹션">
+                  <button type="button" data-top-view="search">검색</button>
+                  <button type="button" data-top-view="notes">Money</button>
+                  <button type="button" data-top-view="year">연간</button>
+                  <button type="button" data-top-view="sheets" hidden>Sheets</button>
+                  <button class="settings-nav-button" type="button" data-top-view="foundation" data-settings-destination="user">설정</button>
+                </div>
+                <details class="free-device-menu" id="freeDeviceTools">
+                  <summary><strong>기기 저장 · 설치</strong>
+                  <small id="freeDeviceSaveStatus" role="status">기기 기록 확인 중</small>
+                  </summary><div class="free-device-actions">
+                  <button id="freeInstallButton" type="button">앱 설치 안내</button>
+                  <button id="freeBackupButton" type="button">기록 파일 백업</button>
+                  <button id="freeRetrySave" type="button">기기 저장 다시 시도</button>
+                  <button id="freeApplyUpdate" type="button" hidden>저장 후 앱 업데이트</button>
+                  <small id="freeOfflineStatus" role="status">오프라인 사용 준비 중</small>
+                  <button id="freeProtectStorage" type="button">저장 공간 보호 요청</button>
+                  <small id="freeStorageProtection">기록은 이 브라우저에 보관됩니다. 파일 백업도 보관하세요.</small>
+                  </div>
+                </details>
+                <aside id="freeSponsor" class="free-sponsor" aria-label="광고" hidden>
+                  <small>광고</small>
+                  <a id="freeSponsorLink" target="_blank" rel="sponsored noopener noreferrer" referrerpolicy="no-referrer">
+                    <strong id="freeSponsorTitle"></strong><span id="freeSponsorBody"></span>
+                  </a>
+                </aside>
+
+                <details class="menu-utilities" id="topMenuTools" data-menu-tools>
+                  <summary>관리 · 보안</summary>
+                  <div class="menu-utility-body">
+                    <div class="top-menu-section top-menu-actions" aria-label="관리 작업">
+                      <button id="privacyNowButton" type="button">보안모드</button>
+                      <select id="privacyTimeoutSelect" aria-label="보안모드 자동 실행 시간" disabled>
+                        <option value="0">자동 보안 꺼짐</option>
+                        <option value="30">30초</option>
+                        <option value="60">1분</option>
+                        <option value="180">3분</option>
+                        <option value="300">5분</option>
+                        <option value="600">10분</option>
+                      </select>
+                      <button id="saveNowButton" type="button">저장 확인</button>
+                      <button id="topPrintButton" type="button">인쇄</button>
+                      <button id="topExportButton" type="button">내보내기</button>
+                      <button id="topImportButton" type="button">가져오기</button>
+                      <button id="lockNowButton" type="button">잠금</button>
+                    </div>
+                    <div class="password-change-panel" aria-label="계정 비밀번호 변경">
+                      <strong>비밀번호 변경</strong>
+                      <input id="accountNewPassword" type="password" autocomplete="new-password" minlength="6" placeholder="새 비밀번호" />
+                      <input id="accountNewPasswordConfirm" type="password" autocomplete="new-password" minlength="6" placeholder="새 비밀번호 확인" />
+                      <button id="accountPasswordButton" type="button">변경</button>
+                      <small id="accountPasswordMessage" role="status"></small>
+                    </div>
+                    <button id="logoutButton" type="button">로그아웃</button>
+                  </div>
+                </details>
+              </div>
+            </details>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <p id="plannerConnectionStatus" class="planner-connection-status" role="status" aria-live="polite">자료를 불러오는 중입니다.</p>
+    <main class="app-shell" inert>
+      <aside class="sidebar">
+        <section class="tool-panel">
+          <label class="search-box">
+            빠른 검색
+            <input id="plannerSearch" type="search" placeholder="검색 또는 질문" />
+          </label>
+          <div class="tool-actions">
+            <button id="printButton" type="button">인쇄</button>
+            <button id="exportButton" type="button">내보내기</button>
+            <button id="importButton" type="button">가져오기</button>
+            <input id="importFile" type="file" accept=".xls,.html,.json,.beyondwork,application/vnd.ms-excel,application/json" hidden />
+          </div>
+        </section>
+        <nav class="tabs" aria-label="플래너 섹션">
+          <button class="tab active" data-view="day">Today</button>
+          <button class="tab" data-view="memos">Memo</button>
+          <button class="tab" data-view="week">Week</button>
+          <button class="tab" data-view="month">Month</button>
+          <button class="tab" data-view="projects" hidden>Projects</button>
+          <button class="tab" data-view="notes">Money</button>
+          <button class="tab" data-view="sheets" hidden>Sheets</button>
+          <button class="tab" data-view="year">Year</button>
+          <button class="tab settings-tab-button" data-view="foundation" aria-label="설정" title="설정"><svg class="header-control-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h4m6 0h6M4 17h6m6 0h4"/><circle cx="11" cy="7" r="3"/><circle cx="13" cy="17" r="3"/></svg></button>
+        </nav>
+        <section class="mini-panel">
+          <span id="selectedDatePanelLabel">선택 날짜</span>
+          <strong id="selectedDateLabel">-</strong>
+          <small id="selectedWeekLabel">-</small>
+        </section>
+        <section class="mini-panel">
+          <span id="yearProgressPanelLabel">연간 진행</span>
+          <strong id="yearProgress">0%</strong>
+          <small id="yearProgressText">0 / 365</small>
+        </section>
+        <section class="mini-panel">
+          <span id="carryoverPanelLabel">열린 이월</span>
+          <strong id="carryoverCount">0</strong>
+          <small>전일 미완료 연결</small>
+        </section>
+        <section class="mini-panel">
+          <span id="searchPanelLabel">검색 결과</span>
+          <strong id="searchCount">0</strong>
+          <small id="searchHint">검색어를 입력하세요</small>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <section class="view" id="view-foundation">
+          <div class="page-title">
+            <div class="page-title-copy">
+              <p class="eyebrow">Settings</p>
+              <h2>My Setup</h2>
+            </div>
+            <div class="page-title-actions">
+              <button class="mini-action section-ai-button" type="button" data-section-ai="foundation">AI</button>
+            </div>
+          </div>
+          <div class="settings-primary-actions" aria-label="설정 기본 메뉴">
+            <label class="settings-select">
+              <span>Language</span>
+              <select id="languageSelect" aria-label="언어 선택">
+                <option value="en">English</option>
+                <option value="ko">한국어</option>
+              </select>
+            </label>
+            <button class="mini-action danger-action" id="settingsLogoutButton" type="button">로그아웃</button>
+            <details class="settings-data-tools" id="settingsDataTools">
+              <summary>자료 관리</summary>
+              <div class="settings-data-actions">
+                <button class="mini-action" id="settingsTaskRecoveryButton" type="button">변경 이력 · 되찾기</button>
+                <button class="mini-action" id="settingsExportButton" type="button">내보내기</button>
+                <button class="mini-action" id="settingsImportButton" type="button">가져오기</button>
+              </div>
+            </details>
+          </div>
+          <div class="settings-shortcuts" aria-label="설정 바로가기">
+            <button type="button" data-settings-view="year">연간 달력</button>
+            <button type="button" data-settings-view="day">오늘 화면</button>
+            <button type="button" data-settings-view="search">검색</button>
+          </div>
+          <div class="settings-tabbar" role="tablist" aria-label="설정 분류">
+            <button class="is-active" id="settingsUserTab" type="button" role="tab" aria-selected="true" aria-controls="settingsUserPanel" data-settings-tab="user">사용자 설정</button>
+            <button id="settingsAppTab" type="button" role="tab" aria-selected="false" aria-controls="settingsAppPanel" data-settings-tab="app">앱 설정</button>
+          </div>
+          <div class="foundation-grid">
+            <article class="panel span-12 planner-options-panel" id="settingsAppPanel" role="tabpanel" aria-labelledby="settingsAppTab" data-settings-panel="app" hidden>
+              <div class="settings-panel-head">
+                <div>
+                  <p class="eyebrow">App Controls</p>
+                  <h3>앱 설정</h3>
+                </div>
+                <small>자주 쓰는 흐름은 위에, 운영과 백업은 아래에 모았습니다.</small>
+              </div>
+              <div class="planner-option-grid">
+                <section class="settings-group-card">
+                  <header>
+                    <span>01</span>
+                    <div>
+                      <strong>핵심 사용 흐름</strong>
+                      <small>오늘 화면에서 매일 반복해서 쓰는 설정입니다.</small>
+                    </div>
+                  </header>
+                  <div class="settings-group-body">
+                    <div class="planner-option-item app-setting-section">
+                      <span>
+                        <strong>오늘 · 우선업무</strong>
+                        <small>우선업무를 촘촘하게 유지하고, 미완료 이월과 10:00 같은 시간 표기를 자동 반영합니다.</small>
+                      </span>
+                      <span class="setting-status-pill">DB 저장</span>
+                    </div>
+                    <div class="planner-option-item app-setting-section">
+                      <span>
+                        <strong>오늘 · 시간별 일정</strong>
+                        <small>
+                          30분/1시간 단위와 하루에 보일 시작시간, 종료시간을 설정합니다.
+                          <b id="scheduleRangeLabel">08:00 ~ 19:30</b>
+                        </small>
+                      </span>
+                      <div class="settings-control-stack">
+                        <span class="schedule-unit-toggle settings-unit-toggle" aria-label="시간 단위 선택">
+                          <button class="mini-action" id="scheduleUnit30" type="button">30분</button>
+                          <button class="mini-action" id="scheduleUnit60" type="button">1시간</button>
+                        </span>
+                        <span class="time-range-controls" aria-label="일정 시작 종료 시간">
+                          <label>시작 <input id="scheduleStartTime" type="time" step="1800" value="08:00" /></label>
+                          <label>종료 <input id="scheduleEndTime" type="time" step="1800" value="19:30" /></label>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="settings-group-card">
+                  <header>
+                    <span>02</span>
+                    <div>
+                      <strong>화면과 섹션</strong>
+                      <small>메뉴 표시, 달력, Money 표시처럼 화면에 보이는 규칙입니다.</small>
+                    </div>
+                  </header>
+                  <div class="settings-group-body">
+                    <div class="planner-option-item app-setting-section menu-visibility-option">
+                      <span>
+                        <strong>메인 메뉴</strong>
+                        <small>필요한 섹션만 메인 메뉴에 보이게 합니다. 오늘과 설정은 항상 표시됩니다.</small>
+                      </span>
+                      <div class="menu-visibility-grid" aria-label="메인 메뉴 표시 설정">
+                        <label><input type="checkbox" data-menu-visibility="week" /> <span>주간</span></label>
+                        <label><input type="checkbox" data-menu-visibility="month" /> <span>월간</span></label>
+                        <label hidden><input type="checkbox" data-menu-visibility="projects" /> <span>프로젝트</span></label>
+                        <label><input type="checkbox" data-menu-visibility="notes" /> <span>Money</span></label>
+                        <label><input type="checkbox" data-menu-visibility="memos" /> <span>메모</span></label>
+                        <label hidden><input type="checkbox" data-menu-visibility="sheets" /> <span>시트</span></label>
+                        <label><input type="checkbox" data-menu-visibility="year" /> <span>연간</span></label>
+                      </div>
+                    </div>
+                    <div class="planner-option-item app-setting-section">
+                      <span>
+                        <strong>주간</strong>
+                        <small>위클리 포커스, 역할별 핵심행동, 日 시작 주간, 이월 항목을 관리합니다.</small>
+                      </span>
+                      <span class="setting-status-pill">日 시작</span>
+                    </div>
+                    <div class="planner-option-item app-setting-section">
+                      <span>
+                        <strong>월간 · 연간</strong>
+                        <small>日 시작 달력, 한국 공휴일, 음력 표시, 기념일, 연도 이동을 관리합니다.</small>
+                      </span>
+                      <span class="setting-status-pill">년. 월. 일.</span>
+                    </div>
+                    <div class="planner-option-item app-setting-section">
+                      <span>
+                        <strong>Money</strong>
+                        <small>오늘/주간에 Money 항목이 보일 때 금액 표시 여부를 정합니다.</small>
+                      </span>
+                      <label class="settings-toggle">
+                        <input id="financeAmountVisibilityToggle" type="checkbox" checked />
+                        <span>보이기</span>
+                      </label>
+                    </div>
+                    <div class="planner-option-item app-setting-section">
+                      <span>
+                        <strong>날씨</strong>
+                        <small id="weatherSettingStatus">오늘 날씨를 자동으로 기록하고 AI 코칭에 반영합니다.</small>
+                      </span>
+                      <div class="settings-control-stack weather-settings-controls">
+                        <label class="settings-toggle">
+                          <input id="weatherAutoToggle" type="checkbox" checked />
+                          <span>자동 입력</span>
+                        </label>
+                        <span class="weather-settings-row">
+                          <label>위치
+                            <select id="weatherLocationMode">
+                              <option value="default">기본 지역</option>
+                              <option value="device">현재 위치</option>
+                            </select>
+                          </label>
+                          <label>지역
+                            <select id="weatherDefaultRegion">
+                              <option value="ulsan">울산</option>
+                              <option value="seoul">서울</option>
+                              <option value="busan">부산</option>
+                              <option value="daegu">대구</option>
+                              <option value="gwangju">광주</option>
+                              <option value="jeju">제주</option>
+                            </select>
+                          </label>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="settings-group-card">
+                  <header>
+                    <span>03</span>
+                    <div>
+                      <strong>운영과 데이터</strong>
+                      <small>프로젝트, AI, 사용자 승인, 백업을 한곳에서 관리합니다.</small>
+                    </div>
+                  </header>
+                  <div class="settings-group-body">
+                    <div class="planner-option-item app-setting-section">
+                      <span>
+                        <strong>프로젝트</strong>
+                        <small>프로젝트 목록, 세부 페이지, 다음 행동, 프로젝트 자금 시뮬레이션을 관리합니다.</small>
+                      </span>
+                      <span class="setting-status-pill">슬라이드 상세</span>
+                    </div>
+                    <div class="planner-option-item app-setting-section">
+                      <span>
+                        <strong>검색 · AI</strong>
+                        <small>입력한 목표, 업무, 일정, 사용자 정보를 바탕으로 질문과 섹션별 코칭을 제공합니다.</small>
+                      </span>
+                      <span class="setting-status-pill">허용 계정</span>
+                    </div>
+                    <div class="planner-option-item app-setting-section approval-admin-option" id="approvalAdminOption" hidden>
+                      <span>
+                        <strong>사용자 승인 관리</strong>
+                        <small>가입한 사용자를 승인, 보류, 정지하고 등급을 조정합니다. 관리자 계정에서만 보입니다.</small>
+                      </span>
+                      <div class="approval-admin-panel">
+                        <div class="approval-stats-grid" id="approvalStatsGrid" aria-label="가입 승인 현황">
+                          <span><strong id="approvalTotalCount">0</strong><small>누적 가입</small></span>
+                          <span><strong id="approvalPendingCount">0</strong><small>승인 대기</small></span>
+                          <span><strong id="approvalApprovedCount">0</strong><small>사용 승인</small></span>
+                          <span><strong id="approvalBlockedCount">0</strong><small>보류/정지</small></span>
+                        </div>
+                        <ol class="approval-flow-list" aria-label="승인 절차">
+                          <li><strong>가입 접수</strong><span>신규 회원은 자동으로 승인 대기 상태가 됩니다.</span></li>
+                          <li><strong>관리자 검토</strong><span>계정, 이름, 등급을 확인하고 승인 여부를 결정합니다.</span></li>
+                          <li><strong>사용 시작</strong><span>승인된 계정만 Beyond Work 데이터 화면에 접근합니다.</span></li>
+                        </ol>
+                        <div class="settings-action-row">
+                          <button class="mini-action" id="approvalRefreshUsers" type="button">목록 새로고침</button>
+                        </div>
+                        <small class="approval-admin-status" id="approvalAdminStatus">승인 목록을 불러오지 않았습니다.</small>
+                        <div class="approval-user-list" id="approvalUserList" aria-label="사용자 승인 목록"></div>
+                      </div>
+                    </div>
+                    <div class="planner-option-item app-setting-section">
+                      <span>
+                        <strong>메일 백업</strong>
+                        <small>상단 내보내기와 같은 Excel 백업을 메일로 받을 주기만 정합니다.</small>
+                      </span>
+                      <div class="settings-control-stack backup-email-controls">
+                        <span class="backup-email-row">
+                          <label>주기
+                            <select id="backupEmailFrequency">
+                              <option value="off">끄기</option>
+                              <option value="weekly">매주</option>
+                              <option value="monthly">매월</option>
+                            </select>
+                          </label>
+                          <label>받을 메일
+                            <input id="backupEmailRecipient" type="email" autocomplete="email" placeholder="you@example.com" />
+                          </label>
+                        </span>
+                        <span class="settings-action-row">
+                          <button class="mini-action" id="sendBackupEmailButton" type="button">지금 메일로 보내기</button>
+                        </span>
+                        <small class="backup-email-status" id="backupEmailStatus">파일 내보내기/가져오기는 설정 상단 버튼을 사용합니다.</small>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </article>
+            <article class="panel span-12 settings-profile-summary" data-settings-panel="user">
+              <div>
+                <p class="eyebrow">Profile Setup</p>
+                <h3>처음에는 5개만 입력합니다</h3>
+              </div>
+              <div class="settings-profile-summary-grid">
+                <span><strong>기본</strong>정체성, 하는 일, 목표, 고민, 코칭 방식</span>
+                <span><strong>선택</strong>사명, 가치, 역할, 건강은 필요할 때만</span>
+                <span><strong>효과</strong>적게 입력해도 오늘의 판단부터 좋아집니다</span>
+              </div>
+            </article>
+            <article class="panel span-12" id="settingsUserPanel" role="tabpanel" aria-labelledby="settingsUserTab" data-settings-panel="user">
+              <div class="settings-step-heading">
+                <span>1</span>
+                <div>
+                  <h3>기본 입력</h3>
+                  <p>나의 목표와 계획에 필요한 정보를 입력합니다.</p>
+                </div>
+              </div>
+              <p class="profile-benefit-note">아래 5개만 있어도 오늘의 우선순위, 일정 배치, 코칭 문장이 사용자 상황에 맞게 조정됩니다.</p>
+              <div class="profile-interview-map" aria-label="사용자 인터뷰 단계">
+                <span><strong>1</strong> 기본 입력</span>
+                <span><strong>2</strong> 선택 입력</span>
+              </div>
+              <div class="profile-onboarding">
+                <section class="profile-stage is-essential">
+                  <div class="profile-stage-title">
+                    <span>기본 입력</span>
+                    <strong>오늘부터 바로 쓰는 정보</strong>
+                    <small>길게 쓰지 않아도 됩니다. 한 줄씩만 적어도 충분합니다.</small>
+                  </div>
+                  <div class="profile-grid compact-profile profile-basic-grid">
+                    <label><span class="row-label">가장 가까운 모습</span><select data-profile-field="personaType">
+                      <option value="">선택</option>
+                      <option value="ceo">CEO/대표</option>
+                      <option value="entrepreneur">개인사업자/프리랜서</option>
+                      <option value="owner">자영업자/매장 운영자</option>
+                      <option value="employee">직장인/팀원</option>
+                      <option value="manager">관리자/팀장</option>
+                      <option value="student">학생</option>
+                      <option value="growth">자기개발</option>
+                      <option value="secondLife">은퇴 준비/인생 2막</option>
+                      <option value="other">기타</option>
+                    </select></label>
+                    <label><span class="row-label">지금 하는 일</span><input data-profile-field="personaCustom" type="text" placeholder="예: 부동산 개발과 운영을 챙깁니다" /></label>
+                    <label><span class="row-label">올해 바꾸고 싶은 것</span><textarea data-profile-field="goals" rows="2" placeholder="예: 현금흐름 안정, 건강 회복, 미뤄둔 프로젝트 끝내기"></textarea></label>
+                    <label><span class="row-label">이번 달 가장 신경 쓰이는 일</span><textarea data-profile-field="currentChallenges" rows="2" placeholder="예: 일정이 밀림, 자금 확인, 체력 저하, 가족시간 부족"></textarea></label>
+                    <label><span class="row-label">원하는 코칭 방식</span><input data-profile-field="coachingStyle" type="text" placeholder="예: 짧고 단호하게, 따뜻하게, 숫자로" /></label>
+                    <label><span class="row-label">오프닝 방향</span><textarea data-profile-field="openingDirection" rows="2" placeholder="예: 담대하게 결정하도록, 계획을 먼저 세우도록, 성실하게 한 칸씩 채우도록"></textarea></label>
+                  </div>
+                </section>
+                <details class="profile-stage profile-optional-stage">
+                  <summary>
+                    <span>선택 입력</span>
+                    <strong>더 정확한 코칭을 원할 때만 열기</strong>
+                    <small>사명, 역할, 실행 리듬, 건강 정보는 필요할 때 천천히 채웁니다.</small>
+                  </summary>
+                  <div class="profile-grid compact-profile profile-optional-core">
+                    <label><span class="row-label">결정 기준</span><textarea data-profile-field="decisionPrinciples" rows="2" placeholder="예: 무리한 약속 금지, 현금 먼저 확인"></textarea></label>
+                    <label><span class="row-label">집중 시간</span><input data-profile-field="energyWindow" type="text" placeholder="예: 오전 9-11시" /></label>
+                    <label><span class="row-label">자주 막히는 상황</span><textarea data-profile-field="risks" rows="2" placeholder="예: 일이 크면 미룸, 거절을 못함"></textarea></label>
+                    <label><span class="row-label">몸 상태</span><textarea data-profile-field="healthStatus" rows="2" placeholder="예: 피로감, 허리 통증, 혈압 관리"></textarea></label>
+                  </div>
+                  <details class="profile-optional-block profile-nested-detail">
+                    <summary>사명, 가치, 역할 목표</summary>
+                    <textarea data-store="foundation.mission" rows="3" placeholder="무엇을 위해 일하고, 어떤 기준으로 선택할지 짧게 적습니다."></textarea>
+                    <div class="value-list" id="valuesList"></div>
+                    <div class="role-goal-table" id="roleGoalTable"></div>
+                  </details>
+                  <details class="profile-optional-block profile-nested-detail">
+                    <summary>상세 정보와 건강 리듬</summary>
+                    <div class="profile-grid compact-profile profile-advanced-grid">
+                      <label><span class="row-label">연령대</span><input data-profile-field="age" type="text" placeholder="예: 40대, 52세" /></label>
+                      <label><span class="row-label">직함/역할</span><input data-profile-field="job" type="text" placeholder="예: 대표, 매니저" /></label>
+                      <label><span class="row-label">챙길 사람/일</span><textarea data-profile-field="roles" rows="2" placeholder="예: 회사 운영, 가족, 투자"></textarea></label>
+                      <label><span class="row-label">잘 풀리는 방식</span><textarea data-profile-field="strengths" rows="2" placeholder="예: 숫자로 볼 때, 사람을 만나면 빨라짐"></textarea></label>
+                      <label><span class="row-label">활동량</span><input data-profile-field="activityLevel" type="text" placeholder="예: 앉아 있는 시간이 많음" /></label>
+                      <label><span class="row-label">운동 목표</span><input data-profile-field="exerciseGoal" type="text" placeholder="예: 매일 20분 걷기" /></label>
+                      <label><span class="row-label">수면/회복</span><input data-profile-field="recoveryPattern" type="text" placeholder="예: 6시간 수면" /></label>
+                      <label><span class="row-label">주의할 점</span><textarea data-profile-field="exerciseLimits" rows="2" placeholder="피해야 할 운동, 검진/투약 메모"></textarea></label>
+                    </div>
+                  </details>
+                </details>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-year">
+          <div class="year-header">
+            <div class="page-title">
+              <div class="page-title-copy">
+                <p class="eyebrow">Year At A Glance</p>
+                <h2 id="yearPageTitle">Year Plan</h2>
+              </div>
+              <div class="page-title-actions">
+                <button class="mini-action section-ai-button" type="button" data-section-ai="year">AI</button>
+              </div>
+            </div>
+            <div class="year-controls">
+              <button id="yearPrev" type="button" aria-label="이전 연도">‹</button>
+              <span class="year-picker">
+                <select id="yearLabel" aria-label="연도 선택"></select>
+              </span>
+              <button id="yearNext" type="button" aria-label="다음 연도">›</button>
+              <button id="yearCurrent" type="button">올해</button>
+            </div>
+          </div>
+          <div class="year-layout">
+            <article class="panel span-12">
+              <div class="year-grid" id="yearGrid"></div>
+            </article>
+            <article class="panel span-6">
+              <h3>Year Goals</h3>
+              <div class="editable-list" id="yearGoals"></div>
+            </article>
+            <article class="panel span-6">
+              <h3>Someday List</h3>
+              <div class="editable-list" id="futureLog"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-month">
+          <div class="page-title month-title">
+            <div class="page-title-copy">
+              <p class="eyebrow">Monthly Planner</p>
+            </div>
+            <div class="month-title-nav" id="monthSwipeZone" aria-label="Move Month Plan">
+              <button class="icon-button compact month-nav-button" id="monthPrevButton" type="button" aria-label="이전 달">‹</button>
+              <button class="month-title-button" id="monthPickerToggle" type="button" aria-haspopup="dialog" aria-expanded="false">
+                <span id="monthTitle">Month Plan</span>
+              </button>
+              <button class="icon-button compact month-nav-button" id="monthNextButton" type="button" aria-label="다음 달">›</button>
+              <div class="month-picker-popover" id="monthPickerPopover" role="dialog" aria-label="월 선택" hidden>
+                <div class="month-picker-grid" id="monthPickerGrid"></div>
+              </div>
+            </div>
+            <div class="page-title-actions">
+              <button class="mini-action section-ai-button" type="button" data-section-ai="month">AI</button>
+            </div>
+          </div>
+          <div class="month-layout">
+            <article class="panel span-8">
+              <h3>Month Calendar</h3>
+              <div class="month-calendar" id="monthCalendar"></div>
+            </article>
+            <article class="panel span-4">
+              <h3>Month Focus</h3>
+              <textarea data-month-field="focus" rows="8" placeholder="이번 달의 가장 중요한 결과"></textarea>
+              <h3 class="subhead">생일 · 기념일</h3>
+              <div class="anniversary-form">
+                <input id="anniversaryDate" type="date" aria-label="기념일 날짜" />
+                <input id="anniversaryTitle" type="text" maxlength="24" placeholder="생일, 기념일 이름" aria-label="기념일 이름" />
+                <button id="addAnniversaryButton" type="button">추가</button>
+              </div>
+              <div class="anniversary-list" id="anniversaryList"></div>
+              <h3 class="subhead">Month Projects</h3>
+              <div class="editable-list" id="monthProjects"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-week">
+          <div class="page-title week-title">
+            <div class="week-heading">
+              <p class="eyebrow">Weekly Schedule</p>
+              <button id="weekPrev" type="button" aria-label="이전 주">‹</button>
+              <button class="week-date-button" id="weekCalendarToggle" type="button" aria-haspopup="dialog" aria-expanded="false" title="달력에서 주간 선택">
+                <span id="weekTitle">Week Plan</span>
+                <span class="daily-date-calendar-mark" aria-hidden="true">▦</span>
+              </button>
+              <button id="weekNext" type="button" aria-label="다음 주">›</button>
+              <button class="mini-action section-ai-button" type="button" data-section-ai="week">AI</button>
+              <section class="daily-calendar-popover week-calendar-popover" id="weekCalendarPopover" role="dialog" aria-label="Choose Week Plan" hidden>
+                <div class="daily-calendar-toolbar">
+                  <button class="daily-calendar-nav daily-calendar-year-nav" id="weekCalendarPrevYear" type="button" aria-label="이전 연도">«</button>
+                  <button class="daily-calendar-nav" id="weekCalendarPrevMonth" type="button" aria-label="이전 달">‹</button>
+                  <strong id="weekCalendarMonthTitle">2026. 01.</strong>
+                  <button class="daily-calendar-nav" id="weekCalendarNextMonth" type="button" aria-label="다음 달">›</button>
+                  <button class="daily-calendar-nav daily-calendar-year-nav" id="weekCalendarNextYear" type="button" aria-label="다음 연도">»</button>
+                  <button class="icon-close daily-calendar-close" id="weekCalendarClose" type="button" aria-label="달력 닫기">×</button>
+                </div>
+                <div class="daily-calendar-grid" id="weekCalendarGrid" role="grid" aria-label="주간 날짜"></div>
+              </section>
+            </div>
+          </div>
+          <div class="week-layout">
+            <article class="panel span-12">
+              <div class="week-days" id="weekDays"></div>
+            </article>
+            <article class="panel span-12 weekly-diagnosis-panel" id="weeklyDiagnosisPanel" aria-label="주간 실행 진단"></article>
+          </div>
+        </section>
+
+        <section class="view active" id="view-day">
+          <div class="page-title daily-title" id="dailyHeader">
+            <div class="daily-heading">
+              <p class="eyebrow">Daily Page</p>
+              <div class="day-date-nav" id="dailyDateSwipeZone" aria-label="일간 날짜 이동">
+                <button class="icon-button compact" id="dailyPrevDay" title="어제로 이동" aria-label="어제로 이동" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14.5 5-7 7 7 7" /></svg></button>
+                <button class="daily-date-button" id="dailyCalendarToggle" type="button" aria-haspopup="dialog" aria-expanded="false" title="달력에서 날짜 선택">
+                  <span id="dayTitle">일간 페이지</span>
+                </button>
+                <button class="icon-button compact" id="dailyNextDay" title="내일로 이동" aria-label="내일로 이동" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 5 7 7-7 7" /></svg></button>
+                <button class="icon-button today-jump" id="dailyTodayButton" type="button">오늘</button>
+              </div>
+              <section class="daily-calendar-popover" id="dailyCalendarPopover" role="dialog" aria-label="일간 일정 날짜 선택" hidden>
+                <div class="daily-calendar-toolbar">
+                  <button class="daily-calendar-nav daily-calendar-year-nav" id="dailyCalendarPrevYear" type="button" aria-label="이전 연도">«</button>
+                  <button class="daily-calendar-nav" id="dailyCalendarPrevMonth" type="button" aria-label="이전 달">‹</button>
+                  <div class="daily-calendar-title-wrap">
+                    <button class="daily-calendar-title" id="dailyCalendarMonthTitle" type="button" aria-expanded="false">2026. 01.</button>
+                    <div class="daily-calendar-year-wheel" id="dailyCalendarYearWheel" aria-label="연도 선택" hidden></div>
+                  </div>
+                  <button class="daily-calendar-nav" id="dailyCalendarNextMonth" type="button" aria-label="다음 달">›</button>
+                  <button class="daily-calendar-nav daily-calendar-year-nav" id="dailyCalendarNextYear" type="button" aria-label="다음 연도">»</button>
+                  <button class="icon-close daily-calendar-close" id="dailyCalendarClose" type="button" aria-label="달력 닫기">×</button>
+                </div>
+                <div class="daily-calendar-picker" id="dailyCalendarPicker" hidden>
+                  <div class="daily-calendar-month-grid" id="dailyCalendarMonthGrid" aria-label="월 선택"></div>
+                </div>
+                <div class="daily-calendar-grid" id="dailyCalendarGrid" role="grid" aria-label="날짜"></div>
+                <button class="daily-calendar-today" id="dailyCalendarToday" type="button">오늘로 이동</button>
+              </section>
+            </div>
+            <div class="daily-score">
+              <span>완료</span>
+              <strong id="dailyCompletion">0/0</strong>
+            </div>
+          </div>
+          <div class="daily-pulse-row" id="dailyPulseZone" aria-label="오늘 실행 요약과 주변 페이지 이동">
+            <button class="daily-pulse-nav daily-pulse-nav-left" type="button" data-day-panel-jump="week" aria-label="Weekly Focus">
+              <span class="daily-pulse-nav-arrow" aria-hidden="true">‹</span>
+              <span class="daily-pulse-nav-label">Weekly</span>
+            </button>
+            <button class="daily-pulse-center" id="dailyPulseToggle" type="button" aria-expanded="false" aria-controls="dailyPulseDetails">
+              <span class="daily-pulse" id="dailyPulse"></span>
+            </button>
+            <button class="daily-pulse-nav daily-pulse-nav-right" type="button" data-day-panel-jump="memo" aria-label="메모 페이지 보기">
+              <span class="daily-pulse-nav-label">Memo</span>
+              <span class="daily-pulse-nav-arrow" aria-hidden="true">›</span>
+            </button>
+          </div>
+          <div class="daily-pulse-details" id="dailyPulseDetails" hidden></div>
+          <section class="onboarding-panel" id="onboardingPanel" hidden>
+            <div>
+              <p class="eyebrow">시작</p>
+              <h3>오늘 실행흐름 만들기</h3>
+              <p>목표와 주간 초점을 먼저 연결하면 AI 코칭이 더 정확해집니다.</p>
+            </div>
+            <div class="onboarding-actions">
+              <button type="button" data-onboarding-action="task">첫 업무 입력</button>
+              <button type="button" data-onboarding-action="week">주간 계획</button>
+              <button type="button" data-onboarding-action="foundation">나의 설정</button>
+              <button type="button" data-onboarding-toggle>숨기기</button>
+            </div>
+          </section>
+          <div class="day-swipe" id="daySwipe" aria-label="일간 페이지 좌우 넘김">
+            <article class="panel swipe-panel day-compass-panel" data-panel="week">
+              <h3 class="panel-title-row">
+                <span class="day-compass-title-text">Weekly Focus</span>
+                <span class="panel-actions">
+                  <button class="day-panel-return" type="button" data-day-panel-jump="main" aria-label="오늘의 우선업무와 시간별 일정으로 이동">
+                    <span aria-hidden="true">›</span>
+                    <b>Today</b>
+                  </button>
+                  <button class="mini-action section-ai-button" id="aiCompassSuggest" type="button" data-section-ai="week">AI</button>
+                </span>
+              </h3>
+              <div class="weekly-compass" id="dayCompass"></div>
+            </article>
+            <section class="swipe-panel day-main-panel" data-panel="main">
+              <article class="panel day-task-panel">
+                <h3 class="panel-title-row">
+                  <span><span class="title-full">오늘의 우선업무</span><span class="title-compact">우선업무</span></span>
+                  <span class="panel-actions">
+                    <button class="mini-action" id="aiTaskSuggest" type="button" data-section-ai="tasks">AI</button>
+                    <button class="mobile-focus-open" type="button" data-mobile-focus-open="tasks" aria-label="우선업무 확대">확대</button>
+                    <button class="mobile-focus-done" type="button" data-mobile-focus-close aria-label="우선업무 축소">축소</button>
+                  </span>
+                </h3>
+                <div class="ai-suggest-popover" id="taskSuggestPopover" hidden></div>
+                <div class="task-board" id="taskBoard"></div>
+              </article>
+              <article class="panel day-schedule-panel">
+                <h3 class="panel-title-row">
+                  <span><span class="title-full">시간별 일정</span><span class="title-compact">일정</span></span>
+                  <span class="schedule-title-actions">
+                    <span class="schedule-quick-merge" aria-label="빠른 시간 병합">
+                      <button class="mini-action schedule-range-merge" type="button" data-schedule-range="am" title="오전 시간대 병합">오전</button>
+                      <button class="mini-action schedule-range-merge" type="button" data-schedule-range="pm" title="오후 시간대 병합">오후</button>
+                      <button class="mini-action schedule-range-merge" type="button" data-schedule-range="all" title="종일 시간대 병합">종일</button>
+                    </span>
+                    <button class="mini-action" id="aiScheduleSuggest" type="button" data-section-ai="schedule">AI</button>
+                    <button class="mobile-focus-open" type="button" data-mobile-focus-open="schedule" aria-label="시간별 일정 확대">확대</button>
+                    <button class="mobile-focus-done" type="button" data-mobile-focus-close aria-label="시간별 일정 축소">축소</button>
+                  </span>
+                </h3>
+                <div class="ai-suggest-popover" id="scheduleSuggestPopover" hidden></div>
+                <div class="appointment-list" id="appointmentList"></div>
+              </article>
+            </section>
+            <article class="panel swipe-panel day-memo-panel" data-panel="memo">
+              <h3 class="panel-title-row">
+                <span>메모 페이지</span>
+                <span class="panel-actions">
+                  <button class="day-panel-return day-panel-return-left" type="button" data-day-panel-jump="main" aria-label="오늘의 우선업무와 시간별 일정으로 이동">
+                    <span aria-hidden="true">‹</span>
+                    <b>Today</b>
+                  </button>
+                  <button class="mini-action" id="aiMemoSuggest" type="button" data-section-ai="memo">AI</button>
+                </span>
+              </h3>
+              <input class="day-memo-title-input" data-day-field="memoTitle" type="text" placeholder="제목 또는 첫 줄 자동 제목" />
+              <textarea data-day-field="memo" rows="18" placeholder="떠오른 생각, 회의 메모, 후속 조치를 자유롭게 적습니다."></textarea>
+              <h3 class="subhead">Daily Note</h3>
+              <textarea data-day-field="record" rows="10" placeholder="Progress, decisions, and lessons from today."></textarea>
+              <div class="daily-review-grid" aria-label="하루 회고">
+                <label><span>완료/성과</span><textarea data-day-field="wins" rows="4" placeholder="오늘 끝낸 것, 성과, 감사한 점"></textarea></label>
+                <label><span>내일로 넘길 일</span><textarea data-day-field="carry" rows="4" placeholder="내일 첫 행동으로 넘길 일"></textarea></label>
+                <label><span>개선할 점</span><textarea data-day-field="lesson" rows="4" placeholder="반복하지 않을 실수, 조정할 방식"></textarea></label>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-memos">
+          <div class="page-title memo-page-title">
+            <div class="page-title-copy">
+              <p class="eyebrow">Daily Archive</p>
+              <h2>Memo</h2>
+            </div>
+            <div class="page-title-actions">
+              <button class="mini-action section-ai-button" type="button" data-section-ai="memo">AI</button>
+            </div>
+          </div>
+          <div class="memo-app-shell">
+            <article class="panel memo-list-panel">
+              <div class="memo-list-sticky">
+                <label class="memo-search-box">
+                  <span>검색</span>
+                  <input id="memoSearchInput" type="search" placeholder="제목, 메모, 회고 검색" />
+                </label>
+                <div class="memo-list-meta">
+                  <strong id="memoListCount">0</strong>
+                  <span>날짜별 메모</span>
+                </div>
+              </div>
+              <div class="memo-list" id="memoList"></div>
+            </article>
+            <article class="panel memo-detail-panel">
+              <div class="memo-detail-sticky">
+                <button class="memo-back-button" id="memoBackButton" type="button">‹ 목록</button>
+                <div class="memo-detail-actions">
+                  <button class="memo-template-button" id="memoTemplateButton" type="button">양식 삽입</button>
+                  <button class="memo-open-day-button" id="memoOpenDayButton" type="button">오늘에서 열기</button>
+                  <button class="memo-back-button" id="memoShareButton" type="button" aria-haspopup="dialog" aria-controls="memoShareDialog">
+                    <svg width="16" height="18" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14V2m-4 4 4-4 4 4M5 9H2v11h16V9h-3"/></svg>
+                    보내기
+                  </button>
+                </div>
+              </div>
+              <div class="memo-detail" id="memoDetail"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-coach">
+          <div class="page-title">
+            <div>
+              <p class="eyebrow">AI 코칭</p>
+              <div class="coach-title-line">
+                <h2>오늘의 코칭</h2>
+                <button class="icon-close page-close" id="closeCoachButton" type="button" aria-label="코칭 닫기">×</button>
+              </div>
+            </div>
+          </div>
+          <div class="coach-layout">
+            <article class="panel span-7">
+              <h3 class="panel-title-row">
+                <span>오늘의 코칭</span>
+                <button class="mini-action" id="refreshCoach" type="button">새로고침</button>
+              </h3>
+              <div class="coach-tabs" role="tablist" aria-label="AI 코칭 보기 방식">
+                <button class="coach-tab" type="button" data-coach-tab="coach" role="tab">코칭</button>
+                <button class="coach-tab" type="button" data-coach-tab="guide" role="tab">사용법</button>
+              </div>
+              <div class="coach-guide-card" id="coachGuide"></div>
+              <div class="coach-card" id="coachMessage"></div>
+              <div class="coach-briefing" id="coachBriefing" aria-label="오늘 자동 정리 브리핑"></div>
+              <div class="coach-action-board" id="coachActionBoard" aria-label="AI 실행 추천"></div>
+              <div class="coach-review-board" id="coachReviewBoard" aria-label="하루 마감 자동 회고"></div>
+              <h3 class="subhead">AI 추천 업무</h3>
+              <div class="coach-suggestions" id="coachSuggestions"></div>
+            </article>
+            <article class="panel span-5">
+              <h3>AI 플래너 효과</h3>
+              <div class="coach-benefits">
+                <p>목표와 오늘의 업무를 연결해 우선순위를 더 빠르게 정합니다.</p>
+                <p>미완료, 과밀 일정, 빈 시간대를 감지해 실행 가능한 다음 행동을 제안합니다.</p>
+                <p>It notices repeated patterns and reminds you what may be easy to miss.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-projects">
+          <div class="page-title">
+            <div>
+              <p class="eyebrow">Project Control</p>
+              <h2 class="section-title-inline">
+                <span>프로젝트 관리</span>
+                <button class="mini-action section-ai-button" type="button" data-section-ai="projects">AI</button>
+              </h2>
+            </div>
+            <button class="mini-action" id="addProjectButton" type="button">프로젝트 추가</button>
+          </div>
+          <div class="project-summary-strip" id="projectSummaryStrip"></div>
+          <div class="project-board" id="projectBoard"></div>
+        </section>
+
+        <section class="view" id="view-notes">
+          <div class="page-title">
+            <div class="page-title-copy">
+              <p class="eyebrow">Money Flow</p>
+              <h2>Money</h2>
+            </div>
+            <div class="page-title-actions">
+              <button class="mini-action section-ai-button" type="button" data-section-ai="finance">AI</button>
+            </div>
+          </div>
+          <div class="notes-layout finance-layout">
+            <article class="panel span-12 finance-month-panel">
+              <div class="finance-sticky-stack">
+                <h3 class="panel-title-row">
+                  <span>월별 자금 체크</span>
+                  <span class="finance-summary" id="financeSummary">-</span>
+                </h3>
+                <div class="finance-month-nav" id="financeMonthSwipeZone" aria-label="월별 자금 이동">
+                  <button class="icon-button compact" id="financePrevMonth" type="button" title="이전 달">‹</button>
+                  <button class="finance-month-title" id="financeMonthTitle" type="button">2026. 01. Money Check</button>
+                  <button class="icon-button compact" id="financeNextMonth" type="button" title="다음 달">›</button>
+                </div>
+                <div class="finance-month-tabs" id="financeMonthTabs" aria-label="자금 월 선택"></div>
+              </div>
+              <div class="finance-year-grid" id="financeYearRows"></div>
+            </article>
+            <article class="panel span-12">
+              <h3>매달 반복 지출</h3>
+              <div class="finance-grid" id="fixedMoneyRows"></div>
+              <button class="add-row finance-add-row" id="fixedMoneyAdd" type="button">반복 지출 추가</button>
+            </article>
+            <article class="panel span-6">
+              <h3>경영자 메모</h3>
+              <textarea data-finance-field="issueMemo" rows="8" placeholder="기억해야 할 수입, 지출, 이자, 카드대금, 세금, 계약, 입금 이슈를 적습니다."></textarea>
+            </article>
+            <article class="panel span-6">
+              <h3>이번 달 판단</h3>
+              <textarea data-finance-field="decisionMemo" rows="8" placeholder="이번 달 줄일 지출, 반드시 확보할 현금, 다음 행동을 적습니다."></textarea>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-sheets">
+          <div class="page-title sheet-page-title">
+            <div class="page-title-copy">
+              <p class="eyebrow">Custom Sheets</p>
+              <h2>커스텀 시트</h2>
+            </div>
+            <div class="page-title-actions">
+              <button class="mini-action section-ai-button" type="button" data-section-ai="sheets">AI</button>
+            </div>
+          </div>
+          <div class="sheet-board" id="sheetBoard">
+            <article class="panel sheet-page sheet-list-panel">
+              <div class="sheet-page-sticky">
+                <h3 class="panel-title-row">
+                  <span>시트 목록</span>
+                  <span class="sheet-list-count" id="sheetListCount">0</span>
+                </h3>
+                <div class="sheet-create-controls">
+                  <select id="sheetTemplateSelect" aria-label="새 시트 양식">
+                    <option value="blank">빈 시트</option>
+                    <option value="projectAction">프로젝트 실행표</option>
+                    <option value="finance">자금 체크표</option>
+                    <option value="meeting">회의 기록표</option>
+                    <option value="checklist">체크리스트</option>
+                    <option value="goalTracker">목표 추적표</option>
+                    <option value="client">고객/거래처 관리표</option>
+                    <option value="profitSim">손익 시뮬레이션</option>
+                  </select>
+                  <button class="add-row sheet-add-inline" id="addSheetButton" type="button">새 시트 열기</button>
+                </div>
+              </div>
+              <div class="sheet-list" id="sheetList"></div>
+            </article>
+            <article class="sheet-page sheet-detail-panel">
+              <section class="sheet-workbench panel">
+                <div class="sheet-document-bar">
+                  <input id="sheetNameInput" type="text" aria-label="현재 시트 이름" maxlength="40" />
+                  <div class="sheet-document-actions">
+                    <button id="duplicateSheetButton" type="button" title="현재 시트 복제">복제</button>
+                    <button id="exportSheetCsvButton" type="button" title="CSV 파일로 내보내기">CSV</button>
+                    <button class="danger-action" id="deleteSheetButton" type="button" title="현재 시트 삭제">삭제</button>
+                    <button class="icon-close sheet-detail-close" id="closeSheetDetailButton" type="button" aria-label="시트 페이지 닫기">×</button>
+                  </div>
+                </div>
+                <div class="sheet-toolbar" aria-label="시트 도구">
+                  <div class="sheet-tool-group">
+                    <button id="addSheetRowButton" type="button" title="마지막에 행 추가">+ 행</button>
+                    <button id="removeSheetRowButton" type="button" title="마지막 행 삭제">− 행</button>
+                    <button id="addSheetColumnButton" type="button" title="마지막에 열 추가">+ 열</button>
+                    <button id="removeSheetColumnButton" type="button" title="마지막 열 삭제">− 열</button>
+                  </div>
+                  <div class="sheet-tool-group sheet-ai-actions" aria-label="시트 AI 작업">
+                    <button id="sheetToTaskButton" type="button" title="현재 시트에서 오늘 할 일을 추출">오늘 업무</button>
+                    <button id="sheetSummaryButton" type="button" title="현재 시트의 내용을 요약">요약</button>
+                  </div>
+                  <div class="sheet-tool-group sheet-header-tools" aria-label="제목 고정">
+                    <button id="sheetTitleRowButton" type="button" aria-pressed="false" title="첫 행을 제목행으로 고정">제목행</button>
+                    <button id="sheetTitleColumnButton" type="button" aria-pressed="false" title="첫 열을 제목열로 고정">제목열</button>
+                    <button id="sheetAutoFitButton" type="button" title="선택 셀 내용에 맞춰 폭과 높이 조정">맞춤</button>
+                  </div>
+                  <div class="sheet-tool-group">
+                    <select id="sheetCellType" aria-label="셀 형식">
+                      <option value="general">일반</option>
+                      <option value="number">숫자</option>
+                      <option value="currency">금액</option>
+                      <option value="date">날짜</option>
+                      <option value="checkbox">체크</option>
+                    </select>
+                    <button class="sheet-format-toggle" id="sheetBoldButton" type="button" title="굵게" aria-pressed="false"><strong>B</strong></button>
+                    <select id="sheetCellAlign" aria-label="셀 정렬">
+                      <option value="left">왼쪽</option>
+                      <option value="center">가운데</option>
+                      <option value="right">오른쪽</option>
+                    </select>
+                    <div class="sheet-fill-picker" id="sheetFillPicker" aria-label="셀 배경색">
+                      <button type="button" data-sheet-fill="none" title="배경 없음" aria-label="배경 없음"></button>
+                      <button type="button" data-sheet-fill="yellow" title="노란색" aria-label="노란색"></button>
+                      <button type="button" data-sheet-fill="sage" title="세이지색" aria-label="세이지색"></button>
+                      <button type="button" data-sheet-fill="rose" title="장미색" aria-label="장미색"></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="sheet-formula-bar">
+                  <output id="sheetCellReference" aria-label="선택된 셀">A1</output>
+                  <span aria-hidden="true">ƒx</span>
+                  <input id="sheetFormulaInput" type="text" aria-label="셀 내용 또는 수식" placeholder="내용 또는 =SUM(A1:A5)" />
+                </div>
+                <div class="sheet-grid-wrap" id="sheetGridWrap">
+                  <div class="handsontable-sheet-grid" id="handsontableSheetGrid" aria-label="커스텀 시트 고급 편집기" hidden></div>
+                  <table class="custom-sheet-grid" id="customSheetGrid" aria-label="커스텀 시트"></table>
+                </div>
+                <footer class="sheet-status-bar">
+                  <span id="sheetSizeStatus">0행 × 0열</span>
+                </footer>
+              </section>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-search">
+          <div class="page-title">
+            <div>
+              <p class="eyebrow">검색</p>
+              <h2>검색 결과</h2>
+            </div>
+          </div>
+          <article class="panel span-12">
+            <div class="search-question-box" aria-label="기기 기록 검색">
+              <input id="searchPageInput" type="search" placeholder="검색어 또는 질문을 입력하세요. 예: 소풍간 날이 언제이지?" />
+              <button id="searchPageSubmit" type="button">실행</button>
+            </div>
+            <div class="panel-title-row search-results-heading">
+              <h3>검색 결과</h3>
+              <button class="icon-close page-close" id="closeSearchButton" type="button" aria-label="검색 결과 닫기">×</button>
+            </div>
+            <div class="search-results" id="searchResults"></div>
+          </article>
+        </section>
+      </section>
+    </main>
+    <dialog id="freeInstallDialog" class="free-install-dialog" aria-labelledby="freeInstallTitle">
+      <form method="dialog"><button class="free-dialog-close" aria-label="닫기">×</button></form>
+      <h2 id="freeInstallTitle">내 기기에 Beyond Free 설치</h2>
+      <p>브라우저의 ‘앱 설치’, ‘홈 화면에 추가’ 또는 ‘Dock에 추가’를 선택하세요.</p>
+      <p>가입 없이 이 기기에 기록합니다. 다른 기기와 자동으로 연결되지 않습니다.</p>
+      <p>AI 기능은 제공하지 않습니다. 플래너 기록을 서버로 보내지 않으며, 온라인에서는 앱 업데이트·공개 날씨·광고 안내를 받을 수 있습니다.</p>
+      <p>설치한 뒤 사용을 시작하세요. 이미 기록이 있다면 먼저 파일로 백업하고, 설치한 앱에서 필요한 경우 복원하세요.</p>
+      <p>브라우저 데이터 삭제나 기기 분실에 대비해 기록 파일 백업을 보관하세요.</p>
+    </dialog>
+    <div id="freeRecoveryActions" class="free-recovery-actions" hidden>
+      <button id="freeEmergencyBackup" type="button">기록 파일 보관</button>
+      <button id="freeRestorePrevious" type="button" hidden>이전 기기 저장본 복구</button>
+    </div>
+
+
+    <section class="privacy-blind-screen" id="privacyBlindScreen" hidden aria-live="polite">
+      <div class="privacy-blind-card">
+        <p class="eyebrow">Privacy Mode</p>
+        <h2>Beyond Work</h2>
+        <p id="privacyBlindMessage">플래너 내용이 블라인드 처리되었습니다.</p>
+        <div class="privacy-actions">
+          <button id="revealPrivacyButton" type="button">내용 보기</button>
+          <button id="lockFromPrivacyButton" type="button">완전 잠금</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="daily-opening-screen" id="dailyOpeningScreen" hidden aria-live="polite" aria-label="오늘의 격려">
+      <div class="daily-opening-card">
+        <button class="icon-close daily-opening-close" id="dailyOpeningClose" type="button" aria-label="오늘의 격려 닫기">×</button>
+        <p class="eyebrow">Daily Franklin Note</p>
+        <h2 id="dailyOpeningTitle">오늘의 용기</h2>
+        <p id="dailyOpeningMessage"></p>
+        <ul id="dailyOpeningSignals"></ul>
+        <div class="daily-opening-actions">
+          <button id="dailyOpeningStart" type="button">오늘 시작</button>
+          <button id="dailyOpeningCoach" type="button">코칭 보기</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="repeat-manager-dialog" id="repeatManagerDialog" hidden role="dialog" aria-modal="true" aria-label="반복 우선업무">
+      <div class="repeat-manager-card">
+        <header class="repeat-manager-header">
+          <div>
+            <p class="eyebrow">Recurring Priorities</p>
+            <h2>반복 우선업무</h2>
+            <small>입력된 항목만 표시하고, 연간·월간·주간·매일 순으로 정렬합니다.</small>
+          </div>
+          <button class="icon-close" id="closeRepeatManagerButton" type="button" aria-label="반복 우선업무 닫기">×</button>
+        </header>
+        <div class="repeat-list repeat-list-dialog" id="repeatPriorityList"></div>
+      </div>
+    </section>
+
+    <section class="lock-screen" id="lockScreen" hidden aria-live="polite">
+      <div class="lock-card">
+        <p class="eyebrow">보안</p>
+        <h2>Beyond Work 잠금</h2>
+        <p id="lockMessage">비밀번호 또는 생체인증으로 플래너를 깨웁니다.</p>
+        <label>
+          비밀번호
+          <input id="lockPasscode" type="password" inputmode="numeric" autocomplete="current-password" placeholder="비밀번호 입력" />
+        </label>
+        <div class="lock-actions">
+          <button id="unlockPasscodeButton" type="button">비밀번호로 열기</button>
+          <button id="unlockBiometricButton" type="button">생체인증</button>
+        </div>
+        <details class="lock-settings">
+          <summary>보안 설정</summary>
+          <label>
+            새 비밀번호
+            <input id="newPasscode" type="password" inputmode="numeric" autocomplete="new-password" placeholder="4자리 이상" />
+          </label>
+          <button id="savePasscodeButton" type="button">비밀번호 저장</button>
+          <button id="registerBiometricButton" type="button">생체인증 등록</button>
+          <button id="clearSecurityButton" type="button">보안 설정 초기화</button>
+        </details>
+      </div>
+    </section>
+
+    <script type="application/json" id="plannerFeatureAssets">{"workbook":{"script":"./features/workbook.js?rev=6648232ddbf5f0bb592c"}}</script>
+    <dialog id="memoShareDialog" aria-labelledby="memoShareHeading">
+      <div class="memo-share-row">
+        <h2 id="memoShareHeading">메모 보내기</h2>
+        <button id="memoShareClose" type="button" autofocus>닫기</button>
+      </div>
+      <p>보낼 내용만 남겨 주세요. 여기서 수정해도 원본은 바뀌지 않습니다.</p>
+      <textarea id="memoShareText" aria-label="보낼 내용" rows="9"></textarea>
+      <div id="memoShareExtras" class="memo-share-row"></div>
+      <p id="memoShareStatus" role="status"></p>
+      <div class="memo-share-row">
+        <button id="memoShareCopy" type="button">내용 복사</button>
+        <button id="memoShareSend" type="button">카톡·문자 공유</button>
+      </div>
+    </dialog>
+    <script src="./device-store.js?rev=6648232ddbf5f0bb592c"></script>
+    <script src="./bootstrap.js?rev=6648232ddbf5f0bb592c"></script>
+  </body>
+</html>
