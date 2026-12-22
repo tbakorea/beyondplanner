@@ -229,3 +229,23 @@ test('Free keeps recurrence, Money, projects and memos through local saves witho
   await expect(page.locator('#taskBoard input[value="매월 점검 10:00"]')).toHaveCount(1);
   expect(calls).toEqual([]);
 });
+
+test('Free previews and copies a memo without an account or an automatic send',async({page})=>{
+  await open(page);
+  await page.evaluate(async()=>{
+    window.freeCopies=[];
+    Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>window.freeCopies.push(text)}});
+    Object.defineProperty(navigator,'share',{configurable:true,value:undefined});
+    Object.assign(ensureDay(),{memoTitle:'현장 안내',memo:'오후 두 시에 만나요.',wins:'비공개 회고'});
+    await saveState();showView('memos');
+  });
+  await page.locator('#memoList [data-memo-key]').first().click();await page.locator('#memoShareButton').click();
+  await expect(page.locator('#memoShareDialog')).toBeVisible();
+  await expect(page.locator('#memoShareText')).toHaveValue(/오후 두 시에 만나요\.$/);
+  await expect(page.locator('#memoShareText')).not.toHaveValue(/비공개 회고/);
+  await expect(page.locator('#memoShareSend')).toBeDisabled();
+  expect(await page.evaluate(()=>window.freeCopies)).toEqual([]);
+  await page.locator('#memoShareCopy').click();
+  expect(await page.evaluate(()=>window.freeCopies)).toEqual([await page.locator('#memoShareText').inputValue()]);
+  await page.locator('#memoShareClose').click();
+});

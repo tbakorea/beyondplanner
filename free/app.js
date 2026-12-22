@@ -14337,7 +14337,7 @@ function bindMemoDetailActions(key = selectedMemoKey) {
 
 function openMemoShare(key) {
   const dialog = el("memoShareDialog");
-  const owner = getAuthSession()?.email;
+  const owner = window.FreeDeviceStore.writer;
   if (!owner || !key || key !== selectedMemoKey || isLocked || isPrivacyBlind || dialog.open) return;
   const text = el("memoShareText");
   const status = el("memoShareStatus");
@@ -14351,7 +14351,7 @@ function openMemoShare(key) {
   const supported = typeof navigator.share === "function";
   const hint = supported ? "공유창에서 카카오톡 또는 메시지와 받는 사람을 선택하세요."
     : "이 브라우저는 공유창을 지원하지 않습니다. 내용을 복사해 카톡이나 문자에 붙여 넣으세요.";
-  const valid = () => dialog.open && !isLocked && !isPrivacyBlind && owner === getAuthSession()?.email && key === selectedMemoKey;
+  const valid = () => dialog.open && !isLocked && !isPrivacyBlind && owner === window.FreeDeviceStore.writer && key === selectedMemoKey;
   function update() {
     const empty = !text.value.trim() || text.value.trim() === formatDate(parseDateKey(key));
     send.disabled = empty || !supported;
@@ -18227,7 +18227,10 @@ function renderPlannerSaveStatus() {
   if (connection) { connection.hidden = name === 'saved'; connection.dataset.saveState = name; connection.textContent = message; }
   const note = el('freeDeviceSaveStatus'); if (note) note.textContent = message;
 }
-function renderSidebar() { renderCoreSidebar(); renderPlannerSaveStatus(); }
+function renderSidebar() {
+  renderCoreSidebar(); renderPlannerSaveStatus();
+  setText('#topAccountStatus', getAppLanguage() === 'ko' ? '기기 저장형 무료판 · 가입 없음' : 'Free on this device · No account');
+}
 function renderFoundation() {
   renderCoreFoundation();
   const sections = [...document.querySelectorAll('.settings-group-card')];

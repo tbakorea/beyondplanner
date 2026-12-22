@@ -1,5 +1,5 @@
 {
-  "version": "6648232ddbf5f0bb592c",
+  "version": "a2f456b3c6e7e2d91001",
   "paidAssetsUnchanged": true,
   "files": {
     "styles.css": "1d2a39b22275fc9d70e9af08713c623f30652041d55b0d1b7c57486fc88b43da",
@@ -8,7 +8,7 @@
     "features/workbook.js": "920729d4f9d150d3ab0861a1c83d1cc4fee1a38d45dfb4ac7d9aecc6a5600408",
     "assets/boot/beyond-planner-intro-v8.jpg": "6626df6876dfa63bb605356c8c54f12d8f4707bfe2c514c68eff8830163bfba5",
     "assets/boot/beyond-planner-intro-v8.mp4": "a099c998c0b929af4dee5e9a890c80b542896a10bcee2c071d27ac18db7c2963",
-    "app.js": "b40486b3696541d6f7c414f3ddad873d436b426978294b77668cdb7999e6df24",
+    "app.js": "2253e1b1e32bd375f7ef6d197f9b7d38ca9da2aa6d019ab6d72b920a5ace88f7",
     "device-store.js": "12af4b7a831789a91b6efb8f86dd4d50d0527bdcecfa30287d7ed7fea5ab07bb",
     "bootstrap.js": "59f35ca7620795b9f55723dfa0daa710c1edb46b4de5426c83bfbc4ccaf1cf02",
     "free.css": "6c2ddfd877ecbefe0d33e5d3faa03d9c27e2c10ca54a124e5b851e438ea56699",
@@ -16,8 +16,8 @@
     "icon-180.png": "e51ff8e66ab72f9ca28647f505bb349717f0e4e49feb0f60b84b64c6d01d6b77",
     "icon-192.png": "784bb15f7ac18b0b7f78a8ed819d0e4c2a312443e1dcb64ebfef72fcb076446f",
     "icon-512.png": "1fbd7d714abbf4bf3f09527a8aadf3d99b22556b0e73baeff0ffd18c2df731a9",
-    "index.html": "77a744ffa9e441de908c7b057edbf6a97db34e0624918be0801bccca33828021",
+    "index.html": "4a09f4e94a0795e176217a26491cc08c875f230a94ef652e709f685f2596ce5b",
     "manifest.webmanifest": "59a3dde80d6912460b667c056708f1b3afee503e6c4758051006a6d8ec19502e",
-    "sw.js": "59ae8c073aa95dd4da4bccb864f4e6ff628b2fbf037213b58611ef99c29fd77f"
+    "sw.js": "f6c1de3fa0badb896ab889b098372e6aff90f12ad2da35dc0f72dbde0d3b1cf6"
   }
 }

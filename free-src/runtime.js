@@ -94,7 +94,10 @@ function renderPlannerSaveStatus() {
   if (connection) { connection.hidden = name === 'saved'; connection.dataset.saveState = name; connection.textContent = message; }
   const note = el('freeDeviceSaveStatus'); if (note) note.textContent = message;
 }
-function renderSidebar() { renderCoreSidebar(); renderPlannerSaveStatus(); }
+function renderSidebar() {
+  renderCoreSidebar(); renderPlannerSaveStatus();
+  setText('#topAccountStatus', getAppLanguage() === 'ko' ? '기기 저장형 무료판 · 가입 없음' : 'Free on this device · No account');
+}
 function renderFoundation() {
   renderCoreFoundation();
   const sections = [...document.querySelectorAll('.settings-group-card')];

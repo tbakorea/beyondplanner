@@ -15,3 +15,4 @@ jobs:
         with:
           python-version: '3.12'
       - run: python tests/browser/production_smoke.py
+      - run: python scripts/verify_free_pwa_deployment.py

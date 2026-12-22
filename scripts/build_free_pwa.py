@@ -30,6 +30,8 @@ def build():
     app = once(app, 'function normalizePrimaryNavigationLabels(language = getAppLanguage()) {', 'function normalizeCoreNavigationLabels(language = getAppLanguage()) {')
     app = once(app, '  if (!getAuthSession()?.email) return;\n', '  if (!accountSaveReady) return;\n')
     app = once(app, '!accountSaveReady || !getAuthSession()?.email || !entry?.id', '!accountSaveReady || !entry?.id')
+    app = once(app, '  const owner = getAuthSession()?.email;', '  const owner = window.FreeDeviceStore.writer;')
+    app = once(app, 'owner === getAuthSession()?.email && key === selectedMemoKey', 'owner === window.FreeDeviceStore.writer && key === selectedMemoKey')
     app = re.sub(r'\blocalStorage\b|\bsessionStorage\b', 'freePreferences', app)
     app = re.sub(r'\bfetch\(', 'freeNetworkFetch(', app)
     app = re.sub(r'[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}', 'support@example.invalid', app)
