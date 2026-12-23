@@ -11,7 +11,11 @@ async function applied(page,action){
   await expect(page.locator('#headerSaveClock')).toHaveAttribute('data-save-state','saved');
   expect(await page.evaluate(()=>Boolean(window.freeUpdateResume?.skipOpening))).toBe(true);
 }
-test.beforeEach(async({request})=>{
+test.beforeEach(async({request,context},info)=>{
+  if(info.project.metadata.plannerMode)await context.addInitScript(mode=>{
+    const key='beyondFree.preferences.v1',prefs=JSON.parse(localStorage.getItem(key)||'{}');
+    if(!prefs.beyondWorkMode){prefs.beyondWorkMode=mode;localStorage.setItem(key,JSON.stringify(prefs));}
+  },info.project.metadata.plannerMode);
   await request.post('/qa/free-worker',{data:{version:''}});await request.post('/qa/free-offline',{data:{offline:false}});
 });
 test('Free opening plays real inline motion while data loads, and can be skipped',async({page},info)=>{
@@ -31,7 +35,11 @@ test('Free reduced motion skips the film and unavailable video never blocks the 
   // Offline precaching may download the film; the opening itself does not play it.
   expect(await page.evaluate(()=>document.querySelector('#bootBrandVideo')?.currentTime||0)).toBe(0);
   await page.emulateMedia({reducedMotion:'no-preference'});
-  await page.route('**/*.mp4',r=>r.abort());await page.reload();await expect(page.locator('#bootScreen')).toHaveCount(0);
+  // A page route cannot block a service-worker-cached film. Reject playback
+  // itself so this actually exercises fallback even with a complete cache.
+  await page.addInitScript(()=>{HTMLMediaElement.prototype.play=function(){window.freePlaybackBlocked=true;return Promise.reject(new DOMException('Playback blocked','NotAllowedError'));};});
+  await page.reload();await expect(page.locator('#bootScreen')).toHaveCount(0);
+  expect(await page.evaluate(()=>window.freePlaybackBlocked)).toBe(true);
   await expect(page.locator('#taskBoard .task-text-input')).toHaveCount(10);
 });
 test('Free stalled navigation falls back to the installed shell without losing records',async({request,page})=>{
