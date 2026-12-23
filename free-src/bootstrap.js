@@ -10,6 +10,7 @@
   };
   window.freeDownloadBackup = () => download(store.backup());
   function fail(error) {
+    window.freeFinishOpening?.();
     const boot = document.getElementById('bootScreen');
     boot?.classList.remove('is-hidden'); boot?.classList.add('is-load-failed');
     document.querySelector('.app-shell')?.setAttribute('inert', '');
@@ -46,22 +47,8 @@
     if (!('serviceWorker' in navigator)) { text('freeOfflineStatus', '이 브라우저는 오프라인 설치를 지원하지 않습니다.'); return; }
     try {
       const registration = await navigator.serviceWorker.register('./sw.js', {scope: './', updateViaCache: 'none'});
-      const updateButton = document.getElementById('freeApplyUpdate');
-      const waiting = () => { updateButton.hidden = !registration.waiting; };
-      waiting();
-      registration.addEventListener('updatefound', () => {
-        registration.installing?.addEventListener('statechange', () => { waiting(); });
-      });
-      updateButton.onclick = async () => {
-        updateButton.disabled = true;
-        try {
-          await window.freeSaveBeforeUpdate();
-          const worker = registration.waiting;
-          if (!worker) { updateButton.hidden = true; updateButton.disabled = false; return; }
-          navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), {once: true});
-          worker.postMessage({type: 'ACTIVATE_FREE_UPDATE'});
-        } catch (error) { updateButton.disabled = false; text('freeOfflineStatus', error.message); }
-      };
+      window.freeAutoUpdater = window.FreeAutoUpdate({registration,store,
+        save:()=>window.freeSaveBeforeUpdate(),capture:()=>window.freeGetUpdateContext()});
       await navigator.serviceWorker.ready;
       text('freeOfflineStatus', '오프라인 사용 준비 완료');
       document.documentElement.dataset.offlineReady = 'true';
@@ -108,6 +95,13 @@
     try {
       await store.open();
       window.freePreferences = store.preferences;
+      try {
+        const resume = JSON.parse(store.preferences.getItem(window.FreeAutoUpdate.resumeKey) || 'null');
+        store.preferences.removeItem(window.FreeAutoUpdate.resumeKey);
+        const age = Date.now() - resume?.at;
+        if (resume?.skipOpening === true && age >= 0 && age < 120000) window.freeUpdateResume = resume;
+      } catch { /* Invalid optional UI context never replaces planner records. */ }
+      window.freeOpeningReady = window.startFreeOpening({skip:Boolean(window.freeUpdateResume)});
       await new Promise((resolve, reject) => {
         const script = document.createElement('script');
         script.src = `./app.js?rev=${build}`;

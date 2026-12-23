@@ -1,18 +1,18 @@
 <!doctype html>
-<html lang="ko" data-free-build="ec4af75bd3a0fabd628a">
+<html lang="ko" data-free-build="61733ba9362ef2084fd9">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#ffffff" />
     <title>Beyond Free · 기기 저장 플래너</title>
-    <link rel="stylesheet" href="./styles.css?rev=ec4af75bd3a0fabd628a" />
-    <link rel="stylesheet" href="./styles/clean-surfaces.css?rev=ec4af75bd3a0fabd628a" media="screen" />
-    <link rel="stylesheet" href="./styles/more-menu.css?rev=ec4af75bd3a0fabd628a" media="screen" />
+    <link rel="stylesheet" href="./styles.css?rev=61733ba9362ef2084fd9" />
+    <link rel="stylesheet" href="./styles/clean-surfaces.css?rev=61733ba9362ef2084fd9" media="screen" />
+    <link rel="stylesheet" href="./styles/more-menu.css?rev=61733ba9362ef2084fd9" media="screen" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.open-meteo.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'" />
-    <link rel="manifest" href="./manifest.webmanifest?rev=ec4af75bd3a0fabd628a" />
+    <link rel="manifest" href="./manifest.webmanifest?rev=61733ba9362ef2084fd9" />
     <link rel="apple-touch-icon" href="./icon-180.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <link rel="stylesheet" href="./free.css?rev=ec4af75bd3a0fabd628a" />
+    <link rel="stylesheet" href="./free.css?rev=61733ba9362ef2084fd9" />
 
   </head>
   <body id="planner-app">
@@ -24,6 +24,7 @@
         </div>
         <div class="boot-readiness" aria-label="앱 준비 상태">
           <span class="boot-status-message" id="bootMessage" role="status">오늘 일정을 불러오는 중</span>
+          <button type="button" class="free-opening-skip" id="freeOpeningSkip" hidden>건너뛰기</button>
           <button type="button" id="bootRetryButton" class="boot-retry" hidden>다시 시도</button>
         </div>
       </div>
@@ -118,6 +119,7 @@
                   <button id="freeInstallButton" type="button">앱 설치 안내</button>
                   <button id="freeLearningButton" type="button">사용 가이드 · 특징 둘러보기</button>
                   <button id="freeApplyUpdate" type="button" hidden>저장 후 앱 업데이트</button>
+                  <small id="freeUpdateStatus" role="status" hidden></small>
                   <small id="freeOfflineStatus" role="status">오프라인 사용 준비 중</small>
                   <button id="freeProtectStorage" type="button">저장 공간 보호 요청</button>
                   <small id="freeStorageProtection">기록은 이 브라우저에 보관됩니다. 파일 백업도 보관하세요.</small>
@@ -1119,7 +1121,7 @@
       </div>
     </section>
 
-    <script type="application/json" id="plannerFeatureAssets">{"workbook":{"script":"./features/workbook.js?rev=ec4af75bd3a0fabd628a"}}</script>
+    <script type="application/json" id="plannerFeatureAssets">{"workbook":{"script":"./features/workbook.js?rev=61733ba9362ef2084fd9"}}</script>
     <dialog id="memoShareDialog" aria-labelledby="memoShareHeading">
       <div class="memo-share-row">
         <h2 id="memoShareHeading">메모 보내기</h2>
@@ -1134,7 +1136,7 @@
         <button id="memoShareSend" type="button">카톡·문자 공유</button>
       </div>
     </dialog>
-    <script src="./device-store.js?rev=ec4af75bd3a0fabd628a"></script>
-    <script src="./bootstrap.js?rev=ec4af75bd3a0fabd628a"></script>
+    <script src="./device-store.js?rev=61733ba9362ef2084fd9"></script>
+    <script src="./bootstrap.js?rev=61733ba9362ef2084fd9"></script>
   </body>
 </html>

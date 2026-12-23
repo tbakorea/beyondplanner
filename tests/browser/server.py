@@ -10,6 +10,7 @@ delay = 0
 free_ads = {"enabled": True, "campaigns": []}
 free_worker = ""
 free_offline = False
+free_navigation_delay = 0
 
 def reset():
     global state, revision, delay
@@ -39,6 +40,7 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store"); self.end_headers(); self.wfile.write(data)
     def do_GET(self):
         path=self.path.split("?")[0]
+        if path in ('/free/', '/free/index.html') and free_navigation_delay: time.sleep(free_navigation_delay)
         if path.startswith('/free/') and free_offline: return self.reply({"offlineFixture":True},503)
         if path == "/free/ads.json": return self.reply(free_ads)
         if path == "/free/sw.js" and free_worker:
@@ -57,7 +59,7 @@ class Handler(SimpleHTTPRequestHandler):
         if path.startswith("/api/"): return self.reply({})
         return super().do_GET()
     def do_POST(self):
-        global state, revision, delay, free_ads, free_worker, free_offline
+        global state, revision, delay, free_ads, free_worker, free_offline, free_navigation_delay
         body=json.loads(self.rfile.read(int(self.headers.get("Content-Length",0))) or b"{}")
         if self.path == "/qa/reset":
             with lock: reset()
@@ -70,6 +72,8 @@ class Handler(SimpleHTTPRequestHandler):
             free_worker=str(body.get("version", "")); return self.reply({"ok":True})
         if self.path == "/qa/free-offline":
             free_offline=bool(body.get("offline")); return self.reply({"ok":True})
+        if self.path == "/qa/free-navigation-delay":
+            free_navigation_delay=float(body.get('seconds',0)); return self.reply({"ok":True})
         if self.path != "/api/state": return self.reply({},404)
         time.sleep(delay)
         with lock:

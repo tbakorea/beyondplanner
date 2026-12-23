@@ -177,19 +177,26 @@ test('Free reopens offline, edits records and restores an exported backup withou
   expect(await reopened.evaluate(async()=>{const names=await caches.keys();for(const name of names){const keys=await(await caches.open(name)).keys();if(keys.some(k=>new URL(k.url).pathname.startsWith('/api/')))return true;}return false;})).toBe(false);
 });
 
-test('Free offers a waiting PWA update and saves the focused edit before activating it',async({request,page})=>{
+test('Free automatically updates after composition and focused editing finish, retaining the edit',async({request,page})=>{
   await open(page);await expect(page.locator('html')).toHaveAttribute('data-offline-ready','true');
   const worker=await page.evaluate(()=>navigator.serviceWorker.controller.scriptURL);
+  const input=page.locator('#taskBoard .task-text-input').first();
+  await input.fill('업데이트 직전 기록');
+  await input.dispatchEvent('compositionstart');
   await request.post('/qa/free-worker',{data:{version:'explicit-update'}});
   await page.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update();});
   await expect.poll(()=>page.evaluate(async()=>Boolean((await navigator.serviceWorker.getRegistration()).waiting))).toBe(true);
   await expect(page.locator('#bootScreen')).toHaveCount(0);
-  await page.locator('#taskBoard .task-text-input').first().fill('업데이트 직전 기록');
-  await deviceTools(page);await expect(page.locator('#freeApplyUpdate')).toBeVisible();
+  let navigations=0;page.on('framenavigated',frame=>{if(frame===page.mainFrame())navigations++;});
+  await page.waitForTimeout(3500);expect(navigations).toBe(0);
+  await input.dispatchEvent('compositionend');
+  await input.fill('업데이트 직전 최종 한글');await page.waitForTimeout(3500);expect(navigations).toBe(0);
+  await expect(page.locator('#freeApplyUpdate')).toBeHidden();
   const navigated=page.waitForEvent('framenavigated',frame=>frame===page.mainFrame());
-  await page.locator('#freeApplyUpdate').click();await navigated;await page.waitForLoadState('domcontentloaded');
+  await input.blur();await navigated;await page.waitForLoadState('domcontentloaded');
   await expect(page.locator('#bootScreen')).toHaveCount(0);await saved(page);
-  await expect(page.locator('#taskBoard .task-text-input').first()).toHaveValue('업데이트 직전 기록');
+  await expect(page.locator('#taskBoard .task-text-input').first()).toHaveValue('업데이트 직전 최종 한글');
+  expect(await page.evaluate(()=>Boolean(window.freeUpdateResume?.skipOpening))).toBe(true);
   await expect.poll(()=>page.evaluate(async()=>Boolean((await navigator.serviceWorker.getRegistration()).waiting))).toBe(false);
   expect(await page.evaluate(()=>navigator.serviceWorker.controller.scriptURL)).toBe(worker);
 });

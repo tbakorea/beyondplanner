@@ -18294,13 +18294,32 @@ function initializePlannerCachedState() {
   window.freeInitialBase = clonePlannerValue(state);
 }
 function showBootLoadFailure() { window.freeBootFailure(new Error('기기 기록을 열지 못했습니다. 원본은 보존됩니다.')); }
+function renderFreeInitialFrame() {
+  const resume = window.freeUpdateResume;
+  const views = ['day','week','month','year','foundation','notes','memos','projects','search'];
+  if (!resume || !views.includes(resume.view) || !/^\d{4}-\d{2}-\d{2}$/.test(resume.date || '')) {
+    renderHydratedTodayFrame(); return;
+  }
+  selectedDate = parseDate(resume.date);
+  if (/^\d{4}-\d{2}$/.test(resume.financeMonth || '')) selectedFinanceMonth = resume.financeMonth;
+  showView(resume.view,{render:false});
+  currentDayPanel = ['week','main','memo'].includes(resume.panel) ? resume.panel : 'main';
+  settingsTab = resume.settingsTab === 'app' ? 'app' : 'user';
+  selectedMemoKey = typeof resume.memo === 'string' ? resume.memo.slice(0,256) : '';
+  projectDetailOpen = resume.projectDetail === true;
+  searchQuery = typeof resume.query === 'string' ? resume.query.slice(0,1000) : '';
+  renderStartupFrame({forceLists:true});
+  if (resume.view !== 'day') renderActiveViewSections({forceLists:true});
+  stabilizeDaySwipePosition(currentDayPanel);
+  queuePlannerMaintenance({syncMoney:true,backup:true},2600);
+}
 async function setup() {
   setupGlobalInputEditingGuard(); setupSelectors(); setupTabs();
   accountSaveReady = true; initialServerHydrationFinished = true;
   saveStatus = {ready: true, environment: 'device', saving: false, message: '이 기기에 저장됨'};
   selectedDate = todayInPlanner(); selectedFinanceMonth = monthKey(selectedDate);
   currentDayPanel = 'main'; daySwipeKey = '';
-  renderHydratedTodayFrame();
+  renderFreeInitialFrame();
   const store = window.FreeDeviceStore;
   window.addEventListener('free-storage-error', () => { saveStatus.saving = false; renderPlannerSaveStatus(); });
   el('freeInstallButton').onclick = window.freeInstall;
@@ -18315,6 +18334,9 @@ async function setup() {
     await new Promise(resolve => setTimeout(resolve, 0));
     await saveState(); await store.flush();
   };
+  window.freeCanAutoUpdate = () => !isLocked && !isPrivacyBlind;
+  window.freeGetUpdateContext = () => ({view:getActiveViewName(),date:iso(selectedDate),panel:currentDayPanel,
+    financeMonth:selectedFinanceMonth,memo:selectedMemoKey,settingsTab,projectDetail:projectDetailOpen,query:searchQuery});
   el('weatherChip').onclick = () => { showView('foundation'); setSettingsTab('app'); renderAll(); };
   const localSearch = () => {
     searchQuery = (el('searchPageInput')?.value || el('headerSearch')?.value || '').trim();
@@ -18326,7 +18348,7 @@ async function setup() {
   el('searchPageInput').onkeydown = event => { if (event.key === 'Enter') { event.preventDefault(); localSearch(); } };
   const firstUse = !store.current;
   if (firstUse) await saveState();
-  startBootBrandMotion(); renderPlannerSaveStatus(); hideBootScreen();
+  renderPlannerSaveStatus(); await window.freeOpeningReady; hideBootScreen();
   window.setTimeout(() => window.freeLearning?.init({firstUse}), 0);
   void navigator.storage?.persisted?.().then(value => { el('freeStorageProtection').textContent = value ? '저장 공간 보호가 적용되어 있습니다. 파일 백업도 보관하세요.' : '파일 백업으로 기기 기록을 보관하세요.'; }).catch(() => {});
   scheduleIdleTask(() => setupWeather({persist: false}), 1800);

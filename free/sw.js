@@ -1,8 +1,8 @@
 /* Only /free/ clients are controlled. Never caches API or planner records. */
-const VERSION = 'ec4af75bd3a0fabd628a';
+const VERSION = '61733ba9362ef2084fd9';
 const PREFIX = 'beyond-free-assets-';
 const CACHE = PREFIX + VERSION;
-const ASSETS = ["./styles.css?rev=ec4af75bd3a0fabd628a", "./styles/clean-surfaces.css?rev=ec4af75bd3a0fabd628a", "./styles/more-menu.css?rev=ec4af75bd3a0fabd628a", "./features/workbook.js?rev=ec4af75bd3a0fabd628a", "./assets/boot/beyond-planner-intro-v8.jpg?rev=ec4af75bd3a0fabd628a", "./assets/boot/beyond-planner-intro-v8.mp4?rev=ec4af75bd3a0fabd628a", "./app.js?rev=ec4af75bd3a0fabd628a", "./device-store.js?rev=ec4af75bd3a0fabd628a", "./bootstrap.js?rev=ec4af75bd3a0fabd628a", "./free.css?rev=ec4af75bd3a0fabd628a", "./icon.svg?rev=ec4af75bd3a0fabd628a", "./icon-180.png?rev=ec4af75bd3a0fabd628a", "./icon-192.png?rev=ec4af75bd3a0fabd628a", "./icon-512.png?rev=ec4af75bd3a0fabd628a", "./index.html?rev=ec4af75bd3a0fabd628a", "./manifest.webmanifest?rev=ec4af75bd3a0fabd628a"];
+const ASSETS = ["./styles.css?rev=61733ba9362ef2084fd9", "./styles/clean-surfaces.css?rev=61733ba9362ef2084fd9", "./styles/more-menu.css?rev=61733ba9362ef2084fd9", "./features/workbook.js?rev=61733ba9362ef2084fd9", "./assets/boot/beyond-planner-intro-v8.jpg?rev=61733ba9362ef2084fd9", "./assets/boot/beyond-planner-intro-v8.mp4?rev=61733ba9362ef2084fd9", "./app.js?rev=61733ba9362ef2084fd9", "./device-store.js?rev=61733ba9362ef2084fd9", "./bootstrap.js?rev=61733ba9362ef2084fd9", "./free.css?rev=61733ba9362ef2084fd9", "./icon.svg?rev=61733ba9362ef2084fd9", "./icon-180.png?rev=61733ba9362ef2084fd9", "./icon-192.png?rev=61733ba9362ef2084fd9", "./icon-512.png?rev=61733ba9362ef2084fd9", "./index.html?rev=61733ba9362ef2084fd9", "./manifest.webmanifest?rev=61733ba9362ef2084fd9"];
 const root = new URL('./', self.location.href);
 const absolute = ASSETS.map(path => new URL(path, root).href);
 const index = new URL(`./index.html?rev=${VERSION}`, root).href;
@@ -31,9 +31,14 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') { event.respondWith(new Response('Read only', {status: 405})); return; }
   if (url.pathname.endsWith('/ads.json') || url.pathname.endsWith('/sw.js')) return;
   if (event.request.mode === 'navigate') {
-    event.respondWith(fetch(event.request).then(response => {
-      if (!response.ok) throw new Error('Offline fallback'); return response;
-    }).catch(async () => (await caches.open(CACHE)).match(index)));
+    event.respondWith((async () => {
+      const controller = new AbortController(); const timer = setTimeout(()=>controller.abort(),2500);
+      try {
+        const response = await fetch(event.request,{signal:controller.signal});
+        if (!response.ok) throw new Error('Offline fallback'); return response;
+      } catch { return (await caches.open(CACHE)).match(index); }
+      finally { clearTimeout(timer); }
+    })());
     return;
   }
   event.respondWith((async () => {

@@ -31,9 +31,14 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') { event.respondWith(new Response('Read only', {status: 405})); return; }
   if (url.pathname.endsWith('/ads.json') || url.pathname.endsWith('/sw.js')) return;
   if (event.request.mode === 'navigate') {
-    event.respondWith(fetch(event.request).then(response => {
-      if (!response.ok) throw new Error('Offline fallback'); return response;
-    }).catch(async () => (await caches.open(CACHE)).match(index)));
+    event.respondWith((async () => {
+      const controller = new AbortController(); const timer = setTimeout(()=>controller.abort(),2500);
+      try {
+        const response = await fetch(event.request,{signal:controller.signal});
+        if (!response.ok) throw new Error('Offline fallback'); return response;
+      } catch { return (await caches.open(CACHE)).match(index); }
+      finally { clearTimeout(timer); }
+    })());
     return;
   }
   event.respondWith((async () => {

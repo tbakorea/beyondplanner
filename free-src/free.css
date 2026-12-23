@@ -1,4 +1,6 @@
 /* Free edition UI: all selectors are scoped to the generated document. */
+#planner-app .free-opening-skip { min-height: 44px; margin-top: 8px; padding: 8px 18px; border: 1px solid #ffffff59; border-radius: 22px; background: #ffffff14; color: #fff; font: inherit; font-size: 12px; cursor: pointer; }
+#planner-app #freeUpdateNotice { position: fixed; z-index: 5000; inset: auto 16px max(90px, env(safe-area-inset-bottom)); width: fit-content; max-width: calc(100vw - 32px); margin: auto; padding: 12px 20px; border: 1px solid #dce6df; border-radius: 24px; background: #fff; color: #214d39; box-shadow: 0 4px 24px #173b2a1a; font-size: 13px; }
 #planner-app [hidden] { display: none !important; }
 #planner-app #coachBubble, #planner-app [data-section-ai],
 #planner-app [data-view="coach"], #planner-app #view-coach,
