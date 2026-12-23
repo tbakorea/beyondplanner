@@ -1,0 +1,35 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const source=fs.readFileSync(require('node:path').join(__dirname,'../dashboard/app.js'),'utf8');
+const end=source.indexOf('\ninitializePlannerCachedState();');
+const run=new Function('window','localStorage','document','URLSearchParams','navigator','assert',source.slice(0,end)+`
+  state=loadEmptyState();state.profile={};state.foundation={mission:'',values:[''],roles:[{role:'가족',goal:'',renewal:''}]};state.year.goals=[];
+  plannerMode='ceo';
+  assert.deepEqual(buildCoachingIdentity().criteria,[],'Visual CEO mode and template roles are not user identity');
+  const tasks=[{id:'a',priority:'A',text:'현금흐름 점검'},{id:'b',priority:'A',text:'채용 검토'},{id:'c',priority:'B',text:'현금흐름 문서'}];
+  const before=JSON.stringify(tasks);
+  state.profile={personaType:'ceo',goals:'채용 검토',decisionPrinciples:'무리한 약속 금지',healthStatus:'PRIVATE_HEALTH',medications:'PRIVATE_MEDICATION'};
+  state.foundation={mission:'지속 가능한 운영',values:['책임'],roles:[]};
+  const first=buildCoachingIdentity();
+  assert.equal(rankTasksForIdentity(tasks,first)[0].id,'b','Changing goals must change the matching recommendation');
+  assert.equal(rankTasksForIdentity(tasks,first)[2].id,'c','Never rewrite user importance while ranking coaching candidates');
+  state.profile.goals='현금흐름 점검';
+  const second=buildCoachingIdentity();
+  assert.equal(rankTasksForIdentity(tasks,second)[0].id,'a');
+  assert.notEqual(coachingIdentityKey(first),coachingIdentityKey(second),'Edits invalidate earlier advice');
+  assert(!JSON.stringify(second).includes('PRIVATE_'),'Only the explicit identity projection is shared');
+  assert.equal(JSON.stringify(tasks),before,'Ranking is a read-only view');
+  state.profile={decisionPrinciples:'야간 회의 금지'};
+  const restricted=buildCoachingIdentity();
+  assert(matchCoachingIdentity({text:'야간 회의'},restricted).review,'A prohibited phrase is a review signal, never a positive match');
+  assert.equal(rankTasksForIdentity([{text:'야간 회의',priority:'A'},{text:'자료 정리',priority:'A'}],restricted)[0].text,'자료 정리');
+  assert.equal(identityCoachNote({identity:restricted,openTasks:[{text:'야간 회의'}]}).task,null);
+  state.profile={goals:'가'.repeat(10000)};
+  const limited=buildCoachingIdentity();assert(limited.criteria.every(c=>c.text.length<=240));
+  const html=renderIdentityBasisHtml({criteria:[{id:'goals',label:'목표',text:'<img src=x>'}]},[{criterionId:'goals',reason:'<script>alert(1)</script>',evidence:'<b>업무</b>',status:'aligned'}]);
+  assert(!html.includes('<script>')&&!html.includes('<img src=x>'),'Evidence text must never become executable markup');
+  assert(renderIdentityBasisHtml(second,[null,{criterionId:'unknown'}]).includes('확인되지'));
+  assert(renderIdentityBasisHtml({criteria:[]}).includes('기준이 없습니다'));
+  return 'Identity selection, changed-profile ranking, explicit importance, negative criteria, bounded sharing and safe evidence rendering passed';
+`);
+console.log(run({location:{search:'',pathname:'/dashboard/index.html',hash:''},setTimeout:()=>1,clearTimeout(){}},
+  {getItem:key=>key==='beyondWorkAuthSession.v1'?JSON.stringify({email:'identity-fixture@example.test',provider:'supabase',accessToken:'fixture-only'}):null,setItem(){},removeItem(){}},{getElementById:()=>null,querySelector:()=>null},class{get(){return null;}},{language:'ko-KR'},assert));

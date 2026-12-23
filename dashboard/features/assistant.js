@@ -56,12 +56,14 @@
     else showView(view);
   }
   function ranked() {
+    const identity = buildCoachingIdentity();
     const terms = goals().flatMap(g => clean(g).split(/\s+/)).filter(w => w.length >= 2);
     return [...tasks(), ...getCarryoverTasks(selectedDate)].filter(openTask).map(t => {
       const goal = terms.find(word => clean(t.text).includes(word));
       const due = /마감|제출|긴급|오늘|납부/.test(t.text);
-      const score = (t.priority === "A" ? 4 : t.priority === "B" ? 2 : 0) + (goal ? 3 : 0) + (due ? 4 : 0);
-      return {...t, score, why:[goal && "목표 · " + goal, due && "마감 표현", t.date < date && "이월 " + t.date]
+      const hit = matchCoachingIdentity(t, identity);
+      const score = (t.priority === "A" ? 4 : t.priority === "B" ? 2 : 0) + (goal ? 3 : 0) + (due ? 4 : 0) + (hit && !hit.review ? 3 : 0);
+      return {...t, score, why:[hit && (hit.review ? "기준 확인 필요 · " : "나의 기준 연결 후보 · ") + hit.criterion.text.slice(0, 50), goal && "목표 · " + goal, due && "마감 표현", t.date < date && "이월 " + t.date]
         .filter(Boolean).join(" · ") || "현재 중요도 " + t.priority};
     }).sort((a,b) => b.score - a.score);
   }
@@ -386,7 +388,7 @@
   };
 
   function contextFor(query,live = false) {
-    const ctx = {selectedDate:date,today:iso(todayInPlanner())};
+    const ctx = {identity:buildCoachingIdentity(),selectedDate:date,today:iso(todayInPlanner())};
     if (ui("Day").checked) {
       ctx.tasks = tasks().filter(t => !t.financeItemId).slice(0,30).map(t => [t.priority,t.text,t.status]);
       ctx.schedule = appointments(date);
@@ -435,7 +437,18 @@
       if (token !== generation) return;
       if (!ready() || version() !== start) return reset("기록이 바뀌었습니다. 다시 요청해주세요.");
       if (!Array.isArray(result.items)) throw Error("새 AI 연결 설정이 필요합니다.");
-      preview(result.items,result.summary || "초안을 확인하세요.");
+      const showPreview = () => {
+        if (!ready() || version() !== start || coachingIdentityKey(context.identity) !== coachingIdentityKey()) return reset("나의 기준이나 기록이 바뀌었습니다. 다시 요청해주세요.");
+        preview(result.items,result.summary || "초안을 확인하세요.");
+        node("div").innerHTML = renderIdentityBasisHtml(context.identity, result.identityBasis);
+      };
+      if (result.identityReviewRequired === true || context.identity.criteria.some(item => item.partial) || (Array.isArray(result.identityBasis) && result.identityBasis.some(item => item?.status === "review"))) {
+        const partial = context.identity.criteria.some(item => item.partial);
+        node("h3", partial ? "긴 기준은 확인이 필요합니다" : "나의 기준과 충돌 가능성이 있습니다");
+        if (partial) node("p", "긴 항목은 앞 240자만 공유했습니다. 중요한 기준이 빠지지 않았는지 확인해주세요.");
+        node("div").innerHTML = renderIdentityBasisHtml(context.identity, result.identityBasis);
+        button("기준을 확인했습니다 · 초안 검토", showPreview);
+      } else showPreview();
       if (context.matches?.length) {
         node("h3","참고한 기록");
         context.matches.forEach(r => button(r.key+" · "+r.label+"  "+r.text,() => jump(r.view,r.key)));
@@ -453,6 +466,7 @@
     ui("Dictate").textContent = "받아쓰기";
     if (voice) {
       clearTimeout(voice.timer);
+      clearInterval(voice.identityTimer);
       voice.stream?.getTracks().forEach(t => t.stop());
       voice.peer?.close();
       voice.audio.srcObject = null;
@@ -465,7 +479,7 @@
     if (voice) {stopVoice(); return status("대화를 종료했습니다.");}
     if (!confirm("마이크 음성과 선택한 오늘 자료를 OpenAI에 보내 최대 3분간 대화합니다. API 비용이 발생하며 기록은 변경하지 않습니다. 시작할까요?")) return;
     stopVoice();
-    const v = voice = {audio:new Audio()};
+    const v = voice = {audio:new Audio(),identityKey:coachingIdentityKey()};
     ui("Live").textContent = "대화 종료";
     status("마이크 연결 중…");
     try {
@@ -473,6 +487,11 @@
       if (voice !== v || !ready()) {stream.getTracks().forEach(t => t.stop()); return;}
       v.stream = stream;
       v.timer = setTimeout(() => { if (voice === v) {stopVoice(); status("3분 대화를 마쳤습니다.");} },180000);
+      v.identityTimer = setInterval(() => {
+        if (voice === v && (!ready() || v.identityKey !== coachingIdentityKey())) {
+          stopVoice(); status("나의 기준이나 계정이 바뀌어 대화를 종료했습니다. 다시 시작해주세요.");
+        }
+      },1000);
       const peer = v.peer = new RTCPeerConnection();
       peer.ontrack = event => {
         if (voice !== v) return;
@@ -499,7 +518,7 @@
       });
       if (voice !== v) return;
       const response = await request({mode:"live",context:contextFor("",true),sdp:peer.localDescription.sdp});
-      if (voice === v) await peer.setRemoteDescription({type:"answer",sdp:response.sdp});
+      if (voice === v && v.identityKey === coachingIdentityKey()) await peer.setRemoteDescription({type:"answer",sdp:response.sdp});
     } catch {
       if (voice === v) {stopVoice(); status("음성 연결을 확인하세요. 받아쓰기와 직접 입력도 가능합니다.");}
     }
@@ -642,7 +661,8 @@
     const list = ranked();
     const done = tasks().filter(isTaskCompleted).length;
     ui("Brief").textContent = (new Date().getHours() >= 17 ? "오늘 마감" : "하루 시작") +
-      " · 완료 "+done+"건 · 남은 일 "+list.length+"건"+(list.length ? "\n먼저 "+list[0].text : "");
+      " · 완료 "+done+"건 · 남은 일 "+list.length+"건"+(list.length ? "\n먼저 "+list[0].text : "") +
+      (buildCoachingIdentity().criteria.length ? "\n등록한 나의 기준을 모든 AI 요청에 함께 사용합니다." : "\n나의 정보에 중요한 기준 한 가지를 입력해주세요.");
     run("today");
   };
 })();

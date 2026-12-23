@@ -4192,6 +4192,7 @@ function setPath(path, value) {
   }
   target[parts[0]] = value;
   saveState();
+  if (path === "foundation.mission") renderCoachingIdentityCard();
 }
 
 function getPath(path) {
@@ -4646,6 +4647,8 @@ function openSectionCoach(section = "day") {
   activeCoachTab = "coach";
   showView("coach");
   renderAll();
+  document.querySelector(".workspace")?.scrollTo({top: 0, behavior: "instant"});
+  el("view-coach")?.scrollTo({top: 0, behavior: "instant"});
 }
 
 function closeToDailyPage() {
@@ -6940,6 +6943,7 @@ function isApprovalAdminSession() {
 function renderCoreFoundation() {
   bindStoredTextareas();
   bindProfileFields();
+  renderCoachingIdentityCard();
   renderAppSettings();
   const values = el("valuesList");
   values.innerHTML = "";
@@ -6951,6 +6955,7 @@ function renderCoreFoundation() {
     row.querySelector("input").oninput = (event) => {
       state.foundation.values[index] = event.target.value;
       saveState();
+      renderCoachingIdentityCard();
     };
     values.appendChild(row);
   });
@@ -7552,6 +7557,7 @@ function isBackupEmailDue(email) {
 function updateRole(index, field, value) {
   state.foundation.roles[index][field] = value;
   saveState();
+  renderCoachingIdentityCard();
   renderWeek();
 }
 
@@ -8669,7 +8675,9 @@ function buildWeeklyDiagnosis(weekStart = startOfWeek(selectedDate)) {
   const coach = isKorean
     ? `${completionRate < 60 ? "완료율보다 중요한 것은 A업무를 시간표에 먼저 고정하는 것입니다." : "이번 주 실행 흐름은 유지할 만합니다."} ${totals.openImportant ? `미완료 A업무 ${totals.openImportant}건을 다음 주 첫 시간대에 배치하세요.` : "중요 업무의 잔여 부담은 낮습니다."}`
     : `${completionRate < 60 ? "Protect A tasks by placing them on the schedule first." : "The week's execution rhythm is usable."} ${totals.openImportant ? `Place ${totals.openImportant} open A tasks into early time blocks next week.` : "Important-task drag is low."}`;
-  return { rows, totals, completionRate, selfScore, busiest, weakest, coach };
+  const basis = buildCoachingIdentity().criteria.find(item => ["principles", "goals", "mission"].includes(item.id));
+  return { rows, totals, completionRate, selfScore, busiest, weakest,
+    coach: basis ? `${coach} 등록한 ${basis.label} ‘${basis.text.slice(0, 100)}’와 연결할 다음 행동을 확인하세요.` : coach };
 }
 
 function renderWeeklyDiagnosis() {
@@ -9019,6 +9027,7 @@ function renderCoach() {
   message.innerHTML = `
     <strong>${escapeHtml(analysis.title)}</strong>
     <p>${escapeHtml(analysis.message)}</p>
+    <aside class="identity-coach-note"><strong>나의 기준으로 보기</strong><p>${escapeHtml(identityCoachNote(context).text)}</p><button type="button" data-identity-edit>기준 확인·수정</button></aside>
     ${Array.isArray(analysis.signals) && analysis.signals.length ? `
       <div class="coach-signal-grid" aria-label="AI 분석 신호">
         ${analysis.signals.map(([label, value, detail]) => `
@@ -9032,6 +9041,7 @@ function renderCoach() {
     ` : ""}
     <small>${escapeHtml(analysis.detail)}</small>
   `;
+  message.querySelector("[data-identity-edit]").onclick = editCoachingIdentity;
   guide.hidden = activeCoachTab !== "guide";
   message.hidden = activeCoachTab !== "coach";
   if (briefing) {
@@ -9067,6 +9077,7 @@ function renderCoach() {
           <button class="coach-action-card" type="button" data-coach-action="${index}">
             <strong>${escapeHtml(item.title)}</strong>
             <span>${escapeHtml(item.detail)}</span>
+            <small>${escapeHtml(coachingActionBasis(item.payload?.text || item.detail, context.identity))}</small>
             <em>${escapeHtml(item.cta)}</em>
           </button>
         `).join("")}
@@ -9099,6 +9110,10 @@ function renderCoach() {
     item.className = "coach-suggestion";
     item.type = "button";
     item.textContent = text;
+    const basis = document.createElement("small");
+    basis.className = "identity-action-basis";
+    basis.textContent = coachingActionBasis(text, context.identity);
+    item.appendChild(basis);
     item.onclick = () => addSuggestedTask(text);
     suggestions.appendChild(item);
   });
@@ -9385,6 +9400,7 @@ function bindProfileFields() {
       state.profile ||= {};
       state.profile[key] = field.value;
       saveState();
+      renderCoachingIdentityCard();
       updateCoachBubble();
       if (event.inputType === "insertLineBreak") renderCoach();
     };
@@ -9413,6 +9429,110 @@ function bindProfileMultiFields() {
       };
     });
   });
+}
+
+// A small projection of user-authored fields, computed only when requested.
+// No inferred traits, new persistence format, startup fetch or background scan.
+function buildCoachingIdentity() {
+  const p = state.profile || {}, f = state.foundation || {};
+  const text = value => typeof value === "string" ? value.trim() : "";
+  const join = values => values.filter(value => typeof value === "string" && value.trim()).join(" · ");
+  const definitions = [
+    ["role", "역할", join([getPersonaLabel(p), p.personaCustom, p.job, p.roles,
+      ...(Array.isArray(f.roles) ? f.roles : []).filter(role => role && (text(role.goal) || text(role.renewal))).slice(0, 3).map(role => join([role.role, role.goal]))])],
+    ["mission", "사명", text(f.mission)],
+    ["values", "가치", join((Array.isArray(f.values) ? f.values : []).slice(0, 5))],
+    ["goals", "목표", join([p.goals, ...(Array.isArray(state.year?.goals) ? state.year.goals : []).slice(0, 3)])],
+    ["principles", "결정 기준", text(p.decisionPrinciples)],
+    ["challenges", "현재 과제", text(p.currentChallenges)],
+    ["style", "코칭 방식", text(p.coachingStyle)],
+    ["energy", "집중 시간", text(p.energyWindow)],
+  ];
+  return {version: 1, criteria: definitions.filter(([, , value]) => value).map(([id, label, value]) => ({id, label, text: value.slice(0, 240), ...(value.length > 240 ? {partial: true} : {})}))};
+}
+
+function coachingIdentityKey(identity = buildCoachingIdentity()) {
+  return JSON.stringify(identity);
+}
+
+function editCoachingIdentity() {
+  showView("foundation"); setSettingsTab("user"); renderAll();
+  const field = document.querySelector('[data-profile-field="decisionPrinciples"]');
+  for (let parent = field?.parentElement; parent; parent = parent.parentElement) {
+    if (parent.tagName === "DETAILS") parent.open = true;
+  }
+  field?.scrollIntoView({block: "center"}); field?.focus({preventScroll: true});
+}
+
+function renderCoachingIdentityCard() {
+  const card = el("coachingIdentityCard");
+  if (!card || !document.body?.dataset || getActiveViewName() !== "foundation") return;
+  const identity = buildCoachingIdentity();
+  const localOnly = Boolean(document.documentElement?.dataset?.freeBuild);
+  const primary = [...new Set(["role", "goals", "principles", ...identity.criteria.map(item => item.id)])]
+    .map(id => identity.criteria.find(item => item.id === id)).filter(Boolean).slice(0, 3);
+  const rows = (items, short = false) => `<dl>${items.map(item => `<div><dt>${escapeHtml(item.label)}</dt><dd>${escapeHtml(short && item.text.length > 64 ? item.text.slice(0, 64) + "…" : item.text)}</dd></div>`).join("")}</dl>`;
+  card.innerHTML = `<div class="identity-card-heading"><strong>나의 기준</strong><button type="button" data-identity-edit>기준 수정</button></div>
+    <p>${localOnly ? "내 계획에서 중요하게 지킬 내용을 한눈에 확인합니다." : "직접 입력한 역할·목표·결정 기준을 AI 코칭에 함께 사용합니다."}</p>
+    ${identity.criteria.length ? `${rows(primary, true)}<details><summary>${localOnly ? "등록한" : "코칭에 사용할"} 전체 기준 ${identity.criteria.length}개 확인</summary>${rows(identity.criteria)}</details>`
+      : '<p class="identity-empty">지금 가장 중요하게 지키고 싶은 기준 한 가지는 무엇인가요?</p>'}
+    ${identity.criteria.some(item => item.partial) ? `<p>${localOnly ? "긴 내용은 앞부분만 표시합니다. 원본 입력은 그대로 보관합니다." : "긴 항목은 앞 240자만 공유합니다. 중요한 기준이 빠지지 않도록 짧게 정리해주세요."}</p>` : ""}
+    <button type="button" data-identity-coach>이 기준으로 코칭 보기</button>`;
+  card.querySelector("[data-identity-edit]").onclick = editCoachingIdentity;
+  card.querySelector("[data-identity-coach]").onclick = () => openSectionCoach("day");
+}
+
+function matchCoachingIdentity(task, identity = buildCoachingIdentity()) {
+  const value = String(task?.text || "").toLowerCase().replace(/\s+/g, " ");
+  const cache = matchCoachingIdentity.cache ||= new WeakMap();
+  let matchers = cache.get(identity);
+  if (!matchers) {
+    matchers = ["principles", "goals", "mission", "values", "challenges", "role"].map(id => identity.criteria.find(item => item.id === id)).filter(Boolean)
+      .map(criterion => ({criterion, tokens: (criterion.text.toLowerCase().match(/[\p{L}\p{N}]{2,}/gu) || [])
+        .filter(word => !["그리고", "위해서", "중요한", "지키기", "합니다", "하기"].includes(word))}));
+    cache.set(identity, matchers);
+  }
+  for (const {criterion, tokens} of matchers) {
+    const token = tokens.find(word => !["금지", "않기", "않는", "말기", "제외"].includes(word) && value.includes(word));
+    if (token) return {criterion, token, review: /금지|하지\s*않|하지\s*말|피하|제외|중단|\b(?:no|never|avoid|not)\b/i.test(criterion.text)};
+  }
+  return null;
+}
+
+function rankTasksForIdentity(tasks, identity) {
+  // Preserve user-set importance; identity is a tie-breaker, never a task edit.
+  if (!identity.criteria.length) return tasks;
+  return tasks.map((task, index) => ({task, index, hit: matchCoachingIdentity(task, identity)}))
+    .sort((a, b) => (a.task.priority || "B").localeCompare(b.task.priority || "B") ||
+      (b.hit ? b.hit.review ? -1 : 1 : 0) - (a.hit ? a.hit.review ? -1 : 1 : 0) || a.index - b.index)
+    .map(item => item.task);
+}
+
+function identityCoachNote(context) {
+  const identity = context.identity || buildCoachingIdentity();
+  const task = context.openTasks.find(item => matchCoachingIdentity(item, identity));
+  const match = task && matchCoachingIdentity(task, identity);
+  const principle = identity.criteria.find(item => item.id === "principles");
+  if (match) return {task: match.review ? null : task, text: `${identity.criteria.some(item => item.partial) ? "긴 기준은 앞부분만 참고했습니다. " : ""}${principle ? `결정 기준 ‘${principle.text.slice(0, 100)}’. ` : ""}${match.criterion.label} ‘${match.criterion.text.slice(0, 64)}’와 업무 ‘${task.text.slice(0, 64)}’에 공통 표현 ‘${match.token}’가 있습니다. ${match.review ? "제한한 일일 수 있어 기준과의 충돌 여부를 확인해주세요." : "연결 후보이므로 결정 기준과 맞는지 확인하세요."}`};
+  return {task: null, text: identity.criteria.length
+    ? `등록한 기준: ${identity.criteria[0].text.slice(0, 100)}. 오늘 어떤 업무와 연결할지 확인해주세요. 아래 추천은 업무·일정 규칙에 따른 제안입니다.`
+    : "지금 가장 중요하게 지키고 싶은 기준 한 가지는 무엇인가요? 나의 정보에 입력하면 코칭에 함께 사용합니다."};
+}
+
+function coachingActionBasis(text, identity) {
+  const hit = matchCoachingIdentity({text}, identity);
+  return hit ? `${hit.criterion.label} ‘${hit.criterion.text.slice(0, 64)}’ · ${hit.review ? "충돌 여부 확인 필요" : "단어 연결 후보"}`
+    : "업무·일정 규칙 기반 제안 · 기준과의 연결은 확인 필요";
+}
+
+function renderIdentityBasisHtml(identity, basis = []) {
+  if (!identity?.criteria?.length) return '<small class="identity-answer-basis">등록한 나의 기준이 없습니다. 나의 정보에 중요한 기준 한 가지를 입력해주세요.</small>';
+  const valid = Array.isArray(basis) ? basis.slice(0, 3).filter(item => item && identity?.criteria?.some(c => c.id === item.criterionId)) : [];
+  if (!valid.length) return '<small class="identity-answer-basis">나의 기준을 전달했지만 답변의 연결 근거는 확인되지 않았습니다.</small>';
+  return `<details class="identity-answer-basis"><summary>나의 기준 · 추천 근거 ${valid.length}개</summary>${valid.map(item => {
+    const criterion = identity.criteria.find(c => c.id === item.criterionId);
+    return `<p><strong>${escapeHtml(criterion.label)}: ${escapeHtml(criterion.text)}</strong><br>${escapeHtml(item.reason || "")}${item.evidence ? `<br>기록: ${escapeHtml(item.evidence)}` : ""}<br>${item.status === "aligned" ? "AI가 연결한 제안 · 최종 확인 필요" : "기준과 맞는지 확인 필요"}</p>`;
+  }).join("")}</details>`;
 }
 
 function buildCoachAnalysis() {
@@ -9470,6 +9590,8 @@ function buildCoachAnalysis() {
   } else if (/숫자|데이터|분석/.test(coachingStyle)) {
     message += ` 현재 지표는 완료 ${doneTasks.length}개, 열린 업무 ${openTasks.length}개, 일정 ${appointmentEntries.length}개입니다.`;
   }
+  const identityNote = identityCoachNote(context);
+  if (identityNote.task) message = `등록한 기준과 연결할 후보는 ‘${identityNote.task.text.slice(0, 48)}’입니다. ${message}`;
   const suggestions = [...new Set([...intelligence.suggestions, ...generateTaskSuggestions(context)])].slice(0, 6);
   return {
     severity,
@@ -9646,7 +9768,8 @@ function buildPlannerContext(key = iso(selectedDate)) {
   const day = ensureDay(key);
   const tasks = getDayTasks(key).filter((task) => task.text?.trim());
   const carryovers = getCarryoverTasks(date).filter((task) => !isCarryoverCompletedOn(task, key));
-  const openTasks = [...tasks.filter((task) => !shouldStrikeTask(task)), ...carryovers];
+  const identity = buildCoachingIdentity();
+  const openTasks = rankTasksForIdentity([...tasks.filter((task) => !shouldStrikeTask(task)), ...carryovers], identity);
   const doneTasks = tasks.filter((task) => taskCountsAsCompletedForDay(task, "day", key));
   const scheduleSlots = getScheduleSlotsForDay(day);
   const appointmentEntries = scheduleSlots
@@ -9663,6 +9786,7 @@ function buildPlannerContext(key = iso(selectedDate)) {
   const secondaryPersonaLabels = getSecondaryPersonaLabels(state.profile);
   const personaGuidance = getPersonaGuidance(state.profile?.personaType);
   return {
+    identity,
     key,
     date,
     day,
@@ -17568,8 +17692,13 @@ function matchesSearchText(text, terms) {
 async function requestAiSearchAnswer(value) {
   const question = value.trim();
   if (!question) return;
+  const context = buildPlannerAiContext();
+  const identityKey = coachingIdentityKey(context.identity);
+  const owner = getAuthSession()?.email, dateKey = iso(selectedDate);
+  const sequence = requestAiSearchAnswer.sequence = (requestAiSearchAnswer.sequence || 0) + 1;
+  const current = () => sequence === requestAiSearchAnswer.sequence && owner === getAuthSession()?.email && !isLocked && !isPrivacyBlind && dateKey === iso(selectedDate) && identityKey === coachingIdentityKey();
   const localAnswer = buildLocalQuestionAnswer(question);
-  aiSearch = { query: question, answer: localAnswer, loading: true, error: "" };
+  aiSearch = { query: question, answer: localAnswer, loading: true, error: "", identity: context.identity, source: "local" };
   showView("search");
   renderSearch();
   try {
@@ -17580,18 +17709,29 @@ async function requestAiSearchAnswer(value) {
         "Content-Type": "application/json",
         ...(session?.accessToken ? { Authorization: `Bearer ${session.accessToken}` } : {}),
       },
-      body: JSON.stringify({ question, context: buildPlannerAiContext() }),
+      body: JSON.stringify({ question, context }),
     });
     const payload = await response.json().catch(() => ({}));
+    if (owner !== getAuthSession()?.email) return;
     const detail = payload.detail ? ` (${String(payload.detail).slice(0, 180)})` : "";
     const hint = payload.hint ? ` · ${payload.hint}` : "";
     if (!response.ok) throw new Error(`${payload.error || "AI 답변을 받아오지 못했습니다."}${detail}${hint}`);
-    aiSearch = { query: question, answer: payload.answer || "AI 답변이 비어 있습니다.", loading: false, error: "" };
+    if (!current()) {
+      if (sequence === requestAiSearchAnswer.sequence) aiSearch = {query: question, answer: "나의 기준이나 선택 날짜가 바뀌었습니다. 다시 질문해주세요.", loading: false, error: ""};
+      return renderSearch();
+    }
+    aiSearch = { query: question, answer: payload.answer || "AI 답변이 비어 있습니다.", loading: false, error: "", identity: context.identity, identityBasis: payload.identityBasis, identityReviewRequired: payload.identityReviewRequired === true, source: "remote" };
   } catch (error) {
+    if (owner !== getAuthSession()?.email) return;
+    if (!current()) {
+      if (sequence === requestAiSearchAnswer.sequence) aiSearch = {query: question, answer: "나의 기준이 바뀌었습니다. 다시 질문해주세요.", loading: false, error: ""};
+      return renderSearch();
+    }
     aiSearch = {
       query: question,
       answer: localAnswer,
       loading: false,
+      identity: context.identity, source: "local",
       error: localAnswer ? "" : `${error.message || "AI 연결 오류"} · 배포 환경에서는 OPENAI_API_KEY와 /api/ask 설정을 확인하세요.`,
     };
   }
@@ -17615,10 +17755,8 @@ function buildPlannerAiContext() {
     .slice(0, 20)
     .map(([time, text]) => ({ time, text }));
   return {
+    identity: buildCoachingIdentity(),
     date: formatDate(selectedDate),
-    profile: state.profile,
-    mission: state.foundation?.mission || "",
-    values: (state.foundation?.values || []).filter(Boolean).slice(0, 8),
     yearGoals: (state.year?.goals || []).filter(Boolean).slice(0, 8),
     monthProjects: (ensureMonth().projects || []).filter(Boolean).slice(0, 8),
     weeklyPriorities: (ensureWeek().priorities || []).filter((item) => item.text).slice(0, 5),
@@ -17645,6 +17783,7 @@ function renderSearch() {
   node.innerHTML = "";
   const results = searchQuery ? collectSearchResults(searchQuery) : [];
   if (aiSearch.query) {
+    const staleIdentity = aiSearch.identity && coachingIdentityKey(aiSearch.identity) !== coachingIdentityKey();
     const answerText = aiSearch.loading
       ? (aiSearch.answer || "AI가 플래너 내용을 읽고 답변을 준비하고 있습니다.")
       : (aiSearch.error || aiSearch.answer);
@@ -17653,7 +17792,9 @@ function renderSearch() {
     card.innerHTML = `
       <strong>AI 답변</strong>
       <small>${escapeAttr(aiSearch.query)}</small>
-      <p>${escapeAttr(answerText)}</p>
+      <p>${escapeAttr(staleIdentity ? "나의 기준이 바뀌었습니다. 다시 질문해주세요." : answerText)}</p>
+      ${!staleIdentity && aiSearch.identityReviewRequired ? '<small class="identity-answer-basis">나의 기준과 맞는지 확인이 필요한 답변입니다.</small>' : ""}
+      ${staleIdentity ? "" : aiSearch.source === "remote" ? renderIdentityBasisHtml(aiSearch.identity, aiSearch.identityBasis) : '<small class="identity-answer-basis">기기 내 규칙으로 만든 참고 답변</small>'}
     `;
     node.appendChild(card);
   } else if (!searchQuery) {

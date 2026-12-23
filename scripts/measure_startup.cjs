@@ -35,6 +35,11 @@ const day='2026-11-29', epoch=Date.parse(day+'T12:00:00+09:00');
 const session={email:'performance-fixture@example.test',provider:'supabase',accessToken:'isolated-fixture-only',tier:'ceo',expiresAt:4102444800};
 function fixture(name) {
   const state={days:{},weeks:{},months:{}};
+  if(args['identity-profile']==='yes') {
+    state.profile={personaType:'ceo',personaCustom:'여러 현장 운영',goals:'QA 측정 검토',decisionPrinciples:'무리한 약속 금지',currentChallenges:'위임과 검토',coachingStyle:'짧고 명확하게',energyWindow:'오전'};
+    state.foundation={mission:'핵심 결정에 집중',values:['책임','지속성'],roles:[{role:'대표',goal:'핵심 결정',renewal:''}]};
+    state.year={goals:['QA 측정 검토']};
+  }
   for(let offset=0;offset<(name==='year'?365:1);offset++) {
     const key=new Date(Date.parse(day+'T12:00:00Z')-offset*86400000).toISOString().slice(0,10);
     state.days[key]={tasks:{A:Array.from({length:20},(_,i)=>({
@@ -54,7 +59,7 @@ const report={schemaVersion:1,createdAt:new Date().toISOString(),appCommit:execF
   environment:{platform:os.platform(),arch:os.arch(),node:process.version,channel:args.channel||'bundled',cpuThrottle:1,timezone:'Asia/Seoul'},
   conditions:{samples,fixtureDate:day,serverDelayMs:0,network:'loopback HTTP; no network throttling',
     cache:'cold = empty context; warm = one priming navigation then reload; no request routing',
-    pageMotion:'no-preference',productionData:false},manifest,fixtureHashes:Object.fromEntries(fixtures.map(name=>[name,sha(JSON.stringify(fixture(name)))])),groups:[],comparisons:[]};
+    pageMotion:'no-preference',productionData:false,identityProfile:args['identity-profile']==='yes'},manifest,fixtureHashes:Object.fromEntries(fixtures.map(name=>[name,sha(JSON.stringify(fixture(name)))])),groups:[],comparisons:[]};
 
 // Observe the real app rather than instrumenting production code or mocking its
 // clock/timers. Only Date is offset to keep fixtures on a fixed planner day.

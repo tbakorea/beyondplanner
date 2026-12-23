@@ -191,6 +191,26 @@
   --schedule-copy-size: clamp(12px, 1vw, 14px);
   --schedule-time-size: clamp(11px, 0.9vw, 12px);
 }
+
+#planner-app :is(.coaching-identity-card, .identity-coach-note, .identity-answer-basis) {
+  min-width: 0; margin-block: 12px; padding: 14px;
+  border: 1px solid var(--line); border-radius: 14px; background: var(--paper);
+  color: var(--ink); font-size: 13px; line-height: 1.6; overflow-wrap: anywhere;
+}
+#planner-app .identity-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#planner-app .identity-card-heading strong { font-size: 17px; }
+#planner-app .coaching-identity-card dl { margin: 10px 0; display: grid; gap: 6px; }
+#planner-app .coaching-identity-card dl > div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 8px; }
+#planner-app .coaching-identity-card dt { color: var(--muted); }
+#planner-app .coaching-identity-card dd { margin: 0; white-space: pre-wrap; }
+#planner-app :is(.coaching-identity-card, .identity-coach-note) button {
+  min-height: 44px; padding: 8px 12px; font: inherit; border: 1px solid var(--line);
+  border-radius: 12px; background: var(--sheet); color: var(--forest); cursor: pointer;
+}
+#planner-app .identity-answer-basis { display: block; }
+#planner-app :is(.identity-action-basis, .coach-action-card > small) { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; line-height: 1.5; font-weight: 400; }
+#planner-app .identity-answer-basis summary { min-height: 44px; cursor: pointer; }
+#planner-app :is(.coaching-identity-card, .identity-coach-note) p { margin-block: 6px; }
 #planner-app .day-schedule-panel .panel-title-row > span:first-child {
   font-family: var(--schedule-font) !important;
   font-size: clamp(15px, 1.2vw, 17px) !important;
