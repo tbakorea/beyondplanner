@@ -1,8 +1,8 @@
 /* Only /free/ clients are controlled. Never caches API or planner records. */
-const VERSION = '61733ba9362ef2084fd9';
+const VERSION = 'be1ca0fc5504f67a49cf';
 const PREFIX = 'beyond-free-assets-';
 const CACHE = PREFIX + VERSION;
-const ASSETS = ["./styles.css?rev=61733ba9362ef2084fd9", "./styles/clean-surfaces.css?rev=61733ba9362ef2084fd9", "./styles/more-menu.css?rev=61733ba9362ef2084fd9", "./features/workbook.js?rev=61733ba9362ef2084fd9", "./assets/boot/beyond-planner-intro-v8.jpg?rev=61733ba9362ef2084fd9", "./assets/boot/beyond-planner-intro-v8.mp4?rev=61733ba9362ef2084fd9", "./app.js?rev=61733ba9362ef2084fd9", "./device-store.js?rev=61733ba9362ef2084fd9", "./bootstrap.js?rev=61733ba9362ef2084fd9", "./free.css?rev=61733ba9362ef2084fd9", "./icon.svg?rev=61733ba9362ef2084fd9", "./icon-180.png?rev=61733ba9362ef2084fd9", "./icon-192.png?rev=61733ba9362ef2084fd9", "./icon-512.png?rev=61733ba9362ef2084fd9", "./index.html?rev=61733ba9362ef2084fd9", "./manifest.webmanifest?rev=61733ba9362ef2084fd9"];
+const ASSETS = ["./styles.css?rev=be1ca0fc5504f67a49cf", "./styles/clean-surfaces.css?rev=be1ca0fc5504f67a49cf", "./styles/more-menu.css?rev=be1ca0fc5504f67a49cf", "./features/workbook.js?rev=be1ca0fc5504f67a49cf", "./assets/boot/beyond-planner-intro-v8.jpg?rev=be1ca0fc5504f67a49cf", "./assets/boot/beyond-planner-intro-v8.mp4?rev=be1ca0fc5504f67a49cf", "./app.js?rev=be1ca0fc5504f67a49cf", "./device-store.js?rev=be1ca0fc5504f67a49cf", "./bootstrap.js?rev=be1ca0fc5504f67a49cf", "./free.css?rev=be1ca0fc5504f67a49cf", "./icon.svg?rev=be1ca0fc5504f67a49cf", "./icon-180.png?rev=be1ca0fc5504f67a49cf", "./icon-192.png?rev=be1ca0fc5504f67a49cf", "./icon-512.png?rev=be1ca0fc5504f67a49cf", "./index.html?rev=be1ca0fc5504f67a49cf", "./manifest.webmanifest?rev=be1ca0fc5504f67a49cf"];
 const root = new URL('./', self.location.href);
 const absolute = ASSETS.map(path => new URL(path, root).href);
 const index = new URL(`./index.html?rev=${VERSION}`, root).href;

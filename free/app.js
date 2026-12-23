@@ -18334,7 +18334,13 @@ async function setup() {
     await new Promise(resolve => setTimeout(resolve, 0));
     await saveState(); await store.flush();
   };
-  window.freeCanAutoUpdate = () => !isLocked && !isPrivacyBlind;
+  window.freeCanAutoUpdate = () => {
+    // These fields require explicit submission instead of ordinary autosave.
+    const anniversaryDraft = el('anniversaryTitle')?.value.trim();
+    const headerQuery = el('headerSearch')?.value.trim();
+    return !isLocked && !isPrivacyBlind && !anniversaryDraft
+      && (!headerQuery || headerQuery === searchQuery.trim());
+  };
   window.freeGetUpdateContext = () => ({view:getActiveViewName(),date:iso(selectedDate),panel:currentDayPanel,
     financeMonth:selectedFinanceMonth,memo:selectedMemoKey,settingsTab,projectDetail:projectDetailOpen,query:searchQuery});
   el('weatherChip').onclick = () => { showView('foundation'); setSettingsTab('app'); renderAll(); };

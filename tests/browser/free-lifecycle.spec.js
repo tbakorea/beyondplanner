@@ -92,3 +92,13 @@ test('Free unsaved repeating-task dialog blocks updates and resumes the selected
   expect(await page.evaluate(()=>iso(selectedDate))).toBe(date);
   await expect(page.locator('#taskBoard input[value="작성 중 반복 업무"]')).toHaveCount(1);
 });
+test('Free unsubmitted anniversary outside a dialog stays intact until explicitly added',async({request,page})=>{
+  await open(page);await page.evaluate(()=>showView('month'));
+  const title=page.locator('#anniversaryTitle');await title.fill('미완성 기념일 초안');
+  await waiting(request,page,'inline-draft');await title.blur();
+  let navigations=0;page.on('framenavigated',f=>{if(f===page.mainFrame())navigations++;});
+  await page.waitForTimeout(4500);expect(navigations).toBe(0);await expect(title).toHaveValue('미완성 기념일 초안');
+  await applied(page,()=>page.locator('#addAnniversaryButton').click());
+  expect(await page.evaluate(()=>getActiveViewName())).toBe('month');
+  expect(await page.evaluate(()=>state.calendar.events.filter(e=>e.title==='미완성 기념일 초안').length)).toBe(1);
+});

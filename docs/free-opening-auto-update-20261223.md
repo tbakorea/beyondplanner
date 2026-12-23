@@ -9,7 +9,7 @@ After the device store opens, start the existing muted inline brand film in para
 ## Update protocol
 
 - Register the worker after initial readiness; check on registration, every 5 minutes, and foreground/online events (at most once per minute). Download only the static shell; never send planner records to a worker/server.
-- Wait for a visible online unlocked writer with no editable focus, IME composition, pointer gesture, open dialog or undo notice, and 3 seconds without interaction. Background clients never force navigation.
+- Wait for a visible online unlocked writer with no editable focus, IME composition, pointer gesture, open dialog, undo notice or unsubmitted anniversary/header-search draft, and 3 seconds without interaction. Background clients never force navigation. Explicit-submit drafts are never silently converted to saved records.
 - Save and await IndexedDB acknowledgement plus existing journal flush before requesting activation. Installation must have finished caching before this can occur. Initial worker claim does not trigger a reload.
 - A controller change only marks a pending reload. Editing can continue and postpones navigation. Save again, persist the selected view/date/panel and optional memo/search context using the existing preference transaction, and flush again. Any interaction during either await invalidates the attempt.
 - Only after the final synchronous safety check, shield old-page input and reload. No awaited gap exists between that check and the shield. A 7-second fallback releases the shield if navigation fails. The worker bounds network-first navigation at 2.5 seconds before using its cached shell. Retain two previous static caches for old clients.
