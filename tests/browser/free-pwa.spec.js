@@ -216,7 +216,10 @@ test('Free keeps corrupted local records and can recover the previous completed 
   const recovery=page.waitForEvent('download');await page.locator('#freeEmergencyBackup').click();
   const stream=await(await recovery).createReadStream();let bytes='';for await(const chunk of stream)bytes+=chunk;
   expect(JSON.parse(bytes).state).toEqual({broken:true});
-  page.on('dialog',d=>d.accept());await page.locator('#freeRestorePrevious').click();
+  page.on('dialog',d=>d.accept());
+  // Recovery first awaits its IndexedDB transaction, then navigates. Start
+  // the bounded-opening assertion against the new document, not the old error.
+  await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}),page.locator('#freeRestorePrevious').click()]);
   await expect(page.locator('#bootScreen')).toHaveCount(0);await saved(page);
   await expect(page.locator('#taskBoard .task-text-input').first()).toHaveValue('손상 전 안전한 기록');
   expect(await page.evaluate(async()=>(await FreeDeviceStore.read(['quarantine'])).quarantine.state)).toEqual({broken:true});
