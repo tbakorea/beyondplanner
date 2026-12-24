@@ -13,7 +13,7 @@ async function paid(context,page,info){
   await context.addInitScript(({session,mode})=>{localStorage.setItem('beyondWorkAuthSession.v1',JSON.stringify(session));if(mode)localStorage.setItem('beyondWorkMode',mode);},{session,mode:info.project.metadata.plannerMode});
   await page.goto('/dashboard/index.html?token=SECRET_QUERY#access_token=SECRET_FRAGMENT');await expect(page.locator('#bootScreen')).toHaveCount(0);
 }
-async function openMenu(page){await page.locator('.manage-menu-button').click();await page.locator('[data-planner-install]').click();}
+async function openMenu(page){await page.locator('.manage-menu-button').click();const entry=page.locator('[data-planner-install]');expect((await entry.boundingBox()).height).toBeGreaterThanOrEqual(44);await entry.click();}
 const card=page=>page.locator('.planner-install-card');
 test.beforeEach(async({request})=>{await request.post('/qa/reset');});
 
@@ -38,6 +38,7 @@ test('public login keeps authentication required and provides accurate iPhone in
   await mocks(context,{ua:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile Safari/604.1'});
   const stateCalls=[];page.on('request',r=>{if(new URL(r.url()).pathname==='/api/state')stateCalls.push(r.url());});
   await page.goto('/dashboard/index.html');await expect(page).toHaveURL(/\/login\//);await expect(page.locator('#loginForm')).toBeVisible();
+  expect((await page.locator('[data-planner-install]').boundingBox()).height).toBeGreaterThanOrEqual(44);
   await page.locator('[data-planner-install]').click();await page.locator('[data-install-action]').click();
   await expect(page.locator('[data-install-steps]')).toContainText('Safari');await expect(page.locator('[data-install-steps]')).toContainText('홈 화면에 추가');
   await expect(page.locator('[data-install-status]')).not.toContainText('완료');

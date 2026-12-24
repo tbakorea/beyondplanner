@@ -1,11 +1,11 @@
 {
-  "version": "f65c0d3cda9423cd2301",
+  "version": "e58fb22211bbb431b3e9",
   "paidAssetsUnchanged": true,
   "files": {
     "styles.css": "1d2a39b22275fc9d70e9af08713c623f30652041d55b0d1b7c57486fc88b43da",
     "styles/clean-surfaces.css": "32cdd60623a1f78d0176fe6b626bc831eb6c14435b8504f478252891aeea36c0",
     "styles/more-menu.css": "711d93a8eec752303b64e38e92ee3508357d081684a439f3b957851e3450797c",
-    "styles/install-share.css": "e91d72d9ed712f20562d9d39230d5636ffd1a5fe6d2b214ee69be419f3af4348",
+    "styles/install-share.css": "8100a454949c2f36d91fbc64d74eb109709ae1c54d1826bbf9c939fb58466c32",
     "features/install-share.js": "c5a8708500a85db4799c95a9df06f9155f102473dbed877176abff3118d87235",
     "features/workbook.js": "920729d4f9d150d3ab0861a1c83d1cc4fee1a38d45dfb4ac7d9aecc6a5600408",
     "assets/boot/beyond-planner-intro-v8.jpg": "6626df6876dfa63bb605356c8c54f12d8f4707bfe2c514c68eff8830163bfba5",
@@ -18,8 +18,8 @@
     "icon-180.png": "e51ff8e66ab72f9ca28647f505bb349717f0e4e49feb0f60b84b64c6d01d6b77",
     "icon-192.png": "784bb15f7ac18b0b7f78a8ed819d0e4c2a312443e1dcb64ebfef72fcb076446f",
     "icon-512.png": "1fbd7d714abbf4bf3f09527a8aadf3d99b22556b0e73baeff0ffd18c2df731a9",
-    "index.html": "d32b708ccc38505614f32f8f16ae16878767524015c78190aa41ae37f0e4e5c0",
+    "index.html": "2096ee2bbdada4563b85644543558d72777a07831cb3ca77a813b2531f64c6e0",
     "manifest.webmanifest": "59a3dde80d6912460b667c056708f1b3afee503e6c4758051006a6d8ec19502e",
-    "sw.js": "95fdf0704b889ff6d947bbbe2e209815d109f15e2a72b667957dc295c7c13664"
+    "sw.js": "d348053b54bbb2577b4720ceb7218833b519483f1ff2a989314c3f56f8f2f4aa"
   }
 }
