@@ -1,23 +1,25 @@
 {
-  "version": "cba71e36e58bba2ee7d4",
+  "version": "f65c0d3cda9423cd2301",
   "paidAssetsUnchanged": true,
   "files": {
     "styles.css": "1d2a39b22275fc9d70e9af08713c623f30652041d55b0d1b7c57486fc88b43da",
     "styles/clean-surfaces.css": "32cdd60623a1f78d0176fe6b626bc831eb6c14435b8504f478252891aeea36c0",
     "styles/more-menu.css": "711d93a8eec752303b64e38e92ee3508357d081684a439f3b957851e3450797c",
+    "styles/install-share.css": "e91d72d9ed712f20562d9d39230d5636ffd1a5fe6d2b214ee69be419f3af4348",
+    "features/install-share.js": "c5a8708500a85db4799c95a9df06f9155f102473dbed877176abff3118d87235",
     "features/workbook.js": "920729d4f9d150d3ab0861a1c83d1cc4fee1a38d45dfb4ac7d9aecc6a5600408",
     "assets/boot/beyond-planner-intro-v8.jpg": "6626df6876dfa63bb605356c8c54f12d8f4707bfe2c514c68eff8830163bfba5",
     "assets/boot/beyond-planner-intro-v8.mp4": "a099c998c0b929af4dee5e9a890c80b542896a10bcee2c071d27ac18db7c2963",
     "app.js": "8b61cc99397e30b9ea5b8f65c33cf5084c311243234686f579d9e4901fd2c397",
     "device-store.js": "12af4b7a831789a91b6efb8f86dd4d50d0527bdcecfa30287d7ed7fea5ab07bb",
-    "bootstrap.js": "6edb104ad76559225da5a11f394a0f1abcc7a498d21925abf3de610eb9158db6",
+    "bootstrap.js": "f938769c5bcc8811ff67acaf1c7a1c3a7d2c010c9dbaa668a2b0cd568f0f2ff6",
     "free.css": "068ccc220deec4ffee5d1333230c2df801a7e2fce14a28210b657409dfc2c844",
     "icon.svg": "dc848c169513e2348feb29b374b37bc3875a8e4f12ec30b61e30532c7fa9bf89",
     "icon-180.png": "e51ff8e66ab72f9ca28647f505bb349717f0e4e49feb0f60b84b64c6d01d6b77",
     "icon-192.png": "784bb15f7ac18b0b7f78a8ed819d0e4c2a312443e1dcb64ebfef72fcb076446f",
     "icon-512.png": "1fbd7d714abbf4bf3f09527a8aadf3d99b22556b0e73baeff0ffd18c2df731a9",
-    "index.html": "2acbd601a99aa6af9b08cc539ea9174a38e94fb075ec4b3935a7b578514c0155",
+    "index.html": "d32b708ccc38505614f32f8f16ae16878767524015c78190aa41ae37f0e4e5c0",
     "manifest.webmanifest": "59a3dde80d6912460b667c056708f1b3afee503e6c4758051006a6d8ec19502e",
-    "sw.js": "7ef4b44c4ffed1695e2a17d9d50aba79e2ea9ca4d860f9f17bbec5bb9a40ca1b"
+    "sw.js": "95fdf0704b889ff6d947bbbe2e209815d109f15e2a72b667957dc295c7c13664"
   }
 }

@@ -141,7 +141,6 @@ window.FreeAutoUpdate.resumeKey = 'beyondFree.updateResume.v1';
 (() => {
   const build = document.documentElement.dataset.freeBuild;
   const store = window.FreeDeviceStore;
-  let installPrompt = null;
   const text = (id, value) => { const node = document.getElementById(id); if (node) node.textContent = value; };
   const download = (value, prefix = 'beyond-free-backup') => {
     const url = URL.createObjectURL(new Blob([JSON.stringify(value, null, 2)], {type: 'application/json'}));
@@ -168,15 +167,7 @@ window.FreeAutoUpdate.resumeKey = 'beyondFree.updateResume.v1';
     };
   }
   window.freeBootFailure = fail;
-  window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); installPrompt = event; });
-  window.freeInstall = async () => {
-    if (installPrompt) {
-      const prompt = installPrompt; installPrompt = null;
-      await prompt.prompt();
-    } else {
-      document.getElementById('freeInstallDialog').showModal();
-    }
-  };
+  window.freeInstall = () => window.PlannerInstallGuide ? window.PlannerInstallGuide.open() : document.getElementById('freeInstallDialog').showModal();
   window.freeProtectStorage = async () => {
     try {
       const granted = await navigator.storage?.persist?.();

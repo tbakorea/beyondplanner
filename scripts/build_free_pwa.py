@@ -4,7 +4,7 @@ import argparse, hashlib, json, pathlib, re, shutil
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'free-src'
 OUTPUT = ROOT / 'free'
-COPY = ['styles.css', 'styles/clean-surfaces.css', 'styles/more-menu.css',
+COPY = ['styles.css', 'styles/clean-surfaces.css', 'styles/more-menu.css', 'styles/install-share.css', 'features/install-share.js',
         'features/workbook.js', 'assets/boot/beyond-planner-intro-v8.jpg',
         'assets/boot/beyond-planner-intro-v8.mp4']
 
@@ -51,6 +51,9 @@ def build():
         files[f'icon-{size}.png'] = (SOURCE/f'icon-{size}.png').read_bytes()
     html = once(html, '<html lang="ko">', f'<html lang="ko" data-free-build="{version}">')
     html = once(html, '<title>Beyond Work</title>', '<title>Beyond Free · 기기 저장 플래너</title>')
+    html = re.sub(r'    <link rel="(?:manifest|apple-touch-icon)"[^\n]+\n', '', html)
+    html = once(html, '    <meta name="apple-mobile-web-app-capable" content="yes" />\n', '')
+    html = once(html, '                <button type="button" data-planner-install>링크 공유 · 홈 화면 추가</button>\n', '')
     html = re.sub(r'    <link rel="preload"[^\n]+\n', '', html)
     html = re.sub(r'    <link[^\n]+styles/assistant.css[^\n]+\n', '', html)
     html = re.sub(r'    <script>\s*function showStartupRetry[\s\S]+?</script>\n', '', html)

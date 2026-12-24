@@ -1,8 +1,8 @@
 /* Only /free/ clients are controlled. Never caches API or planner records. */
-const VERSION = 'cba71e36e58bba2ee7d4';
+const VERSION = 'f65c0d3cda9423cd2301';
 const PREFIX = 'beyond-free-assets-';
 const CACHE = PREFIX + VERSION;
-const ASSETS = ["./styles.css?rev=cba71e36e58bba2ee7d4", "./styles/clean-surfaces.css?rev=cba71e36e58bba2ee7d4", "./styles/more-menu.css?rev=cba71e36e58bba2ee7d4", "./features/workbook.js?rev=cba71e36e58bba2ee7d4", "./assets/boot/beyond-planner-intro-v8.jpg?rev=cba71e36e58bba2ee7d4", "./assets/boot/beyond-planner-intro-v8.mp4?rev=cba71e36e58bba2ee7d4", "./app.js?rev=cba71e36e58bba2ee7d4", "./device-store.js?rev=cba71e36e58bba2ee7d4", "./bootstrap.js?rev=cba71e36e58bba2ee7d4", "./free.css?rev=cba71e36e58bba2ee7d4", "./icon.svg?rev=cba71e36e58bba2ee7d4", "./icon-180.png?rev=cba71e36e58bba2ee7d4", "./icon-192.png?rev=cba71e36e58bba2ee7d4", "./icon-512.png?rev=cba71e36e58bba2ee7d4", "./index.html?rev=cba71e36e58bba2ee7d4", "./manifest.webmanifest?rev=cba71e36e58bba2ee7d4"];
+const ASSETS = ["./styles.css?rev=f65c0d3cda9423cd2301", "./styles/clean-surfaces.css?rev=f65c0d3cda9423cd2301", "./styles/more-menu.css?rev=f65c0d3cda9423cd2301", "./styles/install-share.css?rev=f65c0d3cda9423cd2301", "./features/install-share.js?rev=f65c0d3cda9423cd2301", "./features/workbook.js?rev=f65c0d3cda9423cd2301", "./assets/boot/beyond-planner-intro-v8.jpg?rev=f65c0d3cda9423cd2301", "./assets/boot/beyond-planner-intro-v8.mp4?rev=f65c0d3cda9423cd2301", "./app.js?rev=f65c0d3cda9423cd2301", "./device-store.js?rev=f65c0d3cda9423cd2301", "./bootstrap.js?rev=f65c0d3cda9423cd2301", "./free.css?rev=f65c0d3cda9423cd2301", "./icon.svg?rev=f65c0d3cda9423cd2301", "./icon-180.png?rev=f65c0d3cda9423cd2301", "./icon-192.png?rev=f65c0d3cda9423cd2301", "./icon-512.png?rev=f65c0d3cda9423cd2301", "./index.html?rev=f65c0d3cda9423cd2301", "./manifest.webmanifest?rev=f65c0d3cda9423cd2301"];
 const root = new URL('./', self.location.href);
 const absolute = ASSETS.map(path => new URL(path, root).href);
 const index = new URL(`./index.html?rev=${VERSION}`, root).href;

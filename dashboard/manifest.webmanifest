@@ -1,0 +1,16 @@
+{
+  "id": "/dashboard/",
+  "name": "Beyond Work",
+  "short_name": "Beyond Work",
+  "lang": "ko",
+  "start_url": "/dashboard/index.html",
+  "scope": "/dashboard/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "description": "중요한 일과 시간을 하나의 흐름으로 연결하는 플래너. 기존 계정으로 로그인해 이용합니다.",
+  "icons": [
+    {"src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

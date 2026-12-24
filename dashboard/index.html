@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#ffffff" />
     <title>Beyond Work</title>
+    <link rel="manifest" href="./manifest.webmanifest?v=20261224a" />
+    <link rel="apple-touch-icon" href="./icon-180.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="stylesheet" href="./styles/install-share.css?v=20261224a" />
     <link rel="preload" href="./app.js?v=20261223b" as="script" />
     <link rel="stylesheet" href="./styles.css?v=20261220b" />
     <link rel="stylesheet" href="./styles/clean-surfaces.css?v=20261223b" media="screen" />
@@ -94,6 +98,7 @@
                   <button type="button" data-menu-action="repeat"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h12a4 4 0 0 1 4 4M4 8l3-3M4 8l3 3M20 16H8a4 4 0 0 1-4-4m16 4-3-3m3 3-3 3"/></svg><span>반복업무</span></button>
                   <button type="button" data-menu-action="projects"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 8V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8Z"/></svg><span>프로젝트</span></button>
                 </div>
+                <button type="button" data-planner-install>링크 공유 · 홈 화면 추가</button>
                 <details class="menu-utilities" id="topMenuTools" data-menu-tools>
                   <summary>자료 · 백업</summary>
                   <div class="menu-utility-body">
@@ -1163,5 +1168,6 @@
     </dialog>
     <script src="./app.js?v=20261223b" onerror="showStartupRetry(this)"></script>
     <script src="./features/assistant.js?v=20261223b" defer></script>
+    <script src="./features/install-share.js?v=20261224a" defer></script>
   </body>
 </html>
