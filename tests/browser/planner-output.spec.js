@@ -38,6 +38,8 @@ test.beforeEach(async({request})=>{await request.post('/qa/reset');});
 test('context output is lazy, personal, read-only and excludes private defaults',async({context,page,request},info)=>{
   const calls=[];page.on('request',r=>{if(r.url().includes('planner-output'))calls.push(r.url());});
   await paid(context,page,request,info);expect(calls).toEqual([]);
+  const entry=await page.locator('[data-output-context=day]').boundingBox(),bar=await page.locator('#dailyPulseZone').boundingBox();
+  expect(entry.height).toBeGreaterThanOrEqual(44);expect(entry.y).toBeGreaterThanOrEqual(bar.y);expect(entry.y+entry.height).toBeLessThanOrEqual(bar.y+bar.height+1);
   const original=(await(await request.get('/qa/snapshot')).json()).state;
   await open(page);await preview(page);
   const svg=page.locator('[data-output-preview]');await expect(svg).toContainText('가상 현장 점검');await expect(svg).not.toContainText('PRIVATE_');await expect(svg).not.toContainText('개인 이자');await expect(svg).not.toContainText('성경 읽기');await expect(svg).not.toContainText('010-1234');
