@@ -33,7 +33,7 @@ async function paid(context,page,request,info,options={}){
 async function open(page){await page.locator('[data-output-context=day]').click();await expect(page.locator('#plannerOutputDialog')).toBeVisible();}
 async function preview(page){await page.locator('[data-output-build]').click();await expect(page.locator('[data-output-preview] > svg')).toBeVisible();}
 async function actions(page){await page.locator('[data-output-confirm]').check();await page.locator('[data-output-next]').click();}
-test.beforeEach(async({request})=>{await request.post('/qa/reset');});
+test.beforeEach(async({request})=>{await request.post('/qa/reset');await request.post('/qa/free-offline',{data:{offline:false}});});
 
 test('context output is lazy, personal, read-only and excludes private defaults',async({context,page,request},info)=>{
   const calls=[];page.on('request',r=>{if(r.url().includes('planner-output'))calls.push(r.url());});
@@ -88,13 +88,20 @@ test('closing and account changes discard pending output and private previews',a
   await expect(page.locator('#plannerOutputDialog')).toBeHidden();await expect(page.locator('[data-output-preview] > svg')).toHaveCount(0);await expect(page.locator('[name=extra]')).toHaveValue('');
 });
 
-test('Free uses cached output assets offline for blank forms and keeps local records without APIs',async({context,page},info)=>{
+test('Free uses cached output assets offline for blank forms and keeps local records without APIs',async({context,page,request,browserName},info)=>{
   await context.addInitScript(()=>{window.print=()=>{window.__outputPrintHTML=document.documentElement.outerHTML;};});
   if(info.project.metadata.plannerMode)await context.addInitScript(mode=>localStorage.setItem('beyondFree.preferences.v1',JSON.stringify({beyondWorkMode:mode})),info.project.metadata.plannerMode);
   const api=[];page.on('request',r=>{if(new URL(r.url()).pathname.startsWith('/api/'))api.push(r.url());});
   await page.goto('/free/');await expect(page.locator('#bootScreen')).toHaveCount(0);await expect(page.locator('html')).toHaveAttribute('data-offline-ready','true');
   const input=page.locator('#taskBoard .task-text-input').first();await input.fill('FREE_RECORD_MUST_STAY');await input.press('Enter');await expect(page.locator('#headerSaveClock')).toHaveAttribute('data-save-state','saved');
-  await context.setOffline(true);await open(page);await page.locator('[data-output-preset=blank]').click();await preview(page);await expect(page.locator('[data-output-preview]')).not.toContainText('FREE_RECORD_MUST_STAY');
+  await expect.poll(()=>page.evaluate(()=>Boolean(navigator.serviceWorker.controller))).toBe(true);
+  expect(await page.evaluate(async()=>{const a=JSON.parse(document.getElementById('plannerFeatureAssets').textContent);return Boolean(await caches.match(new URL(a.output.script,document.baseURI).href));})).toBe(true);
+  // Linux WebKit's automation offline toggle aborts SW-served scripts too.
+  // Match the existing Free offline test: fail every origin response, keeping
+  // real CacheStorage/SW handling active. Chromium exercises true offline mode.
+  if(browserName==='webkit')await request.post('/qa/free-offline',{data:{offline:true}});else await context.setOffline(true);
+  try{
+  await open(page);await page.locator('[data-output-preset=blank]').click();await preview(page);await expect(page.locator('[data-output-preview]')).not.toContainText('FREE_RECORD_MUST_STAY');
   await page.locator('[data-output-back]').click();await page.locator('[name=template]').selectOption('week');await preview(page);await expect(page.locator('[data-output-preview]')).toContainText('월요일');
   await page.screenshot({path:info.outputPath('output-free-week-blank.png')});
   await actions(page);const downloaded=page.waitForEvent('download');await page.locator('[data-output-png]').click();await(await downloaded).saveAs(info.outputPath('free-week-blank.png'));
@@ -103,6 +110,7 @@ test('Free uses cached output assets offline for blank forms and keeps local rec
   await open(page);await page.locator('[data-output-preset=day]').click();await preview(page);
   await expect(page.locator('[data-output-preview]')).toContainText('FREE_RECORD_MUST_STAY');
   await page.locator('[data-output-close]').click();await expect(input).toHaveValue('FREE_RECORD_MUST_STAY');expect(api).toEqual([]);
+  }finally{if(browserName==='webkit')await request.post('/qa/free-offline',{data:{offline:false}});else await context.setOffline(false);}
 });
 
 test('revocation during image conversion and unsupported file sharing do not release a file',async({context,page,request},info)=>{
