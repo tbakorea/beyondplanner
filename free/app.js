@@ -4296,10 +4296,13 @@ function setupSelectors() {
     showView("day");
     renderAll();
   };
-  el("printButton").onclick = () => window.print();
+  el("printButton").onclick = () => openPlannerOutput();
   el("exportButton").onclick = exportPlannerWorkbook;
   el("importButton").onclick = () => el("importFile").click();
-  el("topPrintButton").onclick = () => window.print();
+  el("topPrintButton").onclick = () => openPlannerOutput();
+  document.querySelectorAll("[data-output-context]").forEach(button => {
+    button.onclick = () => openPlannerOutput(button.dataset.outputContext);
+  });
   el("saveNowButton").onclick = () => flushPlannerSave("지금 저장 중");
   el("topExportButton").onclick = exportPlannerWorkbook;
   el("topImportButton").onclick = () => el("importFile").click();
@@ -17866,6 +17869,16 @@ const plannerFeatureLoads = new Map();
 
 function registerPlannerFeature(name, implementation) {
   plannerFeatureRegistry.set(name, implementation);
+}
+
+async function openPlannerOutput(context = getActiveViewName()) {
+  try {
+    if (isLocked || isPrivacyBlind) throw new Error("잠금을 해제한 뒤 출력해주세요.");
+    const feature = await loadPlannerFeature("output");
+    await feature.open(context);
+  } catch (error) {
+    window.alert(error?.message || "출력 화면을 열지 못했습니다. 원본은 변경하지 않았습니다.");
+  }
 }
 
 function loadPlannerFeature(name) {

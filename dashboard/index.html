@@ -9,9 +9,9 @@
     <link rel="apple-touch-icon" href="./icon-180.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <link rel="stylesheet" href="./styles/install-share.css?v=20261224a" />
-    <link rel="preload" href="./app.js?v=20261223b" as="script" />
+    <link rel="preload" href="./app.js?v=20261225a" as="script" />
     <link rel="stylesheet" href="./styles.css?v=20261220b" />
-    <link rel="stylesheet" href="./styles/clean-surfaces.css?v=20261223b" media="screen" />
+    <link rel="stylesheet" href="./styles/clean-surfaces.css?v=20261225a" media="screen" />
     <link rel="stylesheet" href="./styles/assistant.css?v=20261219d" media="screen" />
     <link rel="stylesheet" href="./styles/more-menu.css?v=20261222e" media="screen" />
   </head>
@@ -108,7 +108,7 @@
                       <button id="topExportButton" type="button">Excel 백업</button>
                       <button id="topImportButton" type="button">백업 가져오기</button>
                       <button id="topTaskRecoveryButton" type="button" data-menu-action="history">변경 이력 · 되찾기</button>
-                      <button id="topPrintButton" type="button">인쇄</button>
+                      <button id="topPrintButton" type="button">플래너 출력</button>
                     </div>
                   </div>
                 </details>
@@ -155,7 +155,7 @@
             <input id="plannerSearch" type="search" placeholder="검색 또는 질문" />
           </label>
           <div class="tool-actions">
-            <button id="printButton" type="button">인쇄</button>
+            <button id="printButton" type="button">플래너 출력</button>
             <button id="exportButton" type="button">내보내기</button>
             <button id="importButton" type="button">가져오기</button>
             <input id="importFile" type="file" accept=".xls,.html,.json,.beyondwork,application/vnd.ms-excel,application/json" hidden />
@@ -533,6 +533,7 @@
                 <h2 id="yearPageTitle">Year Plan</h2>
               </div>
               <div class="page-title-actions">
+                <button class="planner-output-entry" type="button" data-output-context="year">출력</button>
                 <button class="mini-action section-ai-button" type="button" data-section-ai="year">AI</button>
               </div>
             </div>
@@ -576,6 +577,7 @@
               </div>
             </div>
             <div class="page-title-actions">
+              <button class="planner-output-entry" type="button" data-output-context="month">출력</button>
               <button class="mini-action section-ai-button" type="button" data-section-ai="month">AI</button>
             </div>
           </div>
@@ -611,6 +613,7 @@
               </button>
               <button id="weekNext" type="button" aria-label="다음 주">›</button>
               <button class="mini-action section-ai-button" type="button" data-section-ai="week">AI</button>
+              <button class="planner-output-entry" type="button" data-output-context="week">출력</button>
               <section class="daily-calendar-popover week-calendar-popover" id="weekCalendarPopover" role="dialog" aria-label="Choose Week Plan" hidden>
                 <div class="daily-calendar-toolbar">
                   <button class="daily-calendar-nav daily-calendar-year-nav" id="weekCalendarPrevYear" type="button" aria-label="이전 연도">«</button>
@@ -673,9 +676,9 @@
               <span class="daily-pulse-nav-arrow" aria-hidden="true">‹</span>
               <span class="daily-pulse-nav-label">Weekly</span>
             </button>
-            <button class="daily-pulse-center" id="dailyPulseToggle" type="button" aria-expanded="false" aria-controls="dailyPulseDetails">
+            <div class="daily-pulse-tools"><button class="daily-pulse-center" id="dailyPulseToggle" type="button" aria-expanded="false" aria-controls="dailyPulseDetails">
               <span class="daily-pulse" id="dailyPulse"></span>
-            </button>
+            </button><button class="planner-output-entry" type="button" data-output-context="day" aria-label="일간 플래너 출력">출력</button></div>
             <button class="daily-pulse-nav daily-pulse-nav-right" type="button" data-day-panel-jump="memo" aria-label="메모 페이지 보기">
               <span class="daily-pulse-nav-label">Memo</span>
               <span class="daily-pulse-nav-arrow" aria-hidden="true">›</span>
@@ -1094,7 +1097,7 @@
       </div>
     </section>
 
-    <script type="application/json" id="plannerFeatureAssets">{"workbook":{"script":"./features/workbook.js?v=20261213a"}}</script>
+    <script type="application/json" id="plannerFeatureAssets">{"workbook":{"script":"./features/workbook.js?v=20261213a"},"output":{"script":"./features/planner-output.js?v=20261225a","style":"./styles/planner-output.css?v=20261225a"},"outputModel":{"script":"./features/planner-output-model.js?v=20261225a"},"outputPages":{"script":"./features/planner-output-pages.js?v=20261225a"}}</script>
     <script>
       function showStartupRetry(failedScript) {
         const boot = document.getElementById("bootScreen");
@@ -1166,7 +1169,7 @@
         <button id="memoShareSend" type="button">카톡·문자 공유</button>
       </div>
     </dialog>
-    <script src="./app.js?v=20261223b" onerror="showStartupRetry(this)"></script>
+    <script src="./app.js?v=20261225a" onerror="showStartupRetry(this)"></script>
     <script src="./features/assistant.js?v=20261223b" defer></script>
     <script src="./features/install-share.js?v=20261224a" defer></script>
   </body>

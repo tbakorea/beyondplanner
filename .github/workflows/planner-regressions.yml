@@ -16,10 +16,12 @@ jobs:
       - run: node --check dashboard/app.js
       - run: node --check dashboard/features/workbook.js
       - run: node --check dashboard/features/install-share.js
+      - run: node --check dashboard/features/planner-output.js && node --check dashboard/features/planner-output-model.js && node --check dashboard/features/planner-output-pages.js
       - run: python scripts/build_free_pwa.py --check
       - run: node --check free/app.js && node --check free/device-store.js && node --check free/bootstrap.js && node --check free/sw.js
       - run: node tests/source_loader_regression.js
       - run: node tests/identity_coaching_regression.js
+      - run: node tests/planner_output_regression.js
       - run: node tests/weather_display_regression.js
       - run: node tests/weekly_carryover_regression.js
       - run: node tests/task_recovery_regression.js

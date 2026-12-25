@@ -1,0 +1,39 @@
+#plannerOutputDialog { box-sizing:border-box; width:min(1120px,calc(100vw - 20px)); max-width:calc(100vw - 20px); max-height:calc(100dvh - 20px); padding:0 22px 22px; overflow:auto; overscroll-behavior:contain; border:1px solid #d9e3dc; border-radius:20px; background:#fff; color:#254335; font:14px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif; }
+#plannerOutputDialog::backdrop { background:#132c255c; }
+#plannerOutputDialog [hidden] { display:none !important; }
+#plannerOutputDialog .output-heading { position:sticky; top:0; z-index:3; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 0 12px; background:#fff; border-bottom:1px solid #e4eae6; }
+#plannerOutputDialog h2 { margin:0; font-size:23px; line-height:1.4; letter-spacing:-.04em; }
+#plannerOutputDialog small { font-size:10px; letter-spacing:.12em; color:#62766a; }
+#plannerOutputDialog button,#plannerOutputDialog input,#plannerOutputDialog select { box-sizing:border-box; min-height:44px; max-width:100%; border:1px solid #d9e3dc; border-radius:10px; padding:8px 12px; background:#fafbf9; color:#254335; font:inherit; }
+#plannerOutputDialog button { cursor:pointer; white-space:normal; }
+#plannerOutputDialog button:disabled { opacity:.45; cursor:default; }
+#plannerOutputDialog [data-output-close] { flex:none; width:44px; height:44px; border:0; font-size:26px; background:transparent; }
+#plannerOutputDialog .output-steps { font-weight:650; }
+#plannerOutputDialog [data-output-status] { min-height:24px; font-size:13px; color:#3e644d; overflow-wrap:anywhere; }
+#plannerOutputDialog .output-presets { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:12px 0 20px; }
+#plannerOutputDialog .output-presets button { padding:16px; text-align:left; background:#f6f8f5; }
+#plannerOutputDialog .output-presets strong,#plannerOutputDialog .output-presets span { display:block; }
+#plannerOutputDialog .output-presets span { margin-top:4px; color:#63776a; font-size:12px; }
+#plannerOutputDialog .output-presets [aria-pressed=true] { border-color:#315d46; background:#eaf2ec; }
+#plannerOutputDialog .output-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+#plannerOutputDialog label { display:flex; flex-direction:column; min-width:0; gap:5px; font-size:13px; }
+#plannerOutputDialog label input,#plannerOutputDialog label select { width:100%; min-width:0; }
+#plannerOutputDialog .output-check,#plannerOutputDialog .output-checks label { display:flex; flex-direction:row; align-items:center; gap:9px; min-height:44px; }
+#plannerOutputDialog input[type=checkbox] { flex:none; width:20px; height:20px; min-height:20px; margin:0; accent-color:#315d46; }
+#plannerOutputDialog fieldset { margin:18px 0; padding:14px; border:1px solid #dde5df; border-radius:12px; }
+#plannerOutputDialog legend { font-size:13px; }
+#plannerOutputDialog .output-checks { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px 12px; }
+#plannerOutputDialog details { border-top:1px solid #e3eae5; padding:10px 0; }
+#plannerOutputDialog summary { min-height:44px; padding:10px 0; cursor:pointer; }
+#plannerOutputDialog .output-help,#plannerOutputDialog .output-sensitive p,#plannerOutputDialog .output-source-note p { color:#5a7161; font-size:12px; }
+#plannerOutputDialog .output-primary { background:#254e3b; color:#fff; border-color:#254e3b; }
+#plannerOutputDialog .output-actions { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
+#plannerOutputDialog .output-pager { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px; margin:18px 0 10px; }
+#plannerOutputDialog .output-pager label { flex-direction:row; align-items:center; min-height:44px; }
+#plannerOutputDialog .output-paper-scroll { max-height:70dvh; overflow:auto; background:#edf1ed; padding:12px; border-radius:12px; overscroll-behavior:contain; }
+#plannerOutputDialog [data-output-preview] { width:100%; max-width:100%; margin:auto; }
+#plannerOutputDialog [data-output-preview] > svg { display:block; width:100%; height:auto; background:white; box-shadow:0 3px 16px #193c2920; }
+#plannerOutputDialog [data-output-preview].actual-size { width:max-content; max-width:none; }
+#plannerOutputDialog [data-output-preview].actual-size > svg { width:auto; max-width:none; }
+#plannerOutputDialog :focus-visible { outline:2px solid #315d46; outline-offset:3px; }
+@media(max-width:640px){#plannerOutputDialog { padding:0 14px 16px; }#plannerOutputDialog .output-presets,#plannerOutputDialog .output-options,#plannerOutputDialog .output-checks { grid-template-columns:repeat(2,minmax(0,1fr)); }#plannerOutputDialog .output-actions > * { flex:1 1 140px; }#plannerOutputDialog .output-paper-scroll { padding:5px; } }
