@@ -6731,6 +6731,7 @@ function applyMobileDayFocusMode() {
   panel.classList.toggle("is-focus-schedule", activeMode === "schedule");
   swipe?.classList.toggle("is-mobile-focus-active", activeMode !== "split");
   if (activeMode !== "split") scrollDayPanel("main", "auto");
+  scheduleMergedAppointmentLayout();
 }
 
 function isSwipeInteractiveTarget(target) {
@@ -13837,17 +13838,28 @@ function formatCarryoverDate(value) {
 }
 
 function resizeMergedAppointmentField(field) {
-  if (!field || field.tagName !== "TEXTAREA") return;
-  if (field.closest(".appointment-row.is-merged")) {
-    field.style.height = "";
-    return;
-  }
-  field.style.height = "auto";
-  const maxHeight = Number.parseFloat(getComputedStyle(field).maxHeight);
-  const nextHeight = Number.isFinite(maxHeight) && maxHeight > 0
-    ? Math.min(field.scrollHeight, maxHeight)
-    : field.scrollHeight;
-  field.style.height = `${Math.max(32, nextHeight)}px`;
+  if (!field?.isConnected || field.tagName !== "TEXTAREA") return;
+  const row = field.closest(".appointment-row.is-merged");
+  if (!row || !row.clientHeight) return;
+  const style = getComputedStyle(field);
+  const lineHeight = Number.parseFloat(style.lineHeight);
+  const padding = Number.parseFloat(style.paddingTop) + Number.parseFloat(style.paddingBottom);
+  // Fit complete lines within the existing time span; long titles remain scrollable.
+  const lines = Math.max(1, Math.floor((row.clientHeight - padding - 4) / lineHeight));
+  field.style.setProperty("height", "0px", "important");
+  // WebKit's collapsed textarea scrollHeight can omit part of the last line.
+  const contentLines = Math.max(1, Math.ceil((field.scrollHeight - padding) / lineHeight));
+  const height = Math.min(contentLines, lines) * lineHeight + padding;
+  field.style.setProperty("height", `${Math.ceil(height)}px`, "important");
+}
+
+let mergedAppointmentLayoutFrame = 0;
+function scheduleMergedAppointmentLayout() {
+  if (!el("appointmentList")?.querySelector(".is-merged textarea")) return;
+  cancelAnimationFrame(mergedAppointmentLayoutFrame);
+  mergedAppointmentLayoutFrame = requestAnimationFrame(() => {
+    el("appointmentList")?.querySelectorAll(".is-merged textarea").forEach(resizeMergedAppointmentField);
+  });
 }
 
 function renderAppointments(day, dayKey = iso(selectedDate)) {
@@ -13907,7 +13919,10 @@ function renderAppointments(day, dayKey = iso(selectedDate)) {
     const nextIndex = slotIndex + span;
     const canMerge = nextIndex < slots.length;
     const rangeLabel = span > 1 ? `${slot} ~ ${endSlot}` : slot;
-    const fieldMarkup = `<input type="text" value="${escapeAttr(value)}" placeholder="일정" aria-label="${escapeAttr(`${rangeLabel} 일정`)}" title="${escapeAttr(value || `${rangeLabel} 일정`)}" />`;
+    const fieldLabel = `placeholder="일정" aria-label="${escapeAttr(`${rangeLabel} 일정`)}" title="${escapeAttr(value || `${rangeLabel} 일정`)}"`;
+    const fieldMarkup = span > 1
+      ? `<textarea rows="1" wrap="soft" ${fieldLabel}>${escapeHtml(value)}</textarea>`
+      : `<input type="text" value="${escapeAttr(value)}" ${fieldLabel} />`;
     row.innerHTML = `
       <span class="appointment-time ${span > 1 ? "range" : ""}" aria-label="${escapeAttr(rangeLabel)}">${span > 1 ? `<b>${slot}</b><b>${endSlot}</b>` : slot}</span>
       ${fieldMarkup}
@@ -13916,7 +13931,13 @@ function renderAppointments(day, dayKey = iso(selectedDate)) {
       ${canMerge ? `<button class="appointment-merge-button" type="button" title="아래 시간칸과 합치기">+</button>` : ""}
     `;
     const input = row.querySelector("input, textarea");
-    resizeMergedAppointmentField(input);
+    if (span > 1) {
+      input.onkeydown = (event) => {
+        if (event.key !== "Enter" || event.isComposing || event.keyCode === 229) return;
+        event.preventDefault();
+        input.blur();
+      };
+    }
     let valueBeforeEdit = value;
     input.readOnly = isDailyEditLocked(dayKey);
     input.onfocus = () => {
@@ -13956,6 +13977,7 @@ function renderAppointments(day, dayKey = iso(selectedDate)) {
           targetDay.appointments[slot] = valueBeforeEdit;
           saveState({ fastSave: true });
           row.classList.add("is-filled");
+          resizeMergedAppointmentField(input);
           renderSidebar();
           return;
         }
@@ -13985,6 +14007,7 @@ function renderAppointments(day, dayKey = iso(selectedDate)) {
     bindAppointmentAction(row.querySelector(".appointment-merge-button"), () => mergeAppointmentSlot(ensureDay(dayKey), slot, dayKey));
     node.appendChild(row);
   });
+  scheduleMergedAppointmentLayout();
 }
 
 function deleteAppointmentSlot(day, slot, dayKey = iso(selectedDate)) {
