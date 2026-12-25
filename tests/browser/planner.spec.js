@@ -586,7 +586,7 @@ test('merged appointments retain the height and position of their original slots
   page.once('dialog', dialog => dialog.accept());
   await page.locator('[data-schedule-range="all"]').click();
   await expect(firstRow).toHaveAttribute('data-appointment-span', String(slots.length));
-  await expect(firstRow.locator('input')).toHaveValue('QA 일정');
+  await expect(firstRow.locator('input, textarea')).toHaveValue('QA 일정');
   const allDay = await footprint();
   expectSamePosition(allDay[0].bottom, original.at(-1).bottom);
   await expect(page.locator('#topSaveStatus')).toHaveAttribute('data-save-state', 'saved');
