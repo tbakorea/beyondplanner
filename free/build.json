@@ -1,9 +1,9 @@
 {
-  "version": "9c48ccfb2c986d6f398a",
+  "version": "4b72daef71f2aea2500b",
   "paidAssetsUnchanged": true,
   "files": {
     "styles.css": "1d2a39b22275fc9d70e9af08713c623f30652041d55b0d1b7c57486fc88b43da",
-    "styles/clean-surfaces.css": "1901e1631ce3927daf1c3e2ebc4b93989936c720db8d8a75aa28c60bb4aa10b9",
+    "styles/clean-surfaces.css": "69ecfb07732003f742457918946c699e1782597347f11fc6bb5cb85fda682205",
     "styles/more-menu.css": "711d93a8eec752303b64e38e92ee3508357d081684a439f3b957851e3450797c",
     "styles/install-share.css": "8100a454949c2f36d91fbc64d74eb109709ae1c54d1826bbf9c939fb58466c32",
     "features/install-share.js": "c5a8708500a85db4799c95a9df06f9155f102473dbed877176abff3118d87235",
@@ -22,8 +22,8 @@
     "icon-180.png": "e51ff8e66ab72f9ca28647f505bb349717f0e4e49feb0f60b84b64c6d01d6b77",
     "icon-192.png": "784bb15f7ac18b0b7f78a8ed819d0e4c2a312443e1dcb64ebfef72fcb076446f",
     "icon-512.png": "1fbd7d714abbf4bf3f09527a8aadf3d99b22556b0e73baeff0ffd18c2df731a9",
-    "index.html": "920f24b1a986b7b168297c997b7d67963de1e5cc93c740a8f6919e76dd22df11",
+    "index.html": "111c427a0ac1856fc7005742110718efd2337ce4e331c7b31a93e889d9804533",
     "manifest.webmanifest": "59a3dde80d6912460b667c056708f1b3afee503e6c4758051006a6d8ec19502e",
-    "sw.js": "cc14b391ac0b566d1beef742758331d9be795385207bb7ed06f8dbb9681e3f6f"
+    "sw.js": "d77c7385b26f8250211fc3a37254bcead05f0fa0608b7fee73258c4ab3d9c049"
   }
 }
