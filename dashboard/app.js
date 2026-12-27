@@ -8429,14 +8429,19 @@ function renderProjectDecisions(container) {
     .filter(({ dueDate }) => !isValidIsoDate(dueDate) || dueDate <= lastKey)
     .sort((a, b) => (a.dueDate || "9999").localeCompare(b.dueDate || "9999"));
   const decisionKeys = new Set(decisions.map(({ key }) => key));
-  const registered = new Set();
+  const registered = new Map();
   const completed = new Set();
   if (decisionKeys.size) {
-    for (const day of Object.values(state.days || {})) {
+    for (const [dayKey, day] of Object.entries(state.days || {})) {
       for (const [priority] of priorities) {
         for (const task of day.tasks?.[priority] || []) {
           if (!decisionKeys.has(task.projectTaskId)) continue;
-          registered.add(task.projectTaskId);
+          const previous = registered.get(task.projectTaskId);
+          const active = canUpdateProjectLinkedTask({ task });
+          if (!previous || (active && !previous.active)
+              || (active === previous.active && (dayKey === todayKey || (previous.dayKey !== todayKey && dayKey > previous.dayKey)))) {
+            registered.set(task.projectTaskId, { dayKey, taskId: task.id, active });
+          }
           if (isTaskCompleted(task)) completed.add(task.projectTaskId);
         }
       }
@@ -8451,6 +8456,7 @@ function renderProjectDecisions(container) {
       <h3>대표 결정</h3>
       <small>${formatShortDate(today)}–${formatShortDate(lastDay)} · 기한 경과 및 미정 포함</small>
     </div>
+    <small>개인 계획 · 완료 체크는 계약·입금 등 사업 실적을 확인하지 않습니다.</small>
     ${visible.length ? `<ul>${visible.map(({ project, key, dueDate }) => {
       const deadline = isValidIsoDate(dueDate) ? formatShortDate(parseDate(dueDate)) : "미정";
       const overdue = isValidIsoDate(dueDate) && dueDate < todayKey;
@@ -8462,7 +8468,8 @@ function renderProjectDecisions(container) {
           <small>담당 ${escapeHtml(project.owner?.trim() || "미정")} · 기한 ${escapeHtml(deadline)}${overdue ? " (경과)" : ""}</small>
         </div>
         ${registered.has(key)
-          ? '<span class="project-decision-registered">업무 등록됨</span>'
+          ? `<button class="mini-action project-decision-registered" type="button" data-open-decision="${escapeAttr(project.id)}"
+              aria-label="${escapeAttr(projectTitle(project))} 등록한 업무 보기">업무 등록됨 · 바로 보기</button>`
           : `<button class="mini-action decision-add-task" type="button" data-add-decision="${escapeAttr(project.id)}"
               aria-label="${escapeAttr(projectTitle(project))} 대표 결정 A 업무로 올리기">A 업무로 올리기</button>`}
       </li>`;
@@ -8490,6 +8497,42 @@ function renderProjectDecisions(container) {
       saveDailyTaskControlAction("대표 결정 업무 저장 중");
       renderProjectDecisions(container);
       showUndoNotice("대표 결정을 오늘의 A 업무에 올렸습니다.");
+    };
+  });
+  section.querySelectorAll("[data-open-decision]").forEach((button) => {
+    button.onclick = () => {
+      if (!accountSaveReady || resumeServerValidationRequired || resumeServerValidationPending) {
+        let status = section.querySelector("[data-decision-navigation-status]");
+        if (!status) {
+          status = document.createElement("small");
+          status.dataset.decisionNavigationStatus = "true";
+          status.setAttribute("role", "status");
+          section.appendChild(status);
+        }
+        status.textContent = "최신 기록 확인 후 다시 열어주세요.";
+        return;
+      }
+      const project = state.projects?.items?.find((item) => item.id === button.dataset.openDecision);
+      if (!project?.decisionText?.trim()) return renderProjectDecisions(container);
+      const key = projectDecisionKey(project);
+      const record = registered.get(key);
+      const task = Object.values(state.days[record?.dayKey]?.tasks || {}).flat()
+        .find((item) => item.id === record?.taskId && item.projectTaskId === key);
+      if (!task || canUpdateProjectLinkedTask({ task }) !== record.active) return renderProjectDecisions(container);
+      const findRow = () => Array.from(el("taskBoard")?.querySelectorAll("[data-project-decision-key]") || [])
+        .find((row) => row.dataset.projectDecisionKey === key && row.dataset.projectDecisionTaskId === String(record.taskId));
+      let row = findRow();
+      if (!row && record && isValidIsoDate(record.dayKey)) {
+        openDailyPageForDate(parseDate(record.dayKey));
+        row = findRow();
+      }
+      if (!row) return renderProjectDecisions(container);
+      if (!container.hidden) toggleDailyPulseDetails();
+      if (isMobilePhoneFocusLayout()) setMobileDayFocusMode("tasks");
+      scrollDayPanel("main", "auto");
+      row.tabIndex = -1;
+      row.focus({ preventScroll: true });
+      row.scrollIntoView({ block: "center", inline: "nearest", behavior: "auto" });
     };
   });
   container.prepend(section);
@@ -11588,6 +11631,9 @@ function setupPulsePanelSwipe() {
 
 function renderTaskBoard(day, dayKey = iso(selectedDate), displayItems = null) {
   const board = el("taskBoard");
+  const focusedDecisionKey = board.contains(document.activeElement) ? document.activeElement?.dataset?.projectDecisionKey : "";
+  const focusedDecisionTaskId = focusedDecisionKey ? document.activeElement.dataset.projectDecisionTaskId : "";
+  const decisionScrollTop = focusedDecisionKey ? board.scrollTop : 0;
   board.innerHTML = "";
   const list = document.createElement("section");
   list.className = "task-list";
@@ -11630,6 +11676,15 @@ function renderTaskBoard(day, dayKey = iso(selectedDate), displayItems = null) {
   addGroup.append(recovery);
   list.appendChild(addGroup);
   board.appendChild(list);
+  if (focusedDecisionKey) {
+    const target = Array.from(board.querySelectorAll("[data-project-decision-key]"))
+      .find((row) => row.dataset.projectDecisionKey === focusedDecisionKey && row.dataset.projectDecisionTaskId === focusedDecisionTaskId);
+    if (target) {
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+      board.scrollTop = decisionScrollTop;
+    }
+  }
 }
 
 function refreshDailyStatusViews(day = ensureDay(), dayKey = iso(selectedDate)) {
@@ -11855,6 +11910,10 @@ function isActiveTaskSlot(task = {}) {
 function renderTaskRow(task, priority, index, dayKey = iso(selectedDate)) {
   resetBlankTaskPlaceholder(task);
   const row = document.createElement("div");
+  if (typeof task.projectTaskId === "string" && task.projectTaskId.startsWith("project-decision:")) {
+    row.dataset.projectDecisionKey = task.projectTaskId;
+    row.dataset.projectDecisionTaskId = task.id;
+  }
   const marker = getTaskMarker(task);
   const isStruck = shouldStrikeTask(task);
   const menuValue = getPriorityMenuValue(task, priority);
@@ -13262,6 +13321,10 @@ function renderCarryoverTask(task, dayKey = iso(selectedDate)) {
   const linkTags = getTaskLinkTags(task);
   const inlineTags = task.financeItemId ? linkTags.filter((tag) => tag !== "Money") : linkTags;
   const isStruck = completedHere || shouldStrikeTask(task);
+  if (typeof task.projectTaskId === "string" && task.projectTaskId.startsWith("project-decision:")) {
+    row.dataset.projectDecisionKey = task.projectTaskId;
+    row.dataset.projectDecisionTaskId = task.id;
+  }
   row.className = `task-row carryover-row priority-${menuValue === "A" ? "a" : "none"} marker-${marker} ${task.repeatId ? "is-repeat-task" : ""} ${task.status === "취소" ? "is-cancelled" : ""} ${isStruck ? "done" : ""}`;
   row.innerHTML = `
     <button class="task-cycle" type="button" aria-label="이월업무 완료 상태 변경">${getTaskMarkerLabel(marker)}</button>

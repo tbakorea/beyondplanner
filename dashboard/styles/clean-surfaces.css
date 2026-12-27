@@ -33,6 +33,8 @@
   backdrop-filter: none !important;
 }
 #planner-app .brand-row h1 { font-weight: 750 !important; }
+#planner-app .project-decisions .project-decision-registered { min-height: 44px; white-space: normal; }
+#planner-app .task-row[data-project-decision-key]:focus { outline: 2px solid var(--forest); outline-offset: -2px; }
 /* Keep the full name beside weather, save feedback and coaching controls. */
 @media (min-width: 641px) {
   #planner-app .app-header {
