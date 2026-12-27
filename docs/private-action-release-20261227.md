@@ -43,6 +43,24 @@ business outcomes remain **unmeasured / unconfirmed**, never assumed zero.
 - Syntax, generated Free consistency and diff checks passed. Fresh comparable
   entry measurements and remote checks are required before production promotion.
 
+## Evening verification follow-up
+
+Fresh same-environment measurements completed: baseline/repeat/candidate each
+200 samples (600 total), 400 startup guards passed. First-usable median changes
+were -2 to +2 ms; request counts remained 14–15. Declared assets grew 4,005 bytes.
+The offline Free smoke preserved the existing incomplete original task without
+cloud APIs. Evidence is in the conversation's private-action-release-20261227
+artifact directory, outside the product and service-worker caches.
+
+Remote run 52116199711 exposed nondeterminism in the new removed-source test:
+it mutated the fixture before registration finished, and a queued paint could
+replace the old button between pointer events. Wait for the authoritative save
+and invoke the deliberately stale handler in the same browser turn as fixture
+invalidation. Keep the task-preservation/no-recreation assertions unchanged;
+the separate paid/Free tests still use real pointer clicks and focus checks.
+This follow-up changes only tests/documentation; runtime assets are identical
+to candidate 982066d. Fresh remote checks remain required before promotion.
+
 ## Release controls and remaining verification
 
 The instruction to revalidate and stage a rollout was relayed from the secretary

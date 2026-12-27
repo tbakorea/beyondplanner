@@ -56,9 +56,17 @@ for(const free of [false,true])test(`${free?'Free':'Paid'} registered decision o
 test('a removed source does not recreate its task from a stale shortcut',async({context,page,request})=>{
   await open(context,page,request);
   await page.locator('[data-add-decision]').click();
+  // Finish the existing registration save before simulating a removed source.
+  // Otherwise its authoritative response can restore the still-saved project.
+  await expect(page.locator('#headerSaveClock')).toHaveAttribute('data-save-state','saved');
   const before=await page.evaluate(()=>JSON.stringify(state.days));
-  await page.evaluate(()=>{state.projects.items=[];});
-  await page.locator('[data-open-decision]').click();
+  // Exercise the stale handler atomically: a queued paint between pointer
+  // down/up can replace this deliberately invalidated fixture's old button.
+  await page.evaluate(()=>{
+    const stale=document.querySelector('[data-open-decision]');
+    state.projects.items=[];
+    stale.click();
+  });
   expect(await page.evaluate(()=>JSON.stringify(state.days))).toBe(before);
   await expect(page.locator('[data-open-decision]')).toHaveCount(0);
 });
