@@ -1,0 +1,75 @@
+{
+  "checkedAt": "2026-12-27T00:38:04.014Z",
+  "base": "https://beyondplanner.vercel.app",
+  "commit": "84d7aa3d19ec2d36be6b42a5c760e42e00c16ffd",
+  "backendMocked": true,
+  "authenticatedDatabaseSaveVerified": false,
+  "attemptedStateWrites": 0,
+  "accountDataAccessed": false,
+  "results": [
+    {
+      "edition": "paid",
+      "width": 390,
+      "fullBrand": true,
+      "moreReachable": true,
+      "pageErrors": [],
+      "apiCallsMocked": 2
+    },
+    {
+      "edition": "free",
+      "width": 390,
+      "fullBrand": true,
+      "moreReachable": true,
+      "pageErrors": [],
+      "apiCallsMocked": 0
+    },
+    {
+      "edition": "paid",
+      "width": 430,
+      "fullBrand": true,
+      "moreReachable": true,
+      "pageErrors": [],
+      "apiCallsMocked": 2
+    },
+    {
+      "edition": "free",
+      "width": 430,
+      "fullBrand": true,
+      "moreReachable": true,
+      "pageErrors": [],
+      "apiCallsMocked": 0
+    },
+    {
+      "edition": "paid",
+      "width": 768,
+      "fullBrand": true,
+      "moreReachable": true,
+      "pageErrors": [],
+      "apiCallsMocked": 2
+    },
+    {
+      "edition": "free",
+      "width": 768,
+      "fullBrand": true,
+      "moreReachable": true,
+      "pageErrors": [],
+      "apiCallsMocked": 0
+    },
+    {
+      "edition": "paid",
+      "width": 1280,
+      "fullBrand": true,
+      "moreReachable": true,
+      "pageErrors": [],
+      "apiCallsMocked": 2
+    },
+    {
+      "edition": "free",
+      "width": 1280,
+      "fullBrand": true,
+      "moreReachable": true,
+      "pageErrors": [],
+      "apiCallsMocked": 0
+    }
+  ]
+}

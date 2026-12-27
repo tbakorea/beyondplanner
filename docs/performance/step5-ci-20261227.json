@@ -1,0 +1,44 @@
+{
+  "jobs": {
+    "browser (iphone-large)": {
+      "skipped": 5,
+      "passed": 113
+    },
+    "browser (mac-safari)": {
+      "skipped": 1,
+      "passed": 91
+    },
+    "browser (desktop)": {
+      "skipped": 4,
+      "passed": 114
+    },
+    "browser (ipad-portrait-ceo)": {
+      "passed": 57
+    },
+    "browser (ipad-landscape-ceo)": {
+      "passed": 57
+    },
+    "browser (desktop-compact-ceo)": {
+      "skipped": 6,
+      "passed": 112
+    },
+    "browser (iphone-compact)": {
+      "skipped": 5,
+      "passed": 113
+    },
+    "browser (ipad-landscape)": {
+      "passed": 57
+    },
+    "browser (ipad)": {
+      "skipped": 5,
+      "passed": 113
+    }
+  },
+  "passed": 827,
+  "skipped": 26,
+  "workflowRunId": 52030014830,
+  "regressionRunId": 52030014847,
+  "productCandidate": "84d7aa3d19ec2d36be6b42a5c760e42e00c16ffd",
+  "conclusion": "success",
+  "failed": 0
+}
