@@ -52,7 +52,7 @@ the next planned Sunday and accurately record a missed run.
 | 2 | 2026-12-06 | Simplify Today, navigation and settings | Released — see run log |
 | 3 | 2026-12-13 | Split JavaScript/CSS and lighten feature loading | Released — see run log |
 | 4 | 2026-12-20 | Optimize input, row updates and repeated calculations | Released — see run log |
-| 5 | 2026-12-27 | Cross-device acceptance, regressions and final polish | Planned |
+| 5 | 2026-12-27 | Cross-device acceptance, regressions and final polish | Released — see run log |
 
 For every run, add a dated entry below recording scope, the starting commit,
 evidence, changes, checks, outstanding issues and deployment outcome. Use one
@@ -148,6 +148,35 @@ schedule problem if needed and stop/delete an expired automation. Check recorded
 releases before work so a retry cannot repeat an already completed step.
 
 ## Run log
+
+- 2026-12-27 09:00 KST, step 5; production verified 09:38 KST: Started from
+  `7e14541` in isolated `upgrade/step-5-20261227`. The new mixed-engine journey
+  verifies Chromium desktop plus WebKit phone/tablet pending edits, newer
+  changes, completion, original IDs, retained conflict recovery and reload.
+  Its tablet screenshot reproduced the previously reported `Bey…` name clipping.
+  An unchanged-source bounds test fails; the small header CSS correction passes
+  in paid/Free Today/Search, retaining reachable menus and list scrolling.
+  Paid/Free app.js, save/API code, accepted v8 opening and Free storage/update
+  policy are unchanged. Local affected paths passed 62 cases (19 profile skips),
+  all 22 Node suites and 45 Python tests passed, and final `84d7aa3` passed
+  [regression CI](https://github.com/tbakorea/beyondplanner/actions/runs/52030014847)
+  and [all nine browser projects](https://github.com/tbakorea/beyondplanner/actions/runs/52030014830):
+  827 passed, 26 intentional profile skips. Four same-environment timing series
+  retain 800 samples, freshly remeasuring step 1 and current pre-polish main.
+  Repeatability and both final comparisons pass 200 guards each; this polish's
+  first-usable median changes range from -10 to +3ms. Enter hidden calendar
+  additions remain zero, versus 56 in every initial weekly-release sample.
+  Preview `8871694247` succeeded but remained Vercel-login protected. A normal
+  main fast-forward pushed the validated candidate; Production `8871981008`
+  succeeded. Public GETs matched all 18 paid asset hashes and `supabase-db`;
+  Free `e840cf50126100db6240` matched 23 generated assets. Eight deployed UI
+  checks passed using mocked paid APIs, with zero state-write attempts and no
+  account access. See [full evidence](performance/step5-results-20261227.md).
+  All five scheduled stages are released. The following documentation-only
+  signoff preserves validated product/test/workflow bytes. The finite automation
+  ends after this final run; no additional weekly stages are scheduled. Separate
+  typography PR #2 and original dirty worktrees remain untouched. Physical-device
+  and authenticated production DB save testing are outside this fixture review.
 
 - 2026-12-20 09:04–09:54 KST, step 4: Started from `f8d3e90` on
   `origin/main` in `upgrade/step-4-20261220`, preserving the main worktree's

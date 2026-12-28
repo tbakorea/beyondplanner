@@ -1,0 +1,137 @@
+{
+  "checkedAt": "2026-12-27T00:37:24.256641+00:00",
+  "commit": "84d7aa3d19ec2d36be6b42a5c760e42e00c16ffd",
+  "deploymentId": "8871981008",
+  "base": "https://beyondplanner.vercel.app",
+  "accountDataAccessed": false,
+  "assets": [
+    {
+      "path": "index.html",
+      "status": 200,
+      "expectedSha256": "329133a77ff7ac5b22223c3d8e6e0fd640f370b4ccef3a836b36fdc7a11f8f39",
+      "actualSha256": "329133a77ff7ac5b22223c3d8e6e0fd640f370b4ccef3a836b36fdc7a11f8f39",
+      "matches": true
+    },
+    {
+      "path": "manifest.webmanifest",
+      "status": 200,
+      "expectedSha256": "b353650c2e8725a05a267f22c648432a1c296fac249bbd8b4bb650152916cf5c",
+      "actualSha256": "b353650c2e8725a05a267f22c648432a1c296fac249bbd8b4bb650152916cf5c",
+      "matches": true
+    },
+    {
+      "path": "icon-180.png",
+      "status": 200,
+      "expectedSha256": "e51ff8e66ab72f9ca28647f505bb349717f0e4e49feb0f60b84b64c6d01d6b77",
+      "actualSha256": "e51ff8e66ab72f9ca28647f505bb349717f0e4e49feb0f60b84b64c6d01d6b77",
+      "matches": true
+    },
+    {
+      "path": "styles/install-share.css",
+      "status": 200,
+      "expectedSha256": "8100a454949c2f36d91fbc64d74eb109709ae1c54d1826bbf9c939fb58466c32",
+      "actualSha256": "8100a454949c2f36d91fbc64d74eb109709ae1c54d1826bbf9c939fb58466c32",
+      "matches": true
+    },
+    {
+      "path": "app.js",
+      "status": 200,
+      "expectedSha256": "cc84cd6a6d0e7e6dfd8bb3d62feb0a67de737c5e6a692c9c24f2d6df447bbf7f",
+      "actualSha256": "cc84cd6a6d0e7e6dfd8bb3d62feb0a67de737c5e6a692c9c24f2d6df447bbf7f",
+      "matches": true
+    },
+    {
+      "path": "styles.css",
+      "status": 200,
+      "expectedSha256": "1d2a39b22275fc9d70e9af08713c623f30652041d55b0d1b7c57486fc88b43da",
+      "actualSha256": "1d2a39b22275fc9d70e9af08713c623f30652041d55b0d1b7c57486fc88b43da",
+      "matches": true
+    },
+    {
+      "path": "styles/clean-surfaces.css",
+      "status": 200,
+      "expectedSha256": "7c11c24e167e8fe20c3a1c9839c03a933620443175674bb4f1e9cf860f93e867",
+      "actualSha256": "7c11c24e167e8fe20c3a1c9839c03a933620443175674bb4f1e9cf860f93e867",
+      "matches": true
+    },
+    {
+      "path": "styles/assistant.css",
+      "status": 200,
+      "expectedSha256": "98e63525eb1d5587ac858e936d2ae692dbd8b043baecee042fe98350d5ad3406",
+      "actualSha256": "98e63525eb1d5587ac858e936d2ae692dbd8b043baecee042fe98350d5ad3406",
+      "matches": true
+    },
+    {
+      "path": "styles/more-menu.css",
+      "status": 200,
+      "expectedSha256": "711d93a8eec752303b64e38e92ee3508357d081684a439f3b957851e3450797c",
+      "actualSha256": "711d93a8eec752303b64e38e92ee3508357d081684a439f3b957851e3450797c",
+      "matches": true
+    },
+    {
+      "path": "assets/boot/beyond-planner-intro-v8.jpg",
+      "status": 200,
+      "expectedSha256": "6626df6876dfa63bb605356c8c54f12d8f4707bfe2c514c68eff8830163bfba5",
+      "actualSha256": "6626df6876dfa63bb605356c8c54f12d8f4707bfe2c514c68eff8830163bfba5",
+      "matches": true
+    },
+    {
+      "path": "assets/boot/beyond-planner-intro-v8.mp4",
+      "status": 200,
+      "expectedSha256": "a099c998c0b929af4dee5e9a890c80b542896a10bcee2c071d27ac18db7c2963",
+      "actualSha256": "a099c998c0b929af4dee5e9a890c80b542896a10bcee2c071d27ac18db7c2963",
+      "matches": true
+    },
+    {
+      "path": "data.js",
+      "status": 200,
+      "expectedSha256": "10d9a6ce3c4e230238bcc9863b6c5f5e3d5bb70335cc13f9bf4c658cf00c63bb",
+      "actualSha256": "10d9a6ce3c4e230238bcc9863b6c5f5e3d5bb70335cc13f9bf4c658cf00c63bb",
+      "matches": true
+    },
+    {
+      "path": "features/assistant.js",
+      "status": 200,
+      "expectedSha256": "956c91c91a33b7d3bb5f0d67e468af46200e0bd384ef9f88c51a08936b204815",
+      "actualSha256": "956c91c91a33b7d3bb5f0d67e468af46200e0bd384ef9f88c51a08936b204815",
+      "matches": true
+    },
+    {
+      "path": "features/install-share.js",
+      "status": 200,
+      "expectedSha256": "c5a8708500a85db4799c95a9df06f9155f102473dbed877176abff3118d87235",
+      "actualSha256": "c5a8708500a85db4799c95a9df06f9155f102473dbed877176abff3118d87235",
+      "matches": true
+    },
+    {
+      "path": "features/workbook.js",
+      "status": 200,
+      "expectedSha256": "920729d4f9d150d3ab0861a1c83d1cc4fee1a38d45dfb4ac7d9aecc6a5600408",
+      "actualSha256": "920729d4f9d150d3ab0861a1c83d1cc4fee1a38d45dfb4ac7d9aecc6a5600408",
+      "matches": true
+    },
+    {
+      "path": "features/planner-output.js",
+      "status": 200,
+      "expectedSha256": "0ad77a1a2a7b178043ee2f67e402b3f0e1b1fb9b1407ba44e8d540182387d0aa",
+      "actualSha256": "0ad77a1a2a7b178043ee2f67e402b3f0e1b1fb9b1407ba44e8d540182387d0aa",
+      "matches": true
+    },
+    {
+      "path": "features/planner-output-model.js",
+      "status": 200,
+      "expectedSha256": "4e5b8ead0a0ea64a288d52ef9b1dd5f84ef9373989c12e1cfa108add7e3df435",
+      "actualSha256": "4e5b8ead0a0ea64a288d52ef9b1dd5f84ef9373989c12e1cfa108add7e3df435",
+      "matches": true
+    },
+    {
+      "path": "features/planner-output-pages.js",
+      "status": 200,
+      "expectedSha256": "afb625b33738e22e96c6022c39bcb3ca5ddd8d2b6f1b51fe25cb10b104baf394",
+      "actualSha256": "afb625b33738e22e96c6022c39bcb3ca5ddd8d2b6f1b51fe25cb10b104baf394",
+      "matches": true
+    }
+  ],
+  "configurationStorage": "supabase-db",
+  "passed": true
+}
