@@ -1,4 +1,64 @@
 const {test,expect}=require('@playwright/test');
+
+test('Free defaults new dates to hourly slots and preserves an explicit half-hour choice offline',async({page,request},info)=>{
+  const api=[];page.on('request',r=>{if(new URL(r.url()).pathname.startsWith('/api/'))api.push(r.url());});
+  await open(page);
+  expect(await page.evaluate(()=>ensureDay().scheduleUnit)).toBe('60');
+  await expect(page.locator('#appointmentList [data-appointment-slot="08:30"]')).toHaveCount(0);
+  await expect(page.locator('#appointmentList [data-appointment-slot="09:00"]')).toHaveCount(1);
+  await page.screenshot({path:info.outputPath('free-hourly-default.png')});
+  await page.evaluate(()=>{showView('foundation');setSettingsTab('app');renderAll();});
+  await page.locator('#scheduleUnit30').click();await saved(page);
+  await expect(page.locator('#scheduleUnit30')).toHaveAttribute('aria-pressed','true');
+  await page.locator('.quick-strip > [data-top-view="day"]').click();
+  // The view queues a second paint; enter text once that navigation is drawn.
+  await page.waitForFunction(()=>!activeViewRenderFrame && Object.keys(pendingActiveViewRenderOptions).length===0);
+  const half=page.locator('#appointmentList [data-appointment-slot="08:30"] input');
+  await half.fill('QA 사용자 선택 30분 일정');await half.press('Tab');await saved(page);
+  const today=await page.evaluate(()=>iso(selectedDate));
+  await expect.poll(()=>page.evaluate(key=>FreeDeviceStore.current.state.days[key].appointments['08:30'],today)).toBe('QA 사용자 선택 30분 일정');
+  await expect(page.locator('html')).toHaveAttribute('data-offline-ready','true');
+  await request.post('/qa/free-offline',{data:{offline:true}});
+  try{
+    await page.reload();await expect(page.locator('#bootScreen')).toHaveCount(0);
+    await expect(half).toHaveValue('QA 사용자 선택 30분 일정');
+    expect(await page.evaluate(()=>ensureDay().scheduleUnit)).toBe('30');
+    expect(await page.evaluate(()=>{const d=new Date(selectedDate);d.setDate(d.getDate()+1);return ensureDay(iso(d)).scheduleUnit;})).toBe('30');
+    expect(await page.evaluate(key=>state.days[key].appointments['08:30'],today)).toBe('QA 사용자 선택 30분 일정');
+    expect(api).toEqual([]);
+  }finally{await request.post('/qa/free-offline',{data:{offline:false}});}
+});
+
+test('Free preserves legacy half-hour text and merge duration while unused dates default hourly',async({page})=>{
+  await open(page);
+  await page.evaluate(async()=>{
+    const legacy=clonePlannerValue(state),key=iso(selectedDate),day=legacy.days[key];
+    delete day.scheduleUnit;legacy.scheduleUnitChanges=[];
+    day.appointments={'08:30':'QA 이전 30분 일정','09:30':'QA 별도 일정'};
+    day.appointmentMerges={'08:30':2};day.memo='QA 보존할 메모';
+    await FreeDeviceStore.save(legacy);
+  });
+  await page.reload();await expect(page.locator('#bootScreen')).toHaveCount(0);
+  const row=page.locator('#appointmentList [data-appointment-slot="08:30"]');
+  await expect(row).toHaveAttribute('data-appointment-span','2');
+  await expect(row.locator('textarea')).toHaveValue('QA 이전 30분 일정');
+  expect(await page.evaluate(()=>({unit:ensureDay().scheduleUnit,memo:ensureDay().memo,other:ensureDay().appointments['09:30']}))).toEqual({unit:'30',memo:'QA 보존할 메모',other:'QA 별도 일정'});
+  expect(await page.evaluate(()=>{const d=new Date(selectedDate);d.setDate(d.getDate()+1);return ensureDay(iso(d)).scheduleUnit;})).toBe('60');
+  await saveAndReload(page);
+  await expect(row.locator('textarea')).toHaveValue('QA 이전 30분 일정');
+});
+
+async function saveAndReload(page){await page.evaluate(()=>saveState());await saved(page);await page.reload();await expect(page.locator('#bootScreen')).toHaveCount(0);}
+
+test('Paid retains its existing half-hour default',async({context,page,request})=>{
+  await request.post('/qa/reset');
+  await context.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
+  await context.addInitScript(()=>localStorage.setItem('beyondWorkAuthSession.v1',JSON.stringify({email:'hour-default-qa@example.test',provider:'supabase',accessToken:'isolated-fixture-only',tier:'ceo',expiresAt:4102444800})));
+  await page.goto('/dashboard/index.html');await expect(page.locator('#bootScreen')).toHaveCount(0);
+  await expect(page.locator('#headerSaveClock')).toHaveAttribute('data-save-state','saved');
+  expect(await page.evaluate(()=>getEffectiveScheduleUnit())).toBe('30');
+  await expect(page.locator('#appointmentList [data-appointment-slot="08:30"]')).toHaveCount(1);
+});
 async function open(page){
   await page.goto('/free/');
   await expect(page.locator('#bootScreen')).toHaveCount(0);
