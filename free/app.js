@@ -3660,7 +3660,7 @@ function normalizeScheduleUnitChanges(changes = []) {
 function getEffectiveScheduleUnit(key = iso(selectedDate)) {
   state.scheduleUnitChanges = normalizeScheduleUnitChanges(state.scheduleUnitChanges);
   const change = [...state.scheduleUnitChanges].reverse().find((item) => item.date <= key);
-  return normalizeScheduleUnit(change?.unit || "30");
+  return normalizeScheduleUnit(change?.unit || "60");
 }
 
 function setScheduleUnitFromDate(unit, key = iso(selectedDate)) {

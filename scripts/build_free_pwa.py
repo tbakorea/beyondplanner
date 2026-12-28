@@ -28,6 +28,10 @@ def build():
     app = app[:reset_start] + app[reset_end:]
     # More ready-to-type rows in Free; these remain display-only until edited.
     app = once(app, 'const DAILY_DISPLAY_EMPTY_TASK_MIN = 5;', 'const DAILY_DISPLAY_EMPTY_TASK_MIN = 10;')
+    # New Free dates default to hourly slots. Explicit change points and saved
+    # day units (including legacy half-hour records) keep their existing rules.
+    app = once(app, 'return normalizeScheduleUnit(change?.unit || "30");',
+               'return normalizeScheduleUnit(change?.unit || "60");')
     app = once(app, 'function renderSidebar() {', 'function renderCoreSidebar() {')
     app = once(app, 'function renderFoundation() {', 'function renderCoreFoundation() {')
     app = once(app, 'function renderOnboarding(day) {', 'function renderCoreOnboarding(day) {')
