@@ -1,5 +1,5 @@
 {
-  "version": "36078f409d0821add280",
+  "version": "43d71b0ed4999a2c0f5a",
   "paidAssetsUnchanged": true,
   "files": {
     "styles.css": "1d2a39b22275fc9d70e9af08713c623f30652041d55b0d1b7c57486fc88b43da",
@@ -8,7 +8,7 @@
     "styles/install-share.css": "8100a454949c2f36d91fbc64d74eb109709ae1c54d1826bbf9c939fb58466c32",
     "features/install-share.js": "c5a8708500a85db4799c95a9df06f9155f102473dbed877176abff3118d87235",
     "features/appearance.js": "e2a3acca2ffb565fdac3b7258dee797418e33c2cf7d088c246e26c43a63c813d",
-    "styles/appearance.css": "82419ef4df2278e275c3d70b1120b48d32e576116c848ea06f613ee9c1547df5",
+    "styles/appearance.css": "0990a40635613108d7c20e492a393df53b30aef29ca7138d4632211171cded3d",
     "styles/planner-output.css": "4b81a86714d69eb7ef021cd10cfb89011ae6923e240fcd8e4315a76efe7ed3aa",
     "features/planner-output.js": "0ad77a1a2a7b178043ee2f67e402b3f0e1b1fb9b1407ba44e8d540182387d0aa",
     "features/planner-output-model.js": "4e5b8ead0a0ea64a288d52ef9b1dd5f84ef9373989c12e1cfa108add7e3df435",
@@ -24,8 +24,8 @@
     "icon-180.png": "e51ff8e66ab72f9ca28647f505bb349717f0e4e49feb0f60b84b64c6d01d6b77",
     "icon-192.png": "784bb15f7ac18b0b7f78a8ed819d0e4c2a312443e1dcb64ebfef72fcb076446f",
     "icon-512.png": "1fbd7d714abbf4bf3f09527a8aadf3d99b22556b0e73baeff0ffd18c2df731a9",
-    "index.html": "038aad15600c3ddbde8fd8fa0309610c9281f7e8dff2817b38b591c67f3ee580",
+    "index.html": "3801c8ef375de3d215a1fdef62a6071c223e335d415c23fbaf3ca85fe0d4e240",
     "manifest.webmanifest": "59a3dde80d6912460b667c056708f1b3afee503e6c4758051006a6d8ec19502e",
-    "sw.js": "ca631ac07f23642155b55fe376e669fc3eeed18eded0203208b3ec7eb10c3daa"
+    "sw.js": "20add2ae767a59150b1d16e2ef240270a5ca8f6e629c919c72bb7e7a5610c334"
   }
 }

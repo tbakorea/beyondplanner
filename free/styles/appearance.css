@@ -57,5 +57,6 @@ html:is([data-appearance="midnight"],[data-appearance="dark"]) :is(.save-clock-c
 html:is([data-appearance="midnight"],[data-appearance="dark"]) #plannerCalendarSelectedLabel{color:var(--night-muted)!important}
 html:is([data-appearance="midnight"],[data-appearance="dark"]) :is(.list-row,.row-label){background:var(--night-surface)!important;color:var(--night-ink)!important}
 html:is([data-appearance="midnight"],[data-appearance="dark"]) :is(.weekly-priority-block,.compass-row){background:var(--night-surface)!important;color:var(--night-ink)!important;border-color:var(--soft-line)!important;box-shadow:none!important}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) .day-title-weather{background:var(--night-surface)!important;color:var(--night-ink)!important;border-color:var(--night-border)!important;box-shadow:none!important}
 }
 }
