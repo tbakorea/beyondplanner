@@ -11,7 +11,7 @@ async function audit(page){return page.evaluate(()=>{
  const lum=c=>{const m=c.match(/[\d.]+/g);if(!m||m.length===4&&+m[3]===0)return null;const a=m.slice(0,3).map(Number).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return a[0]*.2126+a[1]*.7152+a[2]*.0722};const rows=[];
  for(const e of document.querySelectorAll('body *')){if(e.closest('svg,video,canvas,[data-output-preview]'))continue;const b=e.getBoundingClientRect(),s=getComputedStyle(e);if(b.width<1||b.height<1||b.bottom<0||b.top>innerHeight||s.visibility==='hidden'||s.display==='none')continue;let bg=null;for(let p=e;p&&bg===null;p=p.parentElement)bg=lum(getComputedStyle(p).backgroundColor);bg??=0;const fg=lum(s.color),ratio=fg===null?99:(Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05),text=[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()),gradient=[...s.backgroundImage.matchAll(/rgba?\([^)]*\)/g)].some(m=>(lum(m[0])||0)>.8);if(((bg>.5||gradient)&&b.width*b.height>1000)||(text&&ratio<4.5&&parseFloat(s.fontSize)<24))rows.push({cl:e.className,id:e.id,ratio,text:e.textContent.slice(0,25)})}return rows;
  })}
-test.beforeEach(async({request})=>{await request.post('/qa/reset')});
+test.beforeEach(async({request})=>{await request.post('/qa/reset');await request.post('/qa/free-offline',{data:{offline:false}})});
 test('ON plus OS dark paints midnight from first app frames, survives reload and keyboard OFF persists',async({context,page},info)=>{
  await open(context,page);expect(await page.evaluate(()=>themeFrames.length>1&&themeFrames.every(f=>f.theme==='midnight'&&f.root==='rgb(17, 19, 21)'&&f.body==='rgb(17, 19, 21)'))).toBe(true);
  for(const view of ['day','week','month','memos','notes']){await page.evaluate(v=>showView(v),view);expect(await audit(page)).toEqual([]);await page.screenshot({path:info.outputPath('midnight-'+view+'.png')})}
@@ -28,8 +28,23 @@ test('OFF defaults ignore OS changes; ON follows light-dark-light without replac
 test('ordinary dark is restored on OFF; a former manual midnight never implies opt-in',async({context,page})=>{
  await open(context,page,{enabled:null,base:{mode:'midnight',previous:'dark'}});await expect(page.locator('html')).toHaveAttribute('data-appearance','dark');expect(await page.evaluate(k=>localStorage.getItem(k),key)).toBeNull();await settings(page);await page.getByRole('switch').check();await expect(page.locator('html')).toHaveAttribute('data-appearance','midnight');await page.emulateMedia({colorScheme:'light'});await expect(page.locator('html')).toHaveAttribute('data-appearance','light');await page.getByRole('switch').uncheck();await expect(page.locator('html')).toHaveAttribute('data-appearance','dark');await page.reload();await expect(page.locator('html')).toHaveAttribute('data-appearance','dark');
 });
-test('Free offline reload and login follow OS appearance with no account or planner transfer',async({context,page},info)=>{
- await open(context,page,{free:true});await page.evaluate(()=>navigator.serviceWorker.ready);await page.reload();await expect(page.locator('#bootScreen')).toHaveCount(0);await context.setOffline(true);await page.reload();await expect(page.locator('#bootScreen')).toHaveCount(0);await expect(page.locator('html')).toHaveAttribute('data-appearance','midnight');expect(await audit(page)).toEqual([]);await page.screenshot({path:info.outputPath('free-offline.png')});await page.emulateMedia({colorScheme:'light'});await expect(page.locator('html')).toHaveAttribute('data-appearance','light');await page.reload();await expect(page.locator('#bootScreen')).toHaveCount(0);await expect(page.locator('html')).toHaveAttribute('data-appearance','light');await context.setOffline(false);await page.evaluate(()=>localStorage.removeItem('beyondWorkAuthSession.v1'));await page.goto('/login/');await expect(page.locator('#loginForm')).toBeVisible();await page.emulateMedia({colorScheme:'dark'});await expect(page.locator('html')).toHaveAttribute('data-appearance','midnight');expect(await audit(page)).toEqual([]);
+test('Free offline reload and login follow OS appearance with no account or planner transfer',async({context,page,request,browserName},info)=>{
+ await open(context,page,{free:true});await page.evaluate(()=>navigator.serviceWorker.ready);await page.reload();await expect(page.locator('#bootScreen')).toHaveCount(0);
+ await expect(page.locator('html')).toHaveAttribute('data-offline-ready','true',{timeout:20000});
+ expect(await page.evaluate(()=>navigator.serviceWorker.controller?.scriptURL)).toContain('/free/sw.js');
+ // Match the established Free PWA test: Linux WebKit's automation offline
+ // toggle aborts even SW navigations. Fail origin responses to exercise its cache.
+ if(browserName==='webkit')await request.post('/qa/free-offline',{data:{offline:true}});
+ else await context.setOffline(true);
+ try {
+  await page.reload();await expect(page.locator('#bootScreen')).toHaveCount(0);await expect(page.locator('html')).toHaveAttribute('data-appearance','midnight');expect(await audit(page)).toEqual([]);
+  await page.screenshot({path:info.outputPath('free-offline.png')});await page.emulateMedia({colorScheme:'light'});await expect(page.locator('html')).toHaveAttribute('data-appearance','light');
+  await page.reload();await expect(page.locator('#bootScreen')).toHaveCount(0);await expect(page.locator('html')).toHaveAttribute('data-appearance','light');
+ } finally {
+  if(browserName==='webkit')await request.post('/qa/free-offline',{data:{offline:false}});
+  else await context.setOffline(false);
+ }
+ await page.evaluate(()=>localStorage.removeItem('beyondWorkAuthSession.v1'));await page.goto('/login/');await expect(page.locator('#loginForm')).toBeVisible();await page.emulateMedia({colorScheme:'dark'});await expect(page.locator('html')).toHaveAttribute('data-appearance','midnight');expect(await audit(page)).toEqual([]);
 });
 test('calendar, date input, output, forced colors and print preserve their original purpose',async({context,page,browserName},info)=>{
  await open(context,page);await page.locator('#dailyCalendarToggle').click();await expect(page.locator('#plannerCalendarSheet')).toBeVisible();expect(await audit(page)).toEqual([]);await page.locator('#plannerCalendarClose').click();await page.locator('[data-output-context=day]').click();await expect(page.locator('#plannerOutputDialog')).toBeVisible();expect(await audit(page)).toEqual([]);await page.screenshot({path:info.outputPath('output.png')});await page.evaluate(()=>document.getElementById('plannerOutputDialog').close());await settings(page);await expect(page.locator('#scheduleStartTime')).toHaveCSS('color-scheme','dark');await page.emulateMedia({media:'print'});await expect(page.locator('html')).toHaveCSS('color-scheme','light');await page.emulateMedia({media:'screen'});if(browserName==='chromium'){await page.emulateMedia({forcedColors:'active'});await expect(page.locator('html')).not.toHaveCSS('background-color','rgb(17, 19, 21)')}
