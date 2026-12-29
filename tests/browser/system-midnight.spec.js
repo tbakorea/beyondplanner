@@ -14,6 +14,16 @@ async function audit(page){return page.evaluate(()=>{
 test.beforeEach(async({request})=>{await request.post('/qa/reset');await request.post('/qa/free-offline',{data:{offline:false}})});
 test('ON plus OS dark paints midnight from first app frames, survives reload and keyboard OFF persists',async({context,page},info)=>{
  await open(context,page);expect(await page.evaluate(()=>themeFrames.length>1&&themeFrames.every(f=>f.theme==='midnight'&&f.root==='rgb(17, 19, 21)'&&f.body==='rgb(17, 19, 21)'))).toBe(true);
+ if(page.viewportSize().width>=768){
+  // Exercise the actual late weather renderer, absent when network is blocked.
+  for(const status of ['loading','ready']){
+   await page.evaluate(status=>{weatherState={status,icon:'◇',temp:4,tempMin:1,tempMax:7,summary:'가상 날씨',label:'가상 지역'};renderDailyDateTitle()},status);
+   await expect(page.locator('.day-title-weather')).toBeVisible();
+   await expect(page.locator('.day-title-weather')).toHaveCSS('background-color','rgb(27, 31, 34)');
+   expect(await audit(page)).toEqual([]);
+  }
+  await page.screenshot({path:info.outputPath('late-weather.png')});
+ }
  for(const view of ['day','week','month','memos','notes']){await page.evaluate(v=>showView(v),view);expect(await audit(page)).toEqual([]);await page.screenshot({path:info.outputPath('midnight-'+view+'.png')})}
  await settings(page);expect(await page.locator('[data-appearance-select],[data-midnight-toggle]').count()).toBe(0);expect(await page.getByRole('switch').count()).toBe(1);expect(await audit(page)).toEqual([]);await page.screenshot({path:info.outputPath('system-switch.png')});await page.reload();await expect(page.locator('html')).toHaveAttribute('data-appearance','midnight');await expect(page.locator('#bootScreen')).toHaveCount(0);await settings(page);const sw=page.getByRole('switch');await sw.focus();await page.keyboard.press('Space');await expect(sw).not.toBeChecked();await expect(page.locator('html')).toHaveAttribute('data-appearance','light');await page.reload();await expect(page.locator('html')).toHaveAttribute('data-appearance','light');
 });
