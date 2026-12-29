@@ -1,0 +1,61 @@
+/* Screen presentation only: original documents, charts and images keep their colors. */
+.appearance-option{display:grid;gap:12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--sheet);color:var(--ink)}
+.appearance-option>span>strong,.appearance-option>span>small{display:block}
+.appearance-option small{font-size:12px;line-height:1.6;color:var(--muted)}
+.appearance-option .settings-control-stack{min-width:0;max-width:100%}
+.appearance-switch{display:flex;gap:10px;align-items:center;min-height:44px;font-size:16px;cursor:pointer}
+.appearance-switch input[data-system-midnight]{appearance:none;position:relative;width:44px;height:26px;min-height:26px;flex:none;border:1px solid var(--muted);border-radius:99px;background:var(--sheet);color:var(--ink);margin:0}
+.appearance-switch input::before{content:'';position:absolute;left:4px;top:4px;width:16px;height:16px;border-radius:50%;background:currentColor}
+.appearance-switch input:checked::before{transform:translateX(18px)}
+.appearance-switch input:checked{border:2px solid var(--forest);outline-offset:3px}
+@media(forced-colors:active){.appearance-switch input{appearance:auto}.appearance-switch input::before{display:none}}
+@layer plannerAppearance {
+.appearance-switch input::after{content:none!important;display:none!important}
+@media screen and (forced-colors: none) {
+html[data-appearance="midnight"]{--night-bg:#111315;--night-surface:#1b1f22;--night-raised:#272b2e;--night-ink:#d9d5cd;--night-muted:#aaa69e;--night-accent:#c6aa82;--night-border:#818990;--night-danger:#efaaa4;--night-success:#abd1b7}
+html[data-appearance="dark"]{--night-bg:#171a20;--night-surface:#222731;--night-raised:#2e3540;--night-ink:#f1f3f6;--night-muted:#b8c2cf;--night-accent:#b5d0ef;--night-border:#929eae;--night-danger:#ffb4b0;--night-success:#a6deb6}
+html:is([data-appearance="midnight"],[data-appearance="dark"]),html:is([data-appearance="midnight"],[data-appearance="dark"]) body{
+ color-scheme:dark;--paper:var(--night-bg)!important;--sheet:var(--night-surface)!important;--panel:var(--night-surface)!important;--ink:var(--night-ink)!important;--muted:var(--night-muted)!important;--line:var(--night-border)!important;--soft-line:#535c63!important;--stone:var(--night-raised)!important;--cream:var(--night-bg)!important;--forest:var(--night-accent)!important;--sage-dark:var(--night-accent)!important;--gold:var(--night-accent)!important;--shadow:none!important;
+ background:var(--night-bg)!important;color:var(--night-ink)!important;
+}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) body::before{content:none!important}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) :is(.panel,.app-header,.page-title,.daily-title,.daily-pulse-zone,.top-more-panel,.top-menu-section,.top-menu-head,.top-menu-primary,.quick-strip,.planner-options-panel,.settings-group-card,.settings-group-body,.settings-panel-head,.settings-tabs,.foundation-grid,.sidebar,.auth-card,.brand-panel,.auth-tabs,.auth-shell,.tier-list,.auth-form,.day-date-nav,.week-heading,.memo-app-shell,.memo-list-sticky,.memo-detail-head,.memo-card,.sheet-table,.month-calendar,.week-days,.year-grid,.month-card,.month-picker,.daily-calendar-popover,.daily-calendar-sheet,.planner-calendar-sheet,.planner-calendar-popover,.onboarding-panel,.daily-self-score,.daily-self-score-panel,.daily-pulse-panel,.coach-panel,.coach-card,.coach-action-card,.ai-suggest-popover,.search-results,.search-result,.search-answer,.search-box,.schedule-range-popover,.task-menu,.priority-menu,.task-action-menu,.task-editor,.project-card,.money-card,.money-summary,.money-row,.note-card,.free-first-days,.free-guide,.free-ad-slot,.free-update-panel,dialog){background:var(--night-surface)!important;color:var(--night-ink)!important;box-shadow:none!important;border-color:var(--night-border)!important}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) :is(button,summary,label,input,select,textarea){background:var(--night-surface)!important;color:var(--night-ink)!important;border-color:var(--night-border)!important;box-shadow:none!important;accent-color:var(--night-accent)}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) :is(input,select,textarea){color-scheme:dark;caret-color:var(--night-accent);-webkit-text-fill-color:var(--night-ink)!important}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) input:-webkit-autofill{box-shadow:0 0 0 1000px var(--night-surface) inset!important}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) ::placeholder{color:var(--night-muted)!important;opacity:1!important;-webkit-text-fill-color:var(--night-muted)!important}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) :is(.task-row,.weekly-priority-row,.appointment-row,.appointment-time,.appointment-text,.calendar-day,.calendar-cell,.month-day,.week-day,.year-month,.month-cell,.daily-calendar-days,.daily-calendar-grid,.daily-calendar-header,.daily-calendar-footer,.settings-group-card header,.setting-status-pill,.task-tag,.task-badge,.task-priority,.task-priority-select,.priority-select,.day-memo-panel,.daily-review-grid,.memo-list-meta,.daily-self-score-buttons,.daily-title-actions,.weather-chip,.header-save-clock,.daily-pulse-tools,.day-main-panel,.planner-option-item,.coaching-identity-card,.daily-calendar-year-wheel,.daily-calendar-month-wheel){background:var(--night-surface)!important;color:var(--night-ink)!important;border-color:var(--night-border)!important;box-shadow:none!important}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) :is(h1,h2,h3,h4,h5,strong,b,label,legend,.appointment-time,.calendar-weekday,.daily-calendar-weekday,.eyebrow,.task-cycle){color:var(--night-ink)!important}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) :is(small,.muted,.task-empty,.calendar-other,.is-other-month){color:var(--night-muted)!important}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) :is(a,.is-current-time .appointment-time,.is-sunday,.sunday){color:var(--night-accent)!important}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) :is(button.is-active,button.is-selected,button[aria-selected="true"],button[aria-pressed="true"],.calendar-day.is-today,.calendar-day.is-selected,.daily-calendar-day.is-selected){background:var(--night-raised)!important;color:var(--night-accent)!important;border:1px solid var(--night-accent)!important}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) :is(.danger,.error,.auth-error,.is-overdue,.task-delete,.appointment-delete,.save-clock-alert){color:var(--night-danger)!important}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) :is(.task-row.done .task-text-input,.weekly-priority-row.done .weekly-priority-text){text-decoration-color:var(--night-danger)!important}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) :is(button,input,select,textarea,summary,a):focus-visible{outline:2px solid var(--night-accent)!important;outline-offset:3px}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) :is(.boot-screen,.boot-brand-stage,.boot-readiness){background:var(--night-bg)!important;color:var(--night-muted)!important}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) .boot-brand-visual{display:none!important}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) .boot-brand-stage::before{content:'Beyond Planner';font:600 clamp(28px,6vw,52px)/1.3 ui-sans-serif,system-ui,sans-serif;color:var(--night-accent);letter-spacing:-.04em}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) :is(.boot-status-message,.boot-retry){color:var(--night-muted)!important}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) :is(.weather-temp,.manage-menu-label,.daily-progress span,.task-status-label,.daily-decision-label,.daily-decision-label span){color:var(--night-ink)!important;background:var(--night-surface)!important}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) :is(.planner-output-entry,.daily-pulse,.daily-pulse-head,.daily-pulse-body,.daily-completion,.completion-counter){background:var(--night-surface)!important;color:var(--night-ink)!important}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) :is(html,input,select,textarea){color-scheme:dark!important}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) :is(.daily-progress span,#weekTitle,.count-pill,.finance-sticky-stack,.finance-month-nav,.settings-primary-actions,.settings-select,.settings-select span,.settings-data-tools,.settings-data-actions,.schedule-unit-toggle,.time-range-controls label){background:var(--night-surface)!important;color:var(--night-ink)!important}
+html[data-appearance="midnight"] :is(.app-shell,.app-header,dialog){scrollbar-color:var(--night-border) var(--night-bg)}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) :is(.daily-score span,.free-device-menu,.free-device-actions,.free-sponsor,#freeUpdateNotice,.free-first-days-card,.free-first-days-step){background:var(--night-surface)!important;color:var(--night-ink)!important}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) :is(dialog header,.output-heading,.output-paper-scroll,.install-card,.install-panel,.planner-install-card){background:var(--night-surface)!important;color:var(--night-ink)!important}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) :is(.finance-month-card,.finance-month-header,.finance-month-summary,.finance-summary-card,.password-change-panel,.free-learning-card,.free-learning-actions,.tier-list span,.tier-list strong){background:var(--night-surface)!important;color:var(--night-ink)!important}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) :is(.daily-review-grid span,.weekdays span,.calendar-weekdays span,.month-weekdays span,.finance-month-card span,.free-learning-card p,.free-learning-card span){color:var(--night-ink)!important}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) :is(.mobile-focus-open,.mobile-focus-done,.task-add-fab,.appointment-add,.appointment-insert,.mini-action)::before{background:var(--night-surface)!important;color:var(--night-accent)!important;box-shadow:none!important}
+html[data-appearance="midnight"] :is(.task-row,.appointment-row,.weekly-priority-row){border-bottom-color:var(--soft-line)!important}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) :is(#view-week,#view-notes) :is(span,p){color:var(--night-ink)!important}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) :is(.finance-grid,.finance-empty-state){background:var(--night-surface)!important;color:var(--night-ink)!important}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) :is(.agenda-count,.weekly-diagnosis-grid,.weekly-diagnosis-grid div,.weekly-diagnosis-grid small){background:var(--night-surface)!important;color:var(--night-ink)!important}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) #plannerOutputDialog .output-presets span{color:var(--night-muted)!important}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) :is(.weekly-diagnosis-signals,.weekly-diagnosis-signals span){background:var(--night-surface)!important;color:var(--night-ink)!important}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) #plannerOutputDialog p{color:var(--night-muted)!important}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) :is(.save-clock-check,.save-clock-alert){stroke:var(--night-danger)!important}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) #plannerCalendarSelectedLabel{color:var(--night-muted)!important}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) :is(.list-row,.row-label){background:var(--night-surface)!important;color:var(--night-ink)!important}
+html:is([data-appearance="midnight"],[data-appearance="dark"]) :is(.weekly-priority-block,.compass-row){background:var(--night-surface)!important;color:var(--night-ink)!important;border-color:var(--soft-line)!important;box-shadow:none!important}
+}
+}
