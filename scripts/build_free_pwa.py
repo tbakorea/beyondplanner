@@ -4,7 +4,7 @@ import argparse, hashlib, json, pathlib, re, shutil
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'free-src'
 OUTPUT = ROOT / 'free'
-COPY = ['styles.css', 'styles/clean-surfaces.css', 'styles/more-menu.css', 'styles/install-share.css', 'features/install-share.js',
+COPY = ['styles.css', 'styles/clean-surfaces.css', 'styles/more-menu.css', 'styles/install-share.css', 'features/install-share.js', 'features/appearance.js', 'styles/appearance.css',
         'styles/planner-output.css', 'features/planner-output.js', 'features/planner-output-model.js', 'features/planner-output-pages.js',
         'features/workbook.js', 'assets/boot/beyond-planner-intro-v8.jpg',
         'assets/boot/beyond-planner-intro-v8.mp4']

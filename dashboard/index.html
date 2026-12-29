@@ -4,6 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#ffffff" />
+    <script src="./features/appearance.js?v=20261229b"></script>
+    <style media="screen">@media (forced-colors:none){html[data-appearance="midnight"]{background:#111315;color-scheme:dark}html[data-appearance="dark"]{background:#171a20;color-scheme:dark}}</style>
     <title>Beyond Work</title>
     <link rel="manifest" href="./manifest.webmanifest?v=20261224a" />
     <link rel="apple-touch-icon" href="./icon-180.png" />
@@ -14,6 +16,7 @@
     <link rel="stylesheet" href="./styles/clean-surfaces.css?v=20261228a" media="screen" />
     <link rel="stylesheet" href="./styles/assistant.css?v=20261219d" media="screen" />
     <link rel="stylesheet" href="./styles/more-menu.css?v=20261222e" media="screen" />
+    <link rel="stylesheet" href="./styles/appearance.css?v=20261229b" media="screen" />
   </head>
   <body id="planner-app">
     <div class="boot-screen boot-brand-launch" id="bootScreen">
@@ -289,6 +292,13 @@
                     </div>
                   </header>
                   <div class="settings-group-body">
+                    <div class="appearance-option app-setting-section">
+                      <span><strong>시스템 심야모드 연동</strong><small>기기의 다크모드에 맞춰 따뜻한 차콜 화면으로 전환합니다. Night Shift·집중모드·시간표와는 연동하지 않습니다.</small></span>
+                      <div class="settings-control-stack">
+                        <label class="appearance-switch"><input type="checkbox" role="switch" data-system-midnight aria-label="시스템 심야모드 연동" /><span>시스템에 맞추기</span></label>
+                        <small data-appearance-status role="status">연동 꺼짐 · 기존 일반 화면 유지</small>
+                      </div>
+                    </div>
                     <div class="planner-option-item app-setting-section menu-visibility-option">
                       <span>
                         <strong>메인 메뉴</strong>
