@@ -267,6 +267,16 @@
   font-weight: 400 !important;
   opacity: 1;
 }
+@media (forced-colors: none) {
+  html:not([data-appearance="midnight"], [data-appearance="dark"]) #planner-app :is(
+    #taskBoard .task-text-input,
+    #appointmentList .appointment-row :is(input, textarea)
+  )::placeholder {
+    color: #929298 !important;
+    -webkit-text-fill-color: currentColor !important;
+    font-weight: 400 !important;
+  }
+}
 #planner-app .day-schedule-panel .appointment-row .appointment-time {
   font-family: var(--schedule-font) !important;
   font-size: var(--schedule-time-size) !important;
